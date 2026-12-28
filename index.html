@@ -84,7 +84,8 @@ a{color:var(--accent)}
 
 .lesson{display:flex;flex-direction:column;flex:1;padding-top:14px}
 .lbar{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.close{background:none;border:0;font-size:15px;font-weight:700;color:var(--muted);padding:6px 0}
+.close{background:none;border:0;font-size:15px;font-weight:700;color:var(--muted);padding:12px 4px 12px 0;white-space:nowrap}
+.fi{display:inline-block;width:8px;height:8px;margin:0 7px 1px 2px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg)}
 .prog{flex:1;height:10px;background:var(--line);border-radius:999px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--gold);border-radius:999px;transition:width .25s}
 .stage{flex:1;display:flex;flex-direction:column;gap:14px}
@@ -241,10 +242,7 @@ button.ccard{display:block;border:0;text-align:center;cursor:pointer}
 .pc .fatto{position:absolute;top:10px;right:10px;background:var(--good-bg);color:var(--good);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
 .lez{width:154px;height:220px}
 .per{width:236px;height:158px}.per b{font-size:19px;margin-bottom:4px}
-.epo{width:min(74vw,290px);height:330px;padding:18px}.epo b{font-size:27px;margin-bottom:6px}.epo small{font-size:14px}
-.primo{width:100%;height:390px;padding:20px;margin-bottom:30px;border-radius:20px}
-.primo b{font-size:36px;letter-spacing:-.02em;margin:2px 0 6px}.primo small{font-size:16px}
-.primo .go,.scheda .go{display:block;margin-top:16px;background:#f4efe2;color:#14213a;border-radius:14px;padding:14px;text-align:center;font-weight:700;font-size:17px}
+.scheda .go{display:block;margin-top:16px;background:#f4efe2;color:#14213a;border-radius:14px;padding:14px;text-align:center;font-weight:700;font-size:17px}
 .griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
 .griglia .lez{width:auto}
 .arrivo{list-style:none;margin:14px 0 0;padding:0;columns:300px;column-gap:28px}
@@ -276,9 +274,45 @@ details.gr summary{cursor:pointer;padding:12px 0;font-family:var(--display);font
   .lez{width:186px;height:264px}.lez b{font-size:20px}
   .per{width:290px;height:190px}.per b{font-size:22px}
   .griglia{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
-  .epoche{display:grid;grid-template-columns:repeat(5,1fr)}.epoche .epo{width:auto;height:300px;padding:14px}.epoche .epo b{font-size:22px}
-  .primo{height:400px;padding:30px}.primo b{font-size:50px}.primo .go{max-width:280px}
   .cop{min-height:360px;padding-left:28px;padding-right:28px;border-radius:0 0 22px 22px}.cop h1{font-size:50px}.back{left:24px}
+}
+/* ---- Indice: la pagina si apre da qui. Telefono: elenco che si apre; da 760px: colonna a sinistra, lezioni a destra ---- */
+.indice{margin-bottom:30px}
+.indice ol{list-style:none;margin:0;padding:0}
+.indice>h2{margin-bottom:10px}
+.ie{border-top:1px solid var(--line)}
+.ie:last-child{border-bottom:1px solid var(--line)}
+.ie>button{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:9px 0;text-align:left;min-height:66px}
+.ie>button img{flex:none;width:48px;height:48px;object-fit:cover;border-radius:10px}
+.ie>button>span{flex:1;min-width:0}
+.ie b{display:block;font-family:var(--display);font-weight:800;font-size:18px;line-height:1.15}
+.ie small{display:block;color:var(--muted);font-size:14px;line-height:1.3;margin-top:2px}
+.ie .fr{flex:none;width:10px;height:10px;margin:0 6px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(-45deg)}
+[aria-expanded="true"]>.fr{transform:rotate(45deg)}
+.ip{margin:0 0 10px;padding:0 0 0 14px!important;border-left:3px solid var(--accent)}
+.ip>li>button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;background:none;border:0;border-radius:10px;padding:8px 6px;text-align:left;font-weight:600;line-height:1.2}
+.ip>li>button>span{flex:1;min-width:0}
+.ip .np{flex:none;background:var(--good-bg);color:var(--good);border-radius:999px;padding:2px 9px;font-size:13px;font-weight:700}
+.ip>li>button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.ip>li>button[aria-pressed="true"] small{color:inherit}
+.il{padding:0 0 10px 6px!important}
+.il li{display:flex;gap:10px;padding:8px 0;font-size:16px;line-height:1.3;color:var(--muted);border-bottom:1px solid var(--line)}
+.il li>span:first-child{flex:none;width:92px;font-size:14px;padding-top:1px}
+.il li.si{padding:0}
+.il li.si button{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 0;border:0;background:none;color:var(--ink);font-weight:700;text-align:left}
+.il li.si button span:first-child{flex:none;width:92px;font-size:14px;font-weight:600;color:var(--muted)}
+.il li.si button span:nth-child(2){flex:1}
+.il li.si em{flex:none;font-style:normal;font-size:13px;color:var(--good);background:var(--good-bg);border-radius:999px;padding:3px 10px}
+@media (min-width:760px){
+  .strum{display:flex;gap:14px;align-items:center;margin-bottom:16px}.strum .find{flex:1;margin:0}.strum .chips{margin:0;flex:none}
+  .due{display:grid;grid-template-columns:clamp(290px,31%,350px) minmax(0,1fr);gap:28px;align-items:start}
+  .indice{position:sticky;top:env(safe-area-inset-top);max-height:calc(100vh - 80px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;scrollbar-width:thin;margin:0;padding:4px 6px 12px 4px}
+  .indice>h2,.pan h2{font-size:24px}
+  .ie>button{min-height:62px}.indice button{scroll-margin-bottom:100px}
+  .pan .griglia{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}
+  .pan .lez{height:212px}.pan .lez b{font-size:18px}
+  .pan .per{width:auto;height:168px}.pan .per b{font-size:19px}
+  .pan .perg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 }
 @media (hover:hover){.pc:hover img{transform:scale(1.03)}.pc img{transition:transform .3s}}
 @media (prefers-reduced-motion:reduce){.pc img{transition:none}.pc:hover img{transform:none}}
@@ -724,14 +758,16 @@ const PRONTE = TUTTE.filter(l => l.id), lez = id => LESSONS.find(l => l.id === i
 const conta = L => { const n = L.filter(l => l.id).length; return `${L.length} ${L.length===1 ? "lezione" : "lezioni"}` + (n ? `, ${n} ${n===1 ? "pronta" : "pronte"}` : ""); };
 const di = p => TUTTE.filter(l => l.p === p), diE = e => TUTTE.filter(l => l.p.e === e);
 const imgP = p => p.img || (di(p).find(l => l.id)||{}).id || "";
-let pagine = [{ p:"home" }], cerca = "", tipo = "tutto";
+let pagine = [{ p:"home" }], cerca = "", tipo = "tutto", epAperta = -1, perScelto = "";   // indice: epoca aperta e periodo scelto
+const largo = matchMedia("(min-width:760px)");
+largo.addEventListener("change", () => { if(!view.lesson && view.tab === "path") render(); });
 
 const cartaL = l => { const d = l.id in S.done; return `<button class="pc lez" data-vai="lezione:${l.id}">${pic(l.id,"")}${d ? `<span class="fatto">${S.done[l.id]}/${lez(l.id).quiz.length} giuste</span>` : ""}<small class="anno">${esc(l.a)}</small><b>${esc(l.t)}</b><small>${esc(lez(l.id).sub)}</small></button>`; };
 const cartaP = p => { const i = imgP(p); return `<button class="pc per${i ? "" : " solo"}" style="--c:${p.e.c}" data-vai="periodo:${p.k}">${i ? pic(i,"") : `<span class="grande" aria-hidden="true">${esc(p.r)}</span>`}<b>${esc(p.t)}</b><small>${i ? esc(p.r)+"<br>" : ""}${conta(di(p))}</small></button>`; };
-const cartaE = (e, i) => `<button class="pc epo" style="--c:${e.c}" data-vai="epoca:${i}">${pic(e.img,"")}<small class="anno">${esc(e.r)}</small><b>${esc(e.t)}</b><small>${e.p.length} periodi<br>${conta(diE(e))}</small></button>`;
 const inArrivo = L => L.length ? `<ul class="arrivo" aria-label="Lezioni in arrivo">${L.map(l => `<li><span>${esc(l.a)}</span><span>${esc(l.t)}${l.s ? ` <span class="sc">(scoperta)</span>` : ""}</span></li>`).join("")}</ul>` : "";
 const blocco = L => { const p = L.filter(l => l.id), a = L.filter(l => !l.id); return (p.length ? `<div class="griglia">${p.map(cartaL).join("")}</div>` : "") + (a.length ? `<p class="note" style="margin:16px 0 0">In arrivo</p>` + inArrivo(a) : ""); };
-const testata = (img, c, su, t, giu, indietro) => `<header class="cop${img ? "" : " solo"}" style="--c:${c}">${img ? pic(img,"") : ""}<button class="back" data-indietro>${esc(indietro)}</button><p>${su}</p><h1>${esc(t)}</h1><p>${giu}</p></header>`;
+const FRECCIA = `<i class="fi" aria-hidden="true"></i>`;
+const testata = (img, c, su, t, giu) => `<header class="cop${img ? "" : " solo"}" style="--c:${c}">${img ? pic(img,"") : ""}<button class="back" data-menu>${FRECCIA}Menu</button><p>${su}</p><h1>${esc(t)}</h1><p>${giu}</p></header>`;
 const piano = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 function risultati(){
@@ -746,36 +782,45 @@ function risultati(){
 }
 function vetrina(){
   if(cerca.trim() || tipo !== "tutto") return risultati();
-  const pr = PRONTE.find(l => !(l.id in S.done)) || PRONTE[0], iniziato = Object.keys(S.done).length > 0;
-  let h = `<button class="pc primo" data-vai="lezione:${pr.id}">${pic(pr.id,"")}<small class="anno">${iniziato ? "Da scoprire" : "In primo piano"} · ${esc(pr.a)}</small><b>${esc(pr.t)}</b><small>${esc(lez(pr.id).sub)}, ${LUOGHI[pr.id]}</small><span class="go">Apri la lezione</span></button>
-    <section class="sec"><div class="sec-h"><h2>Scegli un'epoca</h2></div><div class="fila epoche">${INDICE.map(cartaE).join("")}</div></section>
-    <section class="sec"><div class="sec-h"><h2>Lezioni pronte</h2></div><div class="fila">${PRONTE.map(cartaL).join("")}</div></section>`;
-  INDICE.forEach((e, i) => { const ps = PERIODI.filter(p => p.e === e);
-    h += `<section class="sec"><div class="sec-h"><h2>${esc(e.t)}<small>${esc(e.r)}</small></h2><button class="more" data-vai="epoca:${i}" aria-label="Vedi tutto: ${esc(e.t)}">Vedi tutto</button></div><div class="fila">${ps.map(cartaP).join("")}</div></section>`; });
-  return h;
+  return `<div class="due">${indiceHTML()}<div class="pan" id="pan">${pannello()}</div></div>`;
+}
+const pronte = L => { const n = L.filter(l => l.id).length; return n ? `${n} ${n===1 ? "pronta" : "pronte"}` : ""; };
+// Tutto l'atlante in ordine di tempo: epoche, periodi, lezioni. Su schermi larghi le lezioni stanno nel pannello accanto.
+function indiceHTML(){
+  const riga = l => l.id ? `<li class="si"><button data-vai="lezione:${l.id}"><span>${esc(l.a)}</span><span>${esc(l.t)}</span><em>${l.id in S.done ? "Fatta" : "Apri"}</em></button></li>` : `<li><span>${esc(l.a)}</span><span>${esc(l.t)}${l.s ? " (scoperta)" : ""}</span></li>`;
+  const per = p => { const su = p.k === perScelto, n = pronte(di(p));
+    return `<li><button data-per="${p.k}" ${largo.matches ? `aria-pressed="${su}"` : `aria-expanded="${su}"`}><span>${esc(p.t)}<small>${esc(p.r)}</small></span>${n ? `<i class="np" style="font-style:normal">${n}</i>` : ""}${largo.matches ? "" : `<i class="fr" aria-hidden="true"></i>`}</button>${su && !largo.matches ? `<ol class="il">${di(p).map(riga).join("")}</ol>` : ""}</li>`; };
+  return `<nav class="indice" aria-label="Indice"><h2>Indice</h2><ol>${INDICE.map((e, i) => `<li class="ie"><button data-ep="${i}" aria-expanded="${i === epAperta}">${pic(e.img,"")}<span><b>${esc(e.t)}</b><small>${esc(e.r)}, ${diE(e).length} lezioni</small></span><i class="fr" aria-hidden="true"></i></button>${i === epAperta ? `<ol class="ip">${PERIODI.filter(p => p.e === e).map(per).join("")}</ol>` : ""}</li>`).join("")}</ol></nav>`;
+}
+function pannello(){
+  const tit = (t, su) => `<div class="sec-h"><h2>${esc(t)}<small>${su}</small></h2></div>`;
+  if(largo.matches && perScelto){ const p = PERIODI.find(p => p.k === perScelto); return tit(p.t, `${esc(p.r)}, ${conta(di(p))}`) + blocco(di(p)); }
+  if(largo.matches && epAperta >= 0){ const e = INDICE[epAperta]; return tit(e.t, `${esc(e.r)}, ${conta(diE(e))}`) + `<div class="perg">${PERIODI.filter(p => p.e === e).map(p => cartaP(p).replace(`data-vai="periodo:${p.k}"`, `data-per="${p.k}"`)).join("")}</div>`; }
+  return tit("Lezioni pronte", `${PRONTE.length} su ${TUTTE.length}, dalla più antica alla più recente`) + `<div class="griglia">${PRONTE.map(cartaL).join("")}</div>`;
 }
 function paginaHTML(){
-  const q = pagine[pagine.length-1], prec = pagine.length > 1 ? pagine[pagine.length-2] : null;
-  const ind = !prec || prec.p === "home" ? "Inizio" : prec.p === "epoca" ? INDICE[prec.k].t : prec.p === "periodo" ? PERIODI.find(p => p.k === prec.k).t : "Indietro";
+  const q = pagine[pagine.length-1];
   if(q.p === "epoca"){ const e = INDICE[q.k], ps = PERIODI.filter(p => p.e === e);
-    return testata(e.img, e.c, esc(e.r), e.t, conta(diE(e)), ind) + `<nav class="salti" aria-label="Periodi">${ps.map(p => `<button class="chip" data-salta="${p.k}">${esc(p.t)}</button>`).join("")}</nav>`
+    return testata(e.img, e.c, esc(e.r), e.t, conta(diE(e))) + `<nav class="salti" aria-label="Periodi">${ps.map(p => `<button class="chip" data-salta="${p.k}">${esc(p.t)}</button>`).join("")}</nav>`
       + ps.map(p => `<section class="sec" id="p-${p.k}"><div class="sec-h"><h2>${esc(p.t)}<small>${esc(p.r)}, ${conta(di(p))}</small></h2></div>${blocco(di(p))}</section>`).join(""); }
-  if(q.p === "periodo"){ const p = PERIODI.find(p => p.k === q.k); return testata(imgP(p), p.e.c, esc(p.r), p.t, conta(di(p)), ind) + blocco(di(p)); }
+  if(q.p === "periodo"){ const p = PERIODI.find(p => p.k === q.k); return testata(imgP(p), p.e.c, esc(p.r), p.t, conta(di(p))) + blocco(di(p)); }
   if(q.p === "lezione"){ const l = PRONTE.find(l => l.id === q.k), L = lez(l.id), st = STORIES[l.id], cl = st ? st.scenes.filter(s => s.claim).map(s => s.claim) : [], altre = di(l.p).filter(x => x.id && x !== l);
-    return `<div class="scheda">` + testata(l.id, l.p.e.c, esc(l.a) + " · " + LUOGHI[l.id], l.t, esc(L.sub) + (l.id in S.done ? ` · ${S.done[l.id]}/${L.quiz.length} giuste` : ""), ind)
+    return `<div class="scheda">` + testata(l.id, l.p.e.c, esc(l.a) + " · " + LUOGHI[l.id], l.t, esc(L.sub) + (l.id in S.done ? ` · ${S.done[l.id]}/${L.quiz.length} giuste` : ""))
       + `<div class="in"><button class="go" data-lesson="${l.id}">${l.id in S.done ? "Rivedi la lezione" : st ? "Inizia la storia" : "Inizia la lezione"}</button>`
       + (cl.length ? `<h2>Si dice che…</h2><ul class="si">${cl.map(c => `<li>${esc(c)}</li>`).join("")}</ul><p class="note">Vero, falso o complicato? La storia lo dice con la fonte, poi ${L.quiz.length} domande.</p>` : `<p class="note">${L.cards.length} schede da leggere, poi ${L.quiz.length} domande. La versione animata è in arrivo.</p>`)
       + (AUDIO[l.id] ? `<p class="note">Voce narrante generata con <a href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io</a></p>` : "")
       + `</div>` + (altre.length ? `<section class="sec"><div class="sec-h"><h2>Nello stesso periodo</h2></div><div class="fila">${altre.map(cartaL).join("")}</div></section>` : "") + `</div>`; }
   return `<header class="top"><div class="brand">Tempora<small>La storia, cinque minuti alla volta</small></div>
     <div class="stats"><div class="stat" title="Giorni consecutivi">${shownStreak()}<span>giorni</span></div><div class="stat" title="Punti esperienza">${S.xp}<span>XP</span></div></div></header>
-    <div class="find"><input type="search" id="cerca" value="${esc(cerca)}" placeholder="Cerca un evento, un nome, un anno" aria-label="Cerca una lezione" autocomplete="off" enterkeyhint="search"></div>
-    <div class="chips" role="group" aria-label="Tipo di lezione">${[["tutto","Tutto"],["eventi","Eventi"],["scoperte","Scoperte"]].map(([k,t]) => `<button class="chip" data-tipo="${k}" aria-pressed="${tipo===k}">${t}</button>`).join("")}</div><div id="vetrina">${vetrina()}</div>`;
+    <div class="strum"><div class="find"><input type="search" id="cerca" value="${esc(cerca)}" placeholder="Cerca un evento, un nome, un anno" aria-label="Cerca una lezione" autocomplete="off" enterkeyhint="search"></div>
+    <div class="chips" role="group" aria-label="Tipo di lezione">${[["tutto","Tutto"],["eventi","Eventi"],["scoperte","Scoperte"]].map(([k,t]) => `<button class="chip" data-tipo="${k}" aria-pressed="${tipo===k}">${t}</button>`).join("")}</div></div><div id="vetrina">${vetrina()}</div>`;
 }
 function homeHTML(){
   const c = view.tab === "src" ? `<div class="testo"><header class="top"><div class="brand">Fonti e video</div></header>${sourcesHTML()}</div>` : view.tab === "img" ? `<div class="testo"><header class="top"><div class="brand">Immagini</div></header>${creditsHTML()}<p style="margin:28px 0 8px;text-align:center"><a href="stato.html" style="color:var(--muted,inherit);font-size:14px">Stato offline</a></p></div>` : paginaHTML();
-  return `<main class="home">${c}</main><nav class="nav" aria-label="Sezioni">${[["path","Storie"],["src","Fonti e video"],["img","Immagini"]].map(([k,t]) => `<button data-tab="${k}" ${view.tab===k ? `aria-current="page"` : ""}>${t}</button>`).join("")}</nav>`;
+  return `<main class="home">${c}</main><nav class="nav" aria-label="Sezioni">${[["path","Menu"],["src","Fonti e video"],["img","Immagini"]].map(([k,t]) => `<button data-tab="${k}" ${view.tab===k ? `aria-current="page"` : ""}>${t}</button>`).join("")}</nav>`;
 }
+// Da qualunque schermata si torna all'indice con un tocco, nel punto in cui era.
+function menu(){ view.lesson = null; view.story = false; view.tab = "path"; pagine.length = 1; }
 function vai(s){ const [p, k] = s.split(":"); pagine[pagine.length-1].y = window.scrollY; pagine.push({ p, k, y:0 }); }
 app.addEventListener("input", e => { if(e.target.id !== "cerca") return; cerca = e.target.value; document.getElementById("vetrina").innerHTML = vetrina(); });
 
@@ -800,7 +845,7 @@ function sourcesHTML(){
 function lessonHTML(){
   const l = view.lesson, nC = l.cards.length, nQ = l.quiz.length, total = nC + 1 + nQ;
   const s = view.step, pct = Math.round(Math.min(s,total)/total*100);
-  let h = `<div class="lesson"><div class="lbar"><button class="close" data-close>Esci</button><div class="prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div></div><div class="stage">`;
+  let h = `<div class="lesson"><div class="lbar"><button class="close" data-menu>${FRECCIA}Menu</button><div class="prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div></div><div class="stage">`;
   if(s < nC){
     const c = l.cards[s];
     h += `<div class="kicker">${esc(l.sub)} · scheda ${s+1} di ${nC}</div><div class="date">${esc(c.date)}</div>
@@ -819,7 +864,7 @@ function lessonHTML(){
     h = `<div class="lesson"><div class="stage result"><div class="kicker">Lezione completata</div><div class="big">${view.correct}/${nQ}</div>
       <h3>${view.correct===nQ ? "Nessun errore" : view.correct>=nQ/2 ? "Buon lavoro" : "Riprova quando vuoi"}</h3>
       <div class="row"><div class="stat">+${gained}<span>XP</span></div><div class="stat">${shownStreak()}<span>giorni di fila</span></div></div>
-      <div class="cta" style="width:100%"><button class="btn" data-close>Torna alla scheda</button></div>`;
+      <div class="cta" style="width:100%"><button class="btn" data-menu>Torna al menu</button><button class="close" data-close style="width:100%;padding:16px 0 0">Rivedi la scheda</button></div>`;
   }
   return h + `</div></div>`;
 }
@@ -1109,6 +1154,45 @@ const STORIES = {
      source:"S. Guerrieri, «Nomos», 1/2026; Il Post, «Sette storie sul referendum del 2 giugno 1946» (2016)",
      lines:["Umberto II è re da un mese, |dopo l'abdicazione del padre.","|A Napoli, in quei giorni di scontri, muoiono almeno nove persone.","|Il 13 giugno il re parte per il Portogallo, ma accusa il governo di aver violato la legge."]},
     {shots:["@denicola","@firma47","@corriere46"], title:"Il primo capo dello Stato", lines:["Il 28 giugno la Costituente elegge Enrico De Nicola capo provvisorio dello Stato.","|A dicembre del 1947 firma la Costituzione.","|Ora tocca a te: tocca lo schermo e vai al quiz."]}
+  ]},
+  miracolo: { di:"Gli anni del", title:"Miracolo economico", scenes:[
+    {shots:["@duomo60"], hook:["Italia, 1958-1963", "ricchi tutti insieme?"], lines:["Il miracolo economico: diventammo tutti ricchi?"]},
+    {shots:["@cinematv", "@bongiorno", "@repubblica60"], claim:"Negli anni del boom la televisione era in ogni casa", verdict:"falso", stampAt:1, source:"Istat, «I consumi cambiano insieme al Paese» (2026); La Nazione, 26 novembre 2023", lines:["Nel 1955 nasce Lascia o raddoppia, e la gente si affolla nei cinema per seguirlo.", "|Nel 1962 ci sono circa 7 televisori ogni cento abitanti.", "|Solo nel 1966 ne hanno uno circa sei famiglie su dieci."]},
+    {shots:["@centrodir", "@centolire", ["@centolire", "50% 35%", "50% 45%", 1.8]], claim:"La lira vinse un Oscar", verdict:"vero", stampAt:1, source:"Geopop, storia del boom economico (2026); Quotidiano di Sicilia, 11 ottobre 2018", lines:["Tra il 1958 e il 1963 l'economia cresce di circa il 6 per cento l'anno.", "|E il Financial Times assegna alla lira l'Oscar della moneta.", "|È il premio alla moneta più stabile."]},
+    {shots:["@viapirelli", "@viapacini", "@milanonotte", "@pirellone"], claim:"Un italiano poteva essere clandestino in Italia", verdict:"vero", stampAt:1, source:"M. Colucci, S. Gallo, E. Gargiulo (a cura di), «La residenza contesa», il Mulino (2022)", lines:["Una legge fascista del 1939 nega la residenza nelle grandi città |a chi non ha un lavoro o mezzi per vivere.", "|Li chiamano clandestini in patria, e il prefetto può mandarli via.", "|La legge resta in vigore fino al 1961, in pieno boom."]},
+    {shots:["@cinquecento62", "@cinquecento71", "@valletta", "@centolire"], claim:"La Fiat 500 fu subito un successo", verdict:"falso", stampAt:1, source:"Panorama, «La Fiat 500 compie 60 anni» (2017)", lines:["Esce nel luglio del 1957 e costa 490 mila lire.", "|Ma è troppo spoglia, e il motore è debole: vende meno del previsto.", "|La Fiat la migliora, abbassa il prezzo |e rimborsa 25 mila lire a chi l'aveva già comprata."]},
+    {shots:["@torino59", "@cavalcavia", "@operai64", "@centrale62"], claim:"Il boom arrivò dappertutto", verdict:"falso", stampAt:1, source:"Geopop, «Come l'Italia è diventata un paese industriale» (2026)", lines:["Le grandi fabbriche sono soprattutto tra Milano, Torino e Genova.", "|Tra il 1955 e il 1970 nove milioni di persone cambiano regione.", "|Moltissimi partono dal Sud, |verso le città del Nord."]},
+    {shots:["@segni64", "@merizzano"], title:"L'Italia in autostrada", lines:["Il 4 ottobre 1964, dopo otto anni di lavori, l'Autostrada del Sole unisce Milano e Napoli.", "|Ora tocca a te: tocca lo schermo e vai al quiz."]}
+  ]},
+  moro: { di:"I 55 giorni di", title:"Aldo Moro", scenes:[
+    {shots:["@moro78"], hook:["Italia, 1978", "che cosa accadde?"], lines:["Aldo Moro: che cosa accadde in quei 55 giorni?"]},
+    {shots:["@moro77", "@berlinguer73", "@andreotti78"], claim:"Moro portò i comunisti al governo", verdict:"falso", stampAt:2, source:"Il Post, «Il governo della \"non sfiducia\", nel 1976» (2013)", lines:["Moro guida la Democrazia Cristiana e cerca un'intesa con il Partito comunista.", "|Il 16 marzo 1978 i comunisti votano a favore del nuovo governo.", "|Ma restano fuori: i ministri sono tutti democristiani."]},
+    {shots:["@rapportofani", ["@rapportofani", "50% 20%", "50% 45%", 1.8], "@scorta78"], title:"Via Fani", lines:["Quella mattina, in via Fani, a Roma, le Brigate Rosse rapiscono Moro.", "|Uccidono i cinque uomini della scorta: |Oreste Leonardi, Domenico Ricci, Raffaele Iozzino, Giulio Rivera e Francesco Zizzi."]},
+    {shots:["@moroprigione", "@andreotticossiga", "@craxi76", "@paolo6"], claim:"Tutti erano contrari a trattare", verdict:"falso", stampAt:2, source:"Wikipedia, «Caso Moro»; Vatican News, «Paolo VI e Moro» (2018)", lines:["Dalla prigionia Moro scrive 86 lettere. Alcune non saranno mai consegnate.", "|Democristiani e comunisti rifiutano di trattare con i terroristi.", "|I socialisti cercano un'altra strada. |E Paolo Sesto prega i rapitori in ginocchio: liberatelo, senza condizioni."]},
+    {shots:["@bologna61", "@gradoli", "@roma73", "@gradolivicolo"], claim:"Una seduta spiritica indicò la prigione di Moro", verdict:"complicato", stampAt:1, source:"Il Post, «Prodi, Moro e il famoso mistero della seduta spiritica» (2018)", lines:["Il 2 aprile, vicino a Bologna, alcuni professori fanno il gioco del piattino. Esce un nome: Gradoli.", "|La polizia cerca nel paese di Gradoli, vicino a Viterbo, e non trova nulla.", "|Ma un covo dei brigatisti era a Roma, in via Gradoli. |Da dove venisse quel nome non è mai stato chiarito."]},
+    {shots:["@moro70", "@piazzagesu", ["@piazzagesu", "40% 80%", "60% 80%", 1.6]], claim:"Il corpo fu lasciato a metà strada tra le sedi dei due partiti", verdict:"quasi", stampAt:1, source:"Wikipedia, «Caso Moro»", lines:["Il 9 maggio Moro viene ucciso. Il corpo è in un'auto, in via Caetani, a Roma.", "|I giornali scrivono: a metà strada tra democristiani e comunisti.", "|È vicino a entrambe le sedi, ma non a metà: 150 metri da una, circa il doppio dall'altra."]},
+    {shots:["@moroicar", "@paolo6venezia", "@laterano"], claim:"Moro ebbe i funerali di Stato", verdict:"falso", stampAt:0, source:"Panorama, «Paolo VI, il Papa che non riuscì a salvare l'amico Aldo Moro» (2018); Wikipedia, «Aldo Moro»", lines:["La famiglia li rifiuta, come voleva lui.", "|Il 13 maggio il Papa prega per Moro a San Giovanni in Laterano, davanti alle autorità.", "|La bara non c'è, e nemmeno la famiglia."]},
+    {shots:["@morofanfani", "@lapidemoro", "@moro78"], title:"Il giudizio", lines:["La famiglia chiede silenzio, e scrive: |sulla vita e sulla morte di Aldo Moro giudicherà la storia.", "|Ora tocca a te: tocca lo schermo e vai al quiz."]}
+  ]},
+  muro: { di:"La storia del", title:"Muro di Berlino", scenes:[
+    {shots:["@brandeburgo61"], hook:["Berlino, 1961-1989", "cadde per sbaglio?"], lines:["Il Muro di Berlino: cadde per sbaglio?"]},
+    {shots:["@madre61", "@ulbricht", "@prinzenstrasse", "@milizie61"], claim:"Il Muro fu smentito due mesi prima di nascere", verdict:"vero", stampAt:1, source:"H. M. Harrison, «Walter Ulbrichts \"dringender Wunsch\"», bpb (2012); bpb, «1961: Bau der Berliner Mauer»", lines:["Dal 1949 quasi tre milioni di persone lasciano la Germania Est.", "|Il 15 giugno 1961 il suo capo, Walter Ulbricht, dice: nessuno ha intenzione di costruire un muro.", "|Nella domanda la parola muro non c'era. |Il 13 agosto arriva il filo spinato."]},
+    {shots:["@costruzione61", "@confinealto", "@potsdamer61"], claim:"Il Muro divideva Berlino in due", verdict:"quasi", stampAt:0, source:"bpb, «1961: Bau der Berliner Mauer»; Chronik der Mauer, «Victims at the Wall»", lines:["Faceva di più: circondava tutta Berlino Ovest, |un'isola dentro la Germania Est.", "|Tra il 1961 e il 1989 vi morirono almeno 140 persone."]},
+    {shots:["@kennedyfolla", "@kennedyfoglio", ["@kennedyfolla", "50% 90%", "50% 60%", 1.6], "@kennedymuro"], claim:"Kennedy disse ai berlinesi: sono una ciambella", verdict:"falso", stampAt:2, source:"J. M. Lindsay, «John F. Kennedy's \"Ich bin ein Berliner\" Speech», Council on Foreign Relations", lines:["Il 26 giugno 1963, a Berlino Ovest, il presidente dice in tedesco: sono un berlinese.", "|Berliner è anche il nome di un dolce alla marmellata.", "|Ma la folla capì benissimo: |la gaffe è una leggenda nata dopo."]},
+    {shots:["@muro89", "@checkpoint87", "@controllo89", "@trabant89"], claim:"Il Muro cadde per un errore in conferenza stampa", verdict:"quasi", stampAt:2, source:"Il Post, «Il giorno della caduta del Muro di Berlino» (2014)", lines:["Il 9 novembre 1989 Günter Schabowski annuncia nuove regole per i viaggi.", "|Gli chiedono: da quando? Lui risponde: da subito.", "|In realtà valevano dal giorno dopo, e con un permesso. |Ma migliaia di persone sono già ai valichi."]},
+    {shots:["@guardie89", ["@guardie89", "65% 45%", "40% 45%", 1.6], "@tramonto89", "@folla89"], claim:"Le guardie ebbero l'ordine di aprire", verdict:"falso", stampAt:1, source:"Il Post, «Il giorno della caduta del Muro di Berlino» (2014)", lines:["Al valico di Bornholmer Strasse c'è il tenente colonnello Harald Jäger.", "|L'ordine è di mandare indietro chi non ha i documenti.", "|Alle undici e mezza di sera decide da solo, |e apre."]},
+    {shots:["@piccone89", "@gru89", "@grunotte89", "@pezzi90"], claim:"Quella notte il Muro fu abbattuto", verdict:"falso", stampAt:1, source:"bpb, «Vor 30 Jahren: Abriss der Berliner Mauer» (2020)", lines:["Quella notte si aprono i passaggi, e qualcuno comincia a picconare.", "|La demolizione ufficiale parte solo il 13 giugno 1990.", "|Dieci giorni dopo, 81 pezzi del Muro |finiscono all'asta."]},
+    {shots:["@sulmuro89", "@festa89"], title:"Una sola Germania", lines:["Il 3 ottobre 1990, meno di un anno dopo, la Germania torna unita.", "|Ora tocca a te: tocca lo schermo e vai al quiz."]}
+  ]},
+  tangentopoli: { di:"La storia di", title:"Mani pulite", scenes:[
+    {shots:["@dipietro"], hook:["Milano, 1992", "tutto per sette milioni?"], lines:["Mani pulite: cominciò tutto per sette milioni di lire?"]},
+    {shots:["@refettoriomorbelli", "@centolireretro", "@refettorio1900", "@partita1904"], claim:"Tutto cominciò con una tangente da sette milioni", verdict:"vero", stampAt:1, source:"Il Post, «L'arresto da cui cominciò Mani Pulite» (2022)", lines:["È il 17 febbraio 1992. L'imprenditore Luca Magni consegna la busta a Mario Chiesa, dirigente socialista.", "|Sette milioni di lire. Poi entrano i carabinieri.", "|Chiesa chiede di andare in bagno, |e prova a buttare nel water altri 37 milioni."]},
+    {shots:["@craxi87", ["@craxi87", "50% 30%", "50% 35%", 1.5], "@andreottiforlani"], claim:"Per Craxi era colpa di un solo mariuolo", verdict:"complicato", stampAt:1, source:"Il Post, «L'arresto da cui cominciò Mani Pulite» (2022) e «Le monetine contro Craxi, trent'anni fa» (2023)", lines:["Pochi giorni dopo Bettino Craxi, segretario socialista, definisce Chiesa un mariuolo.", "|Ma a luglio, alla Camera, dice un'altra cosa: |buona parte del finanziamento della politica è irregolare o illegale."]},
+    {shots:["@falconeborsellino", "@borsellino"], title:"L'anno delle stragi", lines:["Nello stesso 1992 la mafia uccide a Capaci Giovanni Falcone, Francesca Morvillo e tre agenti.", "|Il 19 luglio, in via D'Amelio, uccide Paolo Borsellino e cinque agenti."]},
+    {shots:["@montecitorio1882", "@navona", "@centolireretro", ["@navona", "70% 60%", "40% 60%", 1.6]], claim:"Contro Craxi tirarono monete i militanti di un solo partito", verdict:"falso", stampAt:2, source:"Il Post, «Le monetine davanti all'Hotel Raphael» (2018) e «Le monetine contro Craxi, trent'anni fa» (2023)", lines:["Il 29 aprile 1993 la Camera respinge quattro delle sei richieste dei giudici su di lui.", "|La sera dopo, davanti al suo albergo a Roma, la folla gli lancia monetine.", "|Ci sono militanti di partiti opposti, |studenti e passanti."]},
+    {shots:["@milano65", "@duomo63", ["@milano65", "70% 40%", "30% 40%", 1.5]], claim:"Gli imputati furono tutti condannati", verdict:"falso", stampAt:0, source:"L'Espresso, «Tangentopoli 30 anni dopo» (2022)", lines:["A Milano, fino al 2002, si contano 1.233 condanne |e 429 assoluzioni.", "|Altri 448 casi si chiudono per prescrizione o amnistia."]},
+    {shots:["@campane1899", "@andreottiforlani", "@bossiberlusconi", "@firma47"], claim:"La Seconda Repubblica nacque con una nuova Costituzione", verdict:"falso", stampAt:2, source:"Leggi 4 agosto 1993, n. 276 e n. 277", lines:["Nel 1993, dopo un referendum, cambia la legge elettorale.", "|I vecchi partiti si sciolgono o cambiano nome.", "|Seconda Repubblica, però, è un nome inventato dai giornali: |la Costituzione resta la stessa."]},
+    {shots:["@madonnina", ["@madonnina", "50% 20%", "50% 30%", 1.5]], title:"Un nome da cronista", lines:["Anche la parola Tangentopoli nasce in un giornale: la inventa il cronista Piero Colaprico.", "|Ora tocca a te: tocca lo schermo e vai al quiz."]}
   ]}
 };
 // Spiegazione che si apre toccando un cartello «Si dice che»: lezione, scena, capoversi e fonti in più. Si scrive in strumenti/approfondimenti.js.
@@ -1190,7 +1274,32 @@ const PIU = {
     2:["L'articolo del Corriere aveva per titolo «Senza rossetto nella cabina elettorale». La scheda andava incollata, e non doveva avere alcun segno di riconoscimento: una traccia di rossetto poteva sembrarlo, e annullare il voto.","Il consiglio finiva con una concessione: portate pure il rossetto, ma per ravvivare le labbra all'uscita dal seggio."],
     3:["Per creare con i brogli due milioni di voti di differenza servirebbe un'organizzazione enorme, e nessuno ne ha mai trovato traccia. Per gli storici il voto fu nel complesso regolare.","Il sospetto nacque anche dalla confusione: lo spoglio fu lento e gestito male, e i risultati arrivarono a pezzi. La Cassazione confermò la vittoria il 18 giugno.",{"f":"Il Post, 2 giugno 2026"}],
     4:["Bolzano era stata annessa alla Germania dopo la nascita della Repubblica di Salò. Trieste era sotto amministrazione internazionale. Pola, Fiume e Zara sarebbero passate alla Jugoslavia. E mancavano i prigionieri e gli internati non ancora rientrati.","Dove si votò, il Paese era diviso. A Trento la Repubblica prese l'85 per cento, a Napoli la monarchia il 79.",{"f":"Il Post, «Sette storie sul referendum» (2016)"}],
-    5:["Il 13 giugno il governo passò i poteri di capo dello Stato ad Alcide De Gasperi, prima dei risultati definitivi. Umberto II denunciò il gesto come illegale, ma partì il giorno stesso, in aereo.","La tensione era altissima. A un ministro del re De Gasperi avrebbe detto: entro stasera, o lei verrà a trovare me in carcere, o io verrò a trovare lei. Il carcere era Regina Coeli."]}
+    5:["Il 13 giugno il governo passò i poteri di capo dello Stato ad Alcide De Gasperi, prima dei risultati definitivi. Umberto II denunciò il gesto come illegale, ma partì il giorno stesso, in aereo.","La tensione era altissima. A un ministro del re De Gasperi avrebbe detto: entro stasera, o lei verrà a trovare me in carcere, o io verrò a trovare lei. Il carcere era Regina Coeli."]},
+  miracolo:{
+    1:["Nel giorno della prima puntata, nel novembre del 1955, i televisori accesi erano circa ottantamila. Un apparecchio costava circa 450 mila lire: quasi quanto la Fiat 500, che due anni dopo ne costerà 490 mila.","Per questo la televisione, all'inizio, si guardava insieme. Nel 1966 l'aveva il 60 per cento delle famiglie, come il frigorifero. La lavatrice era ancora in una casa su tre.",{"f":"Panorama, «La Fiat 500 compie 60 anni» (2017)"}],
+    2:["Il Financial Times premiava ogni anno la valuta più solida. Il riconoscimento alla lira è di solito datato 1959 o 1960, a seconda di chi lo racconta.","Il cambio con il dollaro era fermo: circa 625 lire, dal 1949 al 1971. Per le imprese che vendevano all'estero voleva dire poter fare i conti in anticipo."],
+    3:["Era un circolo vizioso: per avere la residenza serviva un lavoro, e senza residenza trovare un lavoro regolare era difficile. Alla fine degli anni Cinquanta le persone in questa condizione erano circa un milione.","A Milano la mensa comunale era riservata ai residenti: gli altri potevano contare solo sulla Chiesa e sugli enti privati. Eppure la Costituzione, dal 1948, garantiva a tutti di vivere dove volevano."],
+    4:["La prima serie era davvero essenziale: dietro c'era solo una panchetta, buona per qualche bagaglio o al massimo per due bambini.","La Fiat corse ai ripari in pochi mesi, con una versione più curata e una più economica. Solo dopo la 500 diventò il simbolo di quegli anni."],
+    5:["Milano, Torino e Genova accolsero in quegli anni più di un milione e mezzo di persone. In tutta Italia, tra il 1955 e il 1970, a cambiare regione furono circa nove milioni.","Per il Mezzogiorno lo Stato aveva creato nel 1950 un ente apposito, la Cassa per il Mezzogiorno. Ma il lavoro era soprattutto al Nord, e chi poteva partiva."]},
+  moro:{
+    1:["Il governo era guidato da Giulio Andreotti, ed era formato solo dalla Democrazia Cristiana. I comunisti lo sostenevano dall'esterno: per la prima volta dopo molti anni votavano a favore.","La fiducia passò lo stesso giorno del rapimento, in poche ore: 545 sì e 30 no alla Camera. Moro era l'uomo che più aveva lavorato a quell'accordo."],
+    3:["Il fronte della fermezza temeva che cedere una volta avrebbe incoraggiato altri rapimenti. Con i democristiani c'erano repubblicani, liberali, socialdemocratici e, soprattutto, i comunisti.","Una via d'uscita la cercarono i socialisti di Craxi. Le lettere di Moro chiedevano di trattare: alcune furono ritrovate solo dopo, in un covo di Milano, in via Monte Nevoso."],
+    4:["Il nome arrivò alla polizia tramite Romano Prodi, allora professore a Bologna, che era presente. Gli agenti cercarono nel paese di Gradoli, e non trovarono nulla.","Il covo di via Gradoli fu scoperto il 18 aprile, per una perdita d'acqua. Il capo dei brigatisti, Mario Moretti, era uscito da poche ore. C'è chi pensa a una fonte da proteggere e chi a una coincidenza: nessuna ipotesi è stata provata.",{"f":"L'Unione Sarda, sul covo di via Gradoli"}],
+    5:["Via Caetani dista circa 150 metri da via delle Botteghe Oscure, sede dei comunisti, e circa il doppio da piazza del Gesù, sede dei democristiani.","La frase «a metà strada» ebbe fortuna perché sembrava un messaggio: Moro ucciso tra i due partiti che aveva cercato di avvicinare. Il significato simbolico resta, la misura no."],
+    6:["La famiglia chiese di rispettare la volontà di Moro: nessuna cerimonia pubblica, nessun lutto nazionale, nessun funerale di Stato. Lo seppellì in privato, a Torrita Tiberina.","La cerimonia ufficiale si tenne lo stesso, il 13 maggio, a San Giovanni in Laterano. C'era anche Paolo Sesto, che di Moro era amico."]},
+  muro:{
+    1:["La frase arrivò in una conferenza stampa, rispondendo a una domanda sul confine a Berlino. Due mesi dopo, la notte del 13 agosto, i lavori cominciarono.","Tra il 1949 e il 1961 se n'erano andati tra 2 milioni e 700 mila e 3 milioni di persone. Per la Germania Est era un'emorragia, e Berlino era la porta ancora aperta."],
+    2:["Il Muro non separava solo l'Est dall'Ovest della città. Chiudeva da ogni lato Berlino Ovest, che si trovava in mezzo al territorio della Germania Est.","Le 140 vittime sono quelle accertate finora: persone uccise al Muro, o morte per cause legate direttamente al confine. Il conteggio è frutto di anni di ricerca, nome per nome."],
+    3:["«Berliner», in tedesco, è anche il nome di un dolce ripieno: da qui la leggenda della gaffe. Ma davanti a quella folla il senso era chiarissimo: anch'io sono di Berlino.","La frase non era nel discorso battuto a macchina. Kennedy la provò poco prima, con l'aiuto dell'interprete Robert Lochner."],
+    4:["Schabowski, secondo una ricostruzione, non era alla riunione in cui il testo era stato discusso: per questo rispose a caso. Il nuovo regolamento doveva partire la mattina del 10 novembre.","Il verdetto è «quasi» perché l'errore da solo non basta. A trasformarlo in un fatto storico fu la gente, che andò ai valichi quella sera stessa."],
+    5:["Jäger aveva davanti una folla che cresceva. Alle 23 e 30 fece alzare la sbarra, senza istruzioni dai suoi superiori.","Verso mezzanotte erano aperti tutti i valichi della città. Il Post parla di due eventi quasi fortuiti: l'errore di un politico, e il buon senso di una guardia di frontiera."],
+    6:["La demolizione ufficiale cominciò all'angolo tra Bernauer Strasse e Ackerstrasse. Nel centro della città fu dichiarata conclusa il 30 novembre 1990.","A vendere i pezzi era una ditta dello Stato, la Limex. All'asta del 23 giugno ce n'erano 81. Che fine abbiano fatto tutti i soldi incassati non è chiaro neanche oggi."]},
+  tangentopoli:{
+    1:["Luca Magni aveva un'impresa di pulizie, e per ogni lavoro al Pio Albergo Trivulzio doveva versare il dieci per cento a Chiesa. Il 13 febbraio lo denunciò ai carabinieri, che con Di Pietro prepararono una trappola.","Magni entrò con un microfono in una penna e una telecamera nella maniglia della valigetta. Una banconota ogni dieci era firmata. Quando uscì, entrarono i carabinieri. Il giorno dopo i giornali diedero la notizia senza troppo rilievo."],
+    2:["Il primo Craxi, intervistato dal Tg3, isola il colpevole: un mariuolo che getta un'ombra sull'immagine del partito. Chiesa, scaricato, comincia a parlare.","Il secondo Craxi, in Parlamento, allarga il discorso a tutti: il sistema è comune, e chi lo nega mente. Le due frasi sono dello stesso anno, a pochi mesi di distanza."],
+    4:["La gente veniva da un comizio della sinistra nella vicina piazza Navona, ma c'erano anche militanti del Movimento sociale, della Lega e studenti di un liceo. Craxi andava a registrare un'intervista.","Avrebbe potuto uscire dal retro: scelse l'ingresso principale, verso le otto di sera. Quelle immagini diventarono il simbolo della fine di un'epoca."],
+    5:["I numeri cambiano secondo chi li conta e fino a che anno. Quelli citati qui riguardano l'inchiesta di Milano e arrivano al 2002.","Nelle condanne ci sono anche 828 patteggiamenti: accordi in cui l'imputato accetta una pena ridotta ed evita il processo. Non tutti, poi, finirono in carcere."],
+    6:["Con la nuova legge tre quarti dei seggi andavano a chi vinceva nel singolo collegio, e solo un quarto si divideva in proporzione ai voti. La vecchia legge era proporzionale.","Nel marzo del 1994 si votò con le nuove regole, e vinse Silvio Berlusconi, con un partito nato da pochi mesi. Cambiavano i protagonisti, non la Costituzione del 1948."]}
 };
 
 // Foto e dipinti nelle scene: in "shots" si scrive "@nome". File img/<lezione>/<nome>.jpg; da/a sono i punti fra cui scorre l'inquadratura.
@@ -1443,8 +1552,88 @@ const FOTO = {
   prigionieri46:{ t:"Prigionieri di guerra italiani in America", a:"U.S. Army Signal Corps", y:"anni Quaranta", l:"Pubblico dominio", da:"16% 50%", al:"73% 50%", p:"https://commons.wikimedia.org/wiki/File:SC_180068_-_Italian_prisoners_of_war_in_America._(52613822973).jpg", dove:"referendum" },
   rossetto:{ t:"Una donna si mette il rossetto, Washington", a:"Library of Congress", y:"1943 circa", l:"Pubblico dominio", da:"100% 50%", al:"100% 50%", p:"https://commons.wikimedia.org/wiki/File:Woman_putting_on_lipstick_in_park_1a35463u.tif", dove:"referendum" },
   fabbrica:{ t:"Una fabbrica di rossetti", a:"State Library of New South Wales", y:"anni Quaranta", l:"CC0", da:"29% 50%", al:"71% 50%", p:"https://commons.wikimedia.org/wiki/File:Lipstick_production_at_Colgate-Palmolive.jpg", dove:"referendum" },
+  duomo60:{ t:"Milano, piazza Duomo", a:"Cartolina, autore sconosciuto", y:"1960", l:"Pubblico dominio", da:"40% 50%", al:"60% 50%", p:"https://commons.wikimedia.org/wiki/File:MI-Milano-1960-piazza-Duomo.jpg", dove:"miracolo", d:1 },
+  cinematv:{ t:"Al cinema per vedere «Lascia o raddoppia?» in televisione", a:"Autore sconosciuto", y:"anni Cinquanta", l:"Pubblico dominio", da:"20% 50%", al:"70% 50%", p:"https://commons.wikimedia.org/wiki/File:Televisione_in_cinema_per_Lascia_o_Raddoppia.jpg", dove:"miracolo", d:1 },
+  bongiorno:{ t:"Mike Bongiorno, Edy Campagnoli e il concorrente Marianini", a:"Autore sconosciuto", y:"1956", l:"Pubblico dominio", da:"50% 50%", al:"50% 50%", p:"https://commons.wikimedia.org/wiki/File:Mike_Bongiorno,_Edy_Campagnoli_e_Gianluigi_Marianini,_Lascia_o_raddoppia_-_1956.jpg", dove:"miracolo", d:1 },
+  repubblica60:{ t:"Milano, piazza della Repubblica", a:"Cartolina, autore sconosciuto", y:"1960", l:"Pubblico dominio", da:"30% 50%", al:"70% 50%", p:"https://commons.wikimedia.org/wiki/File:MI-Milano-1960-piazza-della-Repubblica.jpg", dove:"miracolo", d:1 },
+  centrodir:{ t:"Milano, i grattacieli del centro direzionale", a:"Cartolina, autore sconosciuto", y:"1963", l:"Pubblico dominio", da:"65% 50%", al:"90% 50%", p:"https://commons.wikimedia.org/wiki/File:MI-Milano-1963-grattacieli-centro-direzionale.jpg", dove:"miracolo", d:1 },
+  centolire:{ t:"Cento lire, il diritto", a:"TiagoLubiana", y:"1971", l:"CC0", da:"50% 50%", al:"50% 50%", p:"https://commons.wikimedia.org/wiki/File:Moeda_de_100_liras_de_1971.jpg", dove:"miracolo", d:1 },
+  viapirelli:{ t:"Milano, via Pirelli", a:"Cartolina, autore sconosciuto", y:"1963", l:"Pubblico dominio", da:"40% 50%", al:"60% 50%", p:"https://commons.wikimedia.org/wiki/File:MI-Milano-1963-Via-Pirelli.jpg", dove:"miracolo", d:1 },
+  viapacini:{ t:"Milano, via Pacini", a:"Cartolina, autore sconosciuto", y:"1960", l:"Pubblico dominio", da:"65% 50%", al:"40% 50%", p:"https://commons.wikimedia.org/wiki/File:MI-Milano-1960-Via-Pacini.jpg", dove:"miracolo", d:1 },
+  milanonotte:{ t:"Milano di notte, corso Vittorio Emanuele", a:"Cartolina, autore sconosciuto", y:"1961", l:"Pubblico dominio", da:"40% 50%", al:"60% 50%", p:"https://commons.wikimedia.org/wiki/File:MI-Milano-1961-Corso-Vittorio-Emanuele.jpg", dove:"miracolo", d:1 },
+  pirellone:{ t:"Milano, il grattacielo Pirelli", a:"Cartolina, autore sconosciuto", y:"1962", l:"Pubblico dominio", da:"50% 20%", al:"50% 10%", p:"https://commons.wikimedia.org/wiki/File:MI-Milano-1962-Grattacielo-Pirelli.jpg", dove:"miracolo", d:1 },
+  cinquecento62:{ t:"Una Fiat 500 F", a:"Charles, Port Chester", y:"foto di oggi", l:"CC0", da:"30% 50%", al:"60% 50%", p:"https://commons.wikimedia.org/wiki/File:Fiat_500F_(1962)_(55209322213).jpg", dove:"miracolo", d:1 },
+  cinquecento71:{ t:"Una Fiat 500 L del 1971", a:"Alf van Beem", y:"foto del 2010", l:"CC0", da:"45% 50%", al:"50% 50%", p:"https://commons.wikimedia.org/wiki/File:Fiat_500L_(1971).JPG", dove:"miracolo", d:1 },
+  valletta:{ t:"Vittorio Valletta nel suo ufficio alla Fiat", a:"Autore sconosciuto", y:"anni Sessanta", l:"Pubblico dominio", da:"38% 50%", al:"45% 50%", p:"https://commons.wikimedia.org/wiki/File:Vittorio_Valletta_nel_suo_ufficio_presso_lo_stabilimento_Fiat_Mirafiori,_Torino_anni_Sessanta_-_san_dl_SAN_IMG-00001318.jpg", dove:"miracolo", d:1 },
+  torino59:{ t:"Torino, panorama", a:"Cartolina, autore sconosciuto", y:"1959", l:"Pubblico dominio", da:"70% 50%", al:"40% 50%", p:"https://commons.wikimedia.org/wiki/File:TO-Torino-1959-Panorama.jpg", dove:"miracolo", d:1 },
+  cavalcavia:{ t:"Milano, cavalcavia dell’autostrada", a:"Cartolina, autore sconosciuto", y:"1960", l:"Pubblico dominio", da:"30% 50%", al:"70% 50%", p:"https://commons.wikimedia.org/wiki/File:MI-Milano-1960-cavalcavia-autostrada.jpg", dove:"miracolo", d:1 },
+  operai64:{ t:"Operai italiani emigrati nei Paesi Bassi", a:"Anefo", y:"1964", l:"CC0", da:"25% 50%", al:"75% 50%", p:"https://commons.wikimedia.org/wiki/File:Italiaanse_gastarbeiders_in_Twente_in_de_fabriek_spinnerij,_Bestanddeelnr_121-0420.jpg", dove:"miracolo", d:1 },
+  centrale62:{ t:"Milano, piazza Duca d’Aosta, davanti alla stazione Centrale", a:"Cartolina, autore sconosciuto", y:"1962", l:"Pubblico dominio", da:"35% 50%", al:"50% 50%", p:"https://commons.wikimedia.org/wiki/File:MI-Milano-1962-Piazza-Duca-D-Aosta-fg.jpg", dove:"miracolo", d:1 },
+  segni64:{ t:"Il presidente Segni inaugura l’Autostrada del Sole", a:"Autore sconosciuto", y:"4 ottobre 1964", l:"Pubblico dominio", da:"70% 50%", al:"30% 50%", p:"https://commons.wikimedia.org/wiki/File:AutoSole4X1964Segni335WP.JPG", dove:"miracolo", d:1 },
+  merizzano:{ t:"Il ponte di Merizzano sull’Autostrada del Sole", a:"Cartolina, autore sconosciuto", y:"1965", l:"Pubblico dominio", da:"40% 50%", al:"60% 50%", p:"https://commons.wikimedia.org/wiki/File:BO-Bologna-1965-Autostrada-del-Sole-ponte-Merizzano.jpg", dove:"miracolo", d:1 },
+  moro78:{ t:"Aldo Moro", a:"Anefo", y:"1978", l:"CC0", da:"50% 30%", al:"50% 20%", p:"https://commons.wikimedia.org/wiki/File:Aldo_Moro,_Bestanddeelnr_929-6267.jpg", dove:"moro", d:1 },
+  moro77:{ t:"Aldo Moro parla a Benevento", a:"Autore sconosciuto", y:"1977", l:"Pubblico dominio", da:"62% 50%", al:"70% 50%", p:"https://commons.wikimedia.org/wiki/File:Aldo_Moro_(1977).jpg", dove:"moro", d:1 },
+  berlinguer73:{ t:"Enrico Berlinguer durante le consultazioni", a:"Autore sconosciuto", y:"1973", l:"Pubblico dominio", da:"55% 50%", al:"45% 50%", p:"https://commons.wikimedia.org/wiki/File:Enrico_Berlinguer_1973.jpg", dove:"moro", d:1 },
+  andreotti78:{ t:"Giulio Andreotti", a:"Casa Bianca", y:"1978", l:"Pubblico dominio", da:"50% 10%", al:"50% 15%", p:"https://commons.wikimedia.org/wiki/File:Andreotti12.jpg", dove:"moro", d:1 },
+  rapportofani:{ t:"Il rapporto della polizia su via Fani", a:"Autore sconosciuto", y:"16 marzo 1978", l:"Pubblico dominio", da:"50% 50%", al:"50% 50%", p:"https://commons.wikimedia.org/wiki/File:Relazione_di_servizio_ps_16_marzo_1978.jpg", dove:"moro", d:1, intera:1 },
+  scorta78:{ t:"I cinque uomini della scorta", a:"Autore sconosciuto", y:"1978", l:"Pubblico dominio", da:"50% 50%", al:"50% 50%", p:"https://commons.wikimedia.org/wiki/File:Vittime_di_via_Fani.jpg", dove:"moro", d:1, intera:1 },
+  moroprigione:{ t:"Aldo Moro prigioniero delle Brigate Rosse", a:"Brigate Rosse", y:"marzo 1978", l:"Pubblico dominio", da:"50% 70%", al:"50% 40%", p:"https://commons.wikimedia.org/wiki/File:Aldo_Moro_br.jpg", dove:"moro", d:1 },
+  andreotticossiga:{ t:"Giulio Andreotti e Francesco Cossiga", a:"Autore sconosciuto", y:"dopo il 9 maggio 1978", l:"Pubblico dominio", da:"35% 50%", al:"85% 50%", p:"https://commons.wikimedia.org/wiki/File:Andreotti_cossiga.jpg", dove:"moro", d:1 },
+  craxi76:{ t:"Bettino Craxi segretario socialista", a:"ANSA", y:"1976", l:"Pubblico dominio", da:"40% 15%", al:"40% 20%", p:"https://commons.wikimedia.org/wiki/File:Craxi-neosegretarioPSI1976.jpg", dove:"moro", d:1 },
+  paolo6:{ t:"Papa Paolo VI", a:"Fotografia Felici", y:"1969", l:"Pubblico dominio", da:"50% 0%", al:"50% 10%", p:"https://commons.wikimedia.org/wiki/File:Pope_Paul_VI_1969_Portrait_(4x5_cropped).jpg", dove:"moro", d:1 },
+  bologna61:{ t:"Bologna, panorama", a:"Cartolina, autore sconosciuto", y:"1961", l:"Pubblico dominio", da:"30% 50%", al:"70% 50%", p:"https://commons.wikimedia.org/wiki/File:BO-Bologna-1961-panorama.jpg", dove:"moro", d:1 },
+  gradoli:{ t:"Gradoli, vicino a Viterbo", a:"Autore del file su Wikimedia Commons", y:"foto recente", l:"Pubblico dominio", da:"45% 50%", al:"65% 50%", p:"https://commons.wikimedia.org/wiki/File:Gradoli_2.JPG", dove:"moro", d:1 },
+  roma73:{ t:"Roma dalla cupola di San Pietro", a:"Autore sconosciuto", y:"1973", l:"Pubblico dominio", da:"40% 50%", al:"60% 50%", p:"https://commons.wikimedia.org/wiki/File:RM-Roma-1973-panorama.jpg", dove:"moro", d:1 },
+  gradolivicolo:{ t:"Un vicolo di Gradoli", a:"Slugghe", y:"2025", l:"CC0", da:"50% 30%", al:"50% 70%", p:"https://commons.wikimedia.org/wiki/File:Gradoli_Vicolo.jpg", dove:"moro", d:1 },
+  moro70:{ t:"Aldo Moro", a:"Autore sconosciuto", y:"1970", l:"Pubblico dominio", da:"45% 50%", al:"50% 50%", p:"https://commons.wikimedia.org/wiki/File:Aldo_Moro_-_2.jpg", dove:"moro", d:1 },
+  piazzagesu:{ t:"La gente in piazza del Gesù, sotto la sede della Democrazia Cristiana", a:"Autore sconosciuto", y:"1978", l:"Pubblico dominio", da:"50% 70%", al:"50% 40%", p:"https://commons.wikimedia.org/wiki/File:Piazza_del_ges%C3%B9_(2).jpg", dove:"moro", d:1 },
+  moroicar:{ t:"Aldo Moro", a:"Autore sconosciuto", y:"prima del 1978", l:"Pubblico dominio", da:"50% 10%", al:"50% 15%", p:"https://commons.wikimedia.org/wiki/File:Aldo_Moro_ICAR.jpg", dove:"moro", d:1 },
+  paolo6venezia:{ t:"Papa Paolo VI a Venezia", a:"Autore sconosciuto", y:"1972", l:"Pubblico dominio", da:"35% 50%", al:"60% 50%", p:"https://commons.wikimedia.org/wiki/File:Pope_Paul_VI_in_Venice_1972.jpg", dove:"moro", d:1 },
+  laterano:{ t:"Roma, piazza San Giovanni in Laterano", a:"Photochrom Print Collection", y:"1890-1900", l:"Pubblico dominio", da:"70% 50%", al:"30% 50%", p:"https://commons.wikimedia.org/wiki/File:Piazza_di_San_Giovanni_in_Laterano,_Rome,_Italy-LCCN2001700964.jpg", dove:"moro", d:1 },
+  morofanfani:{ t:"Aldo Moro e Amintore Fanfani", a:"Autore sconosciuto", y:"prima del 1978", l:"Pubblico dominio", da:"30% 50%", al:"75% 50%", p:"https://commons.wikimedia.org/wiki/File:Aldo_Moro_e_Amintore_Fanfani.jpg", dove:"moro", d:1 },
+  lapidemoro:{ t:"Lapide per Aldo Moro a Locorotondo", a:"Fabrizio Garrisi", y:"foto del 2024", l:"CC0", da:"50% 50%", al:"50% 50%", p:"https://commons.wikimedia.org/wiki/File:Targa_commemorativa_di_Aldo_Moro,_ucciso_dai_terroristi_delle_Brigate_Rosse_il_9_maggio_1978_-FG.jpg", dove:"moro", d:1 },
+  brandeburgo61:{ t:"Il Muro rinforzato vicino alla Porta di Brandeburgo", a:"United States Information Service", y:"ottobre 1961", l:"Pubblico dominio", da:"40% 50%", al:"70% 50%", p:"https://commons.wikimedia.org/wiki/File:Berlin_Wall_Reinforced_306-bn-104-1.jpg", dove:"muro", d:1 },
+  madre61:{ t:"Una madre di Berlino Est passa il figlio al padre, oltre il confine", a:"CIA", y:"agosto 1961", l:"Pubblico dominio", da:"30% 50%", al:"45% 50%", p:"https://commons.wikimedia.org/wiki/File:A_Mother_in_East_Berlin_-_Flickr_-_The_Central_Intelligence_Agency.jpg", dove:"muro", d:1 },
+  ulbricht:{ t:"Walter Ulbricht", a:"Anefo", y:"1960", l:"CC0", da:"50% 15%", al:"50% 20%", p:"https://commons.wikimedia.org/wiki/File:Opvolger_van_Pieck,_Walter_Ulbricht,_Bestanddeelnr_911-5926.jpg", dove:"muro", d:1 },
+  prinzenstrasse:{ t:"Berlino Est, Prinzenstrasse", a:"CIA", y:"14 ottobre 1961", l:"Pubblico dominio", da:"30% 50%", al:"60% 50%", p:"https://commons.wikimedia.org/wiki/File:Prinzenstrasse_in_East_Berlin_-_Flickr_-_The_Central_Intelligence_Agency.jpg", dove:"muro", d:1 },
+  milizie61:{ t:"Le milizie operaie bloccano la Porta di Brandeburgo", a:"CIA", y:"agosto 1961", l:"Pubblico dominio", da:"20% 50%", al:"70% 50%", p:"https://commons.wikimedia.org/wiki/File:East_Berlin_Workers%27_Militia_-_Flickr_-_The_Central_Intelligence_Agency.jpg", dove:"muro", d:1 },
+  costruzione61:{ t:"Operai costruiscono il Muro", a:"National Archives", y:"20 novembre 1961", l:"Pubblico dominio", da:"25% 50%", al:"50% 50%", p:"https://commons.wikimedia.org/wiki/File:Berlin_Wall_1961-11-20.jpg", dove:"muro", d:1 },
+  confinealto:{ t:"Il confine tra Berlino Ovest e Berlino Est dall’alto", a:"AlliiertenMuseum, Berlino", y:"data incerta", l:"CC0", da:"40% 50%", al:"60% 50%", p:"https://commons.wikimedia.org/wiki/File:Heidekrautbahn_Berliner_Mauer_Kopenhagener_Stra%C3%9Fe.jpg", dove:"muro", d:1 },
+  potsdamer61:{ t:"Il Muro a Potsdamer Platz", a:"Dipartimento della Difesa degli Stati Uniti", y:"22 novembre 1961", l:"Pubblico dominio", da:"60% 50%", al:"30% 50%", p:"https://commons.wikimedia.org/wiki/File:Potsdamer_Platz,_1961-11-22.jpg", dove:"muro", d:1 },
+  kennedyfolla:{ t:"La folla ascolta Kennedy a Berlino Ovest", a:"Robert Knudsen, Casa Bianca", y:"26 giugno 1963", l:"Pubblico dominio", da:"40% 50%", al:"60% 50%", p:"https://commons.wikimedia.org/wiki/File:JFK_speech_Ich_bin_ein_berliner_1.jpg", dove:"muro", d:1 },
+  kennedyfoglio:{ t:"Il foglio di Kennedy con le frasi in tedesco", a:"John F. Kennedy", y:"26 giugno 1963", l:"Pubblico dominio", da:"50% 50%", al:"50% 50%", p:"https://commons.wikimedia.org/wiki/File:Kennedyspeechcard.gif", dove:"muro", d:1, intera:1 },
+  kennedymuro:{ t:"Kennedy guarda oltre il Muro", a:"Governo degli Stati Uniti", y:"26 giugno 1963", l:"Pubblico dominio", da:"25% 50%", al:"45% 50%", p:"https://commons.wikimedia.org/wiki/File:President_John_F._Kennedy_inspects_the_Berlin_Wall_during_his_visit_to_West_Berlin.jpg", dove:"muro", d:1 },
+  muro89:{ t:"Il Muro visto da Berlino Ovest", a:"Angr", y:"giugno 1989", l:"Pubblico dominio", da:"30% 50%", al:"60% 50%", p:"https://commons.wikimedia.org/wiki/File:Berlin_Wall_(June_1989).jpg", dove:"muro", d:1 },
+  checkpoint87:{ t:"Checkpoint Charlie", a:"Jochims", y:"1987", l:"CC0", da:"35% 50%", al:"60% 50%", p:"https://commons.wikimedia.org/wiki/File:Berliner_Mauer_1987_00010005.jpg", dove:"muro", d:1 },
+  controllo89:{ t:"Una guardia controlla le auto a Potsdamer Platz", a:"F. Lee Corkran", y:"14 novembre 1989", l:"Pubblico dominio", da:"60% 50%", al:"45% 50%", p:"https://commons.wikimedia.org/wiki/File:Opening_Berlin_Wall_at_Potsdamer_Platz,_DF-ST-91-01388.jpg", dove:"muro", d:1 },
+  trabant89:{ t:"I berlinesi dell’Est passano a Checkpoint Charlie", a:"F. Lee Corkran", y:"14 novembre 1989", l:"Pubblico dominio", da:"30% 50%", al:"60% 50%", p:"https://commons.wikimedia.org/wiki/File:Checkpoint_Charlie_Nov._1989,_Ostberliner_%C3%BCberqueren_zum_ersten_Mal_die_Grenze_nach_Westberlin_ohne_Grenzkontrolle._DF-ST-91-01399.jpg", dove:"muro", d:1 },
+  guardie89:{ t:"Guardie della Germania Est", a:"F. Lee Corkran", y:"22 dicembre 1989", l:"Pubblico dominio", da:"30% 50%", al:"70% 50%", p:"https://commons.wikimedia.org/wiki/File:Volkspolizei_in_Berlin_1989.JPEG", dove:"muro", d:1 },
+  tramonto89:{ t:"Due guardie sul Muro al tramonto", a:"F. Lee Corkran", y:"14 novembre 1989", l:"Pubblico dominio", da:"38% 50%", al:"48% 50%", p:"https://commons.wikimedia.org/wiki/File:East_German_policemen,_Berlin_Wall_at_sunset.JPEG", dove:"muro", d:1 },
+  folla89:{ t:"La folla all’apertura del Muro", a:"British Army", y:"novembre 1989", l:"Pubblico dominio", da:"45% 50%", al:"60% 50%", p:"https://commons.wikimedia.org/wiki/File:THE_BERLIN_WALL_1961_-_1989_CT2246.jpg", dove:"muro", d:1 },
+  piccone89:{ t:"Un piccone sul Muro", a:"Vietinghoff", y:"10 novembre 1989", l:"CC0", da:"50% 20%", al:"50% 30%", p:"https://commons.wikimedia.org/wiki/File:Berlin-Mauerfall-3-10-November-1989.jpg", dove:"muro", d:1 },
+  gru89:{ t:"Una gru toglie pezzi del Muro", a:"F. Lee Corkran", y:"21 dicembre 1989", l:"Pubblico dominio", da:"50% 20%", al:"50% 60%", p:"https://commons.wikimedia.org/wiki/File:Crane_in_East_Berlin_in_1989.JPEG", dove:"muro", d:1 },
+  grunotte89:{ t:"Una gru apre il Muro alla Porta di Brandeburgo", a:"F. Lee Corkran", y:"21 dicembre 1989", l:"Pubblico dominio", da:"35% 50%", al:"60% 50%", p:"https://commons.wikimedia.org/wiki/File:Crane_removed_part_of_Wall_Brandenburg_Gate.jpg", dove:"muro", d:1 },
+  pezzi90:{ t:"Pezzi del Muro in vendita", a:"Rieste", y:"gennaio 1990", l:"CC0", da:"45% 50%", al:"60% 50%", p:"https://commons.wikimedia.org/wiki/File:Mauerspecht1.jpg", dove:"muro", d:1 },
+  sulmuro89:{ t:"Berlinesi seduti sul Muro", a:"Vietinghoff", y:"10 novembre 1989", l:"CC0", da:"40% 50%", al:"70% 50%", p:"https://commons.wikimedia.org/wiki/File:Berlin-Mauerfall-2-10-November-1989.jpg", dove:"muro", d:1 },
+  festa89:{ t:"La festa vista dal Muro", a:"Vietinghoff", y:"10 novembre 1989", l:"CC0", da:"70% 50%", al:"55% 50%", p:"https://commons.wikimedia.org/wiki/File:Berlin-Mauerfall-1-10-November-1989.jpg", dove:"muro", d:1 },
+  dipietro:{ t:"Antonio Di Pietro", a:"Middio", y:"foto del 2009", l:"Pubblico dominio", da:"50% 20%", al:"50% 25%", p:"https://commons.wikimedia.org/wiki/File:Antonio_Di_Pietro_4.jpg", dove:"tangentopoli", d:1 },
+  refettoriomorbelli:{ t:"Angelo Morbelli, il refettorio del Pio Albergo Trivulzio", a:"Angelo Morbelli", y:"1884 circa", l:"Pubblico dominio", da:"40% 50%", al:"60% 50%", p:"https://commons.wikimedia.org/wiki/File:Angelo_Morbelli_-_Refettorio_del_Pio_Albergo_Trivulzio_prima_del_1910,_oggi_Palazzo_delle_Stelline.jpg", dove:"tangentopoli", d:1 },
+  centolireretro:{ t:"Cento lire, il rovescio", a:"TiagoLubiana", y:"1971", l:"CC0", da:"50% 50%", al:"50% 50%", p:"https://commons.wikimedia.org/wiki/File:Moeda_de_100_liras_de_1971_-_reverso.jpg", dove:"tangentopoli", d:1 },
+  refettorio1900:{ t:"Il refettorio del Pio Albergo Trivulzio, Milano", a:"Arnaldo Ferraguti", y:"1900", l:"Pubblico dominio", da:"55% 50%", al:"40% 50%", p:"https://commons.wikimedia.org/wiki/File:Milano._Il_refettorio_del_Pio_Albergo_Trivulzio.jpg", dove:"tangentopoli", d:1 },
+  partita1904:{ t:"Angelo Morbelli, Una partita interessante", a:"Angelo Morbelli", y:"1904", l:"Pubblico dominio", da:"60% 50%", al:"75% 50%", p:"https://commons.wikimedia.org/wiki/File:Una_partita_interessante_-_Angelo_Morbelli.jpg", dove:"tangentopoli", d:1 },
+  craxi87:{ t:"Bettino Craxi", a:"Autore sconosciuto", y:"prima del 1987", l:"Pubblico dominio", da:"50% 15%", al:"50% 20%", p:"https://commons.wikimedia.org/wiki/File:Bettino_Craxi-1.jpg", dove:"tangentopoli", d:1 },
+  andreottiforlani:{ t:"Giulio Andreotti e Arnaldo Forlani al congresso democristiano", a:"Autore sconosciuto", y:"1989", l:"Pubblico dominio", da:"30% 50%", al:"60% 50%", p:"https://commons.wikimedia.org/wiki/File:Andreotti_Forlani.jpg", dove:"tangentopoli", d:1 },
+  falconeborsellino:{ t:"Giovanni Falcone, Paolo Borsellino e Antonino Caponnetto", a:"Autore sconosciuto", y:"prima del 1992", l:"Pubblico dominio", da:"8% 50%", al:"85% 50%", p:"https://commons.wikimedia.org/wiki/File:Caponnetto_Falcone_Borsellino.jpg", dove:"tangentopoli", d:1 },
+  borsellino:{ t:"Paolo Borsellino", a:"Autore sconosciuto", y:"prima del 1992", l:"Pubblico dominio", da:"50% 10%", al:"50% 15%", p:"https://commons.wikimedia.org/wiki/File:PaoloBorsellino.jpg", dove:"tangentopoli", d:1 },
+  montecitorio1882:{ t:"La folla davanti a Montecitorio", a:"Dante Paolocci", y:"1882", l:"Pubblico dominio", da:"40% 50%", al:"60% 50%", p:"https://commons.wikimedia.org/wiki/File:Montecitorio_si_aspetta_l%E2%80%99apertura_della_tribuna_pubblica.jpg", dove:"tangentopoli", d:1 },
+  navona:{ t:"Roma, piazza Navona", a:"Roundtheworld", y:"2010", l:"Pubblico dominio", da:"60% 50%", al:"30% 50%", p:"https://commons.wikimedia.org/wiki/File:Piazza_Navona1.JPG", dove:"tangentopoli", d:1 },
+  milano65:{ t:"Milano, panorama", a:"Cartolina, autore sconosciuto", y:"1965", l:"Pubblico dominio", da:"30% 50%", al:"70% 50%", p:"https://commons.wikimedia.org/wiki/File:MI-Milano-1965-Panorama.jpg", dove:"tangentopoli", d:1 },
+  duomo63:{ t:"Milano, il Duomo dall’alto", a:"Cartolina, autore sconosciuto", y:"1963", l:"Pubblico dominio", da:"60% 50%", al:"75% 50%", p:"https://commons.wikimedia.org/wiki/File:MI-Milano-1963-Duomo-panorama.jpg", dove:"tangentopoli", d:1 },
+  campane1899:{ t:"Le campane di Montecitorio", a:"Autore sconosciuto", y:"1899", l:"Pubblico dominio", da:"50% 50%", al:"50% 50%", p:"https://commons.wikimedia.org/wiki/File:Montecitorio_Le_famose_campane_che_suonano_all%E2%80%99apertura_della_Camera_dei_deputati_(xilografia).jpg", dove:"tangentopoli", d:1 },
+  bossiberlusconi:{ t:"Umberto Bossi e Silvio Berlusconi", a:"Autore sconosciuto", y:"1997", l:"Pubblico dominio", da:"35% 50%", al:"75% 50%", p:"https://commons.wikimedia.org/wiki/File:Umberto_Bossi_e_Silvio_Berlusconi_nel_1997.jpg", dove:"tangentopoli", d:1 },
+  madonnina:{ t:"La Madonnina del Duomo di Milano", a:"Cartolina, autore sconosciuto", y:"1960", l:"Pubblico dominio", da:"50% 15%", al:"50% 30%", p:"https://commons.wikimedia.org/wiki/File:MI-Milano-1960-Duomo-La-Madonnina.jpg", dove:"tangentopoli", d:1 }
 };
-const fotoHTML = (id, k, da, al, z) => { const m = FOTO[id], u = `img/${m.dove}/${id}.jpg`; return `<div class="fondo" style="background-image:url('${u}')"></div><div class="foto${m.intera && !z ? " intera" : ""}"><img src="${u}" alt="" style="--da:${da||m.da};--al:${al||m.al};--z:${z||1}"></div><div class="dida">${esc(m.a)}, ${esc(m.y)}</div>`; };
+const fotoHTML = (id, k, da, al, z) => { const m = FOTO[id], u = `img/${m.dove}/${id}.jpg`; return `<div class="fondo" style="background-image:url('${u}')"></div><div class="foto${m.intera && !z ? " intera" : ""}"><img src="${u}" alt="" style="--da:${da||m.da};--al:${al||m.al};--z:${z||1}"></div><div class="dida">${esc(m.d ? m.t : m.a)}, ${esc(m.y)}</div>`; };
 
 // Voce registrata: lezione -> scena -> frase -> istante (ms) in cui comincia ogni parola. La riempie esporta.js; nell'artifact resta vuota.
 const AUDIO = {"cesare":[[[180,505,868,1081,1332,1620]],[[0,670,1064,1739,2340,3790,4183,4530,4742,5225,5483,5695,5952],[6930,7166,7610,7805,8083,8278],[9100,9337,9781,9976,10254,10449,11250,11549,11982,12192,13540,14027,14242,14638]],[[0,205,798,1114,1852,2334,2983],[4240,4674,4975,5275,5485,5696,6175,6699,6865],[7860,8198,8668,9049,9300,9682,10020]],[[0,439,928,1166,1554,1791,2129],[3070,3307,3694,4384,4671,5900,6108,7060,7259,7501],[9110,10050,10980,11253,11478,11894,12166,12344,12855]],[[0,229,705,1081,1261,1879,2108,2678,2858,3136,3560,3838],[4800,5001,5287,5659,5859,6060,6517,6846,7175,7376],[8260,8613,8861,9267,9673,10132,10432,10733,11244,11545,12109]],[[0,489,887,1148,1545,1897,2249,2556,2817],[3700,4510,5093,5775,6059,6442,6677,7540,7915,8450],[9540,9782,10280,10522,10970,11211,11607,12055]],[[0,163,722,1193,1620,1827],[2890,3461,3807,4198,4589,5210,5461,6030],[7230,7453,7753,7898,8610,8961,9175,9617,9785,10045,10259]]],"referendum":[[[160,634,1744,2000,2691,3110,3420,3622]],[[0,363,1044,1725,2088,2832,3068],[4770,5114,5502,5846,6190,6445,6833,7043,7960,8382,8969],[10180,10413,10722,11152,11335,11568,11900,12281,12612,13142]],[[0,231,657,888,2030,2217,2504,2792,3431,3669,4057,4344,4581],[5760,5964,6428,6762,7053,7560,7764,8229,8433,9440,9696,10132,10388,10913,11124],[11900,12097,12346,13020,13323,13572,14500,15005,15192,15379,15605]],[[0,256,946,1202,1621,2153,2681,2882,3607,3971,4810,5059,5679,6197,6710,6907,7612],[8500,8664,9095,9569,9778,10208,10550,10758,11144],[11900,12122,12722,13133,13356,13672,14036,14850,15009,15254,15456,15744,16074,16276,16650,17023,17225,17727,17929]],[[0,213,517,684,898,1292,1776,2397,2610,3540,3785,4083,4328],[5960,6201,6750,7247,7438,7679,8176,8623,8915,9413],[10340,10495,10901,11056,11629,11826,12190,12428,12792]],[[0,549,815,1025,1291,1558,1824,2390,2692,3400,3658],[4580,4739,5155,5357,5645,6019,6221,6820,7329,7786,8138],[8920,9140,9597,10004,10224,10443,10803,11070,11290,12120,12346,12765,12992,13459,13685,14008,14475,14701]],[[0,286,880,1408,1694,2525,3053,3582,3867,4396,4803,5634,6102],[6940,7231,8071,8519,9843,10448,10817],[12340,12575,12892,13045,13680,14043,14265,14722,14896,15165,15387]]]};
@@ -1497,7 +1686,7 @@ function storyMount(){
   const l = view.lesson, st = STORIES[l.id]; let ferma = null, riparti = null, i = 0, timers = [], ticker = 0, pace = 1, senzaTracce = false;   // senzaTracce: una traccia registrata manca, tutta la lezione prosegue con la voce del dispositivo
   app.innerHTML = `<div class="story" id="story"><div class="art" id="s-art"></div><div class="shade"></div>
     <div class="segs">${st.scenes.map(()=>`<i><b></b></i>`).join("")}</div>
-    <div class="shead"><button class="sbtn" data-sx>Esci</button><span>${esc(st.di || "La storia della")}<br><strong>· ${esc(st.title)} ·</strong></span><button class="sbtn" data-voice></button></div>
+    <div class="shead"><button class="sbtn" data-sx>${FRECCIA}Menu</button><span>${esc(st.di || "La storia della")}<br><strong>· ${esc(st.title)} ·</strong></span><button class="sbtn" data-voice></button></div>
     <div id="s-claim"></div><div class="cap" id="s-cap" aria-hidden="true"></div><div class="sr" id="s-line" aria-live="polite"></div><div class="hint" id="s-hint"></div></div>`;
   const root = document.getElementById("story"), $ = id => document.getElementById(id);
   const vbtn = root.querySelector("[data-voice]");
@@ -1588,7 +1777,7 @@ function storyMount(){
     if(e.target.closest(".foglio")) return;
     if(e.target.closest("[data-piu]")){ apri(); return; }
     const b = e.target.closest("button");
-    if(b && "sx" in b.dataset){ storyStop(); view.lesson = null; view.story = false; render(); return; }
+    if(b && "sx" in b.dataset){ storyStop(); menu(); render(); return; }
     if(b && "voice" in b.dataset){ voiceOn = !voiceOn; voiceLabel(); try{ tts?.stop(); }catch(e){} show(i); return; }
     const x = e.clientX - root.getBoundingClientRect().left;
     if(x < root.clientWidth/3) show(Math.max(0, i-1));
@@ -1610,9 +1799,20 @@ function shuffleNotSorted(n){ let a; do{ a=shuffle(n); }while(a.every((v,i)=>v==
 app.addEventListener("click", e => {
   const b = e.target.closest("button"); if(!b) return;
   const d = b.dataset;
-  if("tab" in d){ if(view.tab === "path" && d.tab !== "path") pagine[pagine.length-1].y = window.scrollY; if(d.tab === "path" && view.tab === "path"){ pagine = [{ p:"home" }]; cerca = ""; tipo = "tutto"; } view.tab = d.tab; }
+  if("tab" in d){ if(view.tab === "path" && d.tab !== "path") pagine[pagine.length-1].y = window.scrollY; if(d.tab === "path"){ if(view.tab === "path" && pagine.length === 1){ pagine = [{ p:"home" }]; cerca = ""; tipo = "tutto"; epAperta = -1; perScelto = ""; } else menu(); } view.tab = d.tab; }
+  else if("menu" in d) menu();
+  else if("ep" in d || "per" in d){
+    const k = "ep" in d ? "ep" : "per", v = d[k], nav = app.querySelector(".indice"), scorso = nav.scrollTop;
+    if(k === "ep"){ epAperta = epAperta === +v ? -1 : +v; perScelto = ""; } else perScelto = perScelto === v ? "" : v;
+    const due = app.querySelector(".due").getBoundingClientRect().top + window.scrollY;
+    pagine[pagine.length-1].y = largo.matches ? Math.min(window.scrollY, due) : window.scrollY;
+    render();
+    const q = app.querySelector(`.indice [data-${k}="${v}"]`); app.querySelector(".indice").scrollTop = scorso; q.focus({ preventScroll:true });
+    if(largo.matches) q.scrollIntoView({ block:"nearest" });
+    else { const alto = q.getBoundingClientRect().top; if(alto < 0) window.scrollBy(0, alto - 60); }   // sul telefono la voce toccata resta in vista
+    return;
+  }
   else if("vai" in d) vai(d.vai);
-  else if("indietro" in d){ if(pagine.length > 1) pagine.pop(); }
   else if("tipo" in d){ tipo = d.tipo; pagine[pagine.length-1].y = window.scrollY; }
   else if("salta" in d){ document.getElementById("p-"+d.salta).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); return; }
   else if("lesson" in d){ view.lesson = LESSONS.find(l=>l.id===d.lesson); view.step=0; view.correct=0; view.story = d.lesson in STORIES; prepQ(); }
