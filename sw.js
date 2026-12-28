@@ -1,12 +1,31 @@
 // Tempora: uso senza connessione.
-// La pagina si prende dalla rete quando c'è (così gli aggiornamenti arrivano subito)
-// e dalla copia salvata quando non c'è. Icone e manifest si prendono dalla copia salvata.
-const CACHE = 'tempora-v1';
+// - La pagina si prende dalla rete quando c'è (così gli aggiornamenti arrivano subito)
+//   e dalla copia salvata quando non c'è.
+// - Le immagini elencate in img/elenco.json si salvano tutte, anche quelle non ancora viste.
+// - Ogni altro file dello stesso sito si salva la prima volta che viene aperto.
+const CACHE = 'tempora-v2';
 const FILES = ['./', 'index.html', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
+// Salva le immagini dell'elenco che mancano. Un'immagine che non si scarica non blocca le altre.
+async function salvaImmagini() {
+  try {
+    const res = await fetch('img/elenco.json', { cache: 'no-cache' });
+    if (!res.ok) return;
+    const nomi = await res.json();
+    const cache = await caches.open(CACHE);
+    await Promise.all(nomi.map(async (nome) => {
+      const url = 'img/' + nome;
+      if (await cache.match(url)) return;
+      try { const r = await fetch(url); if (r.ok) await cache.put(url, r); } catch (e) {}
+    }));
+  } catch (e) {}
+}
+
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(CACHE).then((c) => c.addAll(FILES)).then(salvaImmagini).then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', (e) => {
@@ -26,12 +45,17 @@ self.addEventListener('fetch', (e) => {
       fetch(req)
         .then((res) => {
           const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put('index.html', copy));
+          e.waitUntil(caches.open(CACHE).then((c) => c.put('index.html', copy)).then(salvaImmagini));
           return res;
         })
         .catch(() => caches.match('index.html'))
     );
   } else {
-    e.respondWith(caches.match(req).then((hit) => hit || fetch(req)));
+    e.respondWith(
+      caches.match(req).then((hit) => hit || fetch(req).then((res) => {
+        if (res.ok) { const copy = res.clone(); e.waitUntil(caches.open(CACHE).then((c) => c.put(req, copy))); }
+        return res;
+      }))
+    );
   }
 });

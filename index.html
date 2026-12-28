@@ -58,6 +58,14 @@ a{color:var(--accent)}
 .unit-head{background:var(--accent);color:var(--accent-ink);border-radius:14px;padding:14px 16px;margin-bottom:6px}
 .unit-head p{margin:4px 0 0;font-size:14px;opacity:.9}
 .unit-head h2{font-size:21px}
+.unit-head{overflow:hidden}
+.upic{display:block;width:calc(100% + 32px);height:132px;margin:-14px -16px 12px;object-fit:cover}
+.node .npic{flex:none;align-self:stretch;width:84px;min-height:92px;height:auto;margin:-12px 0 -12px -14px;object-fit:cover;border-radius:11px 0 0 11px;background:var(--line)}
+.node .ntext{min-width:0;flex:1}
+.credit{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;font-size:15px}
+.credit img{flex:none;width:72px;height:72px;object-fit:cover;border-radius:8px;background:var(--line)}
+.credit b,.credit span{display:block}
+.credit span{color:var(--muted);font-size:14px}
 .rail{position:relative;display:flex;flex-direction:column;gap:0;padding-left:74px}
 .rail::before{content:"";position:absolute;left:62px;top:0;bottom:0;width:3px;background:var(--line)}
 .node{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
@@ -65,13 +73,13 @@ a{color:var(--accent)}
 .node .year{position:absolute;left:-74px;width:48px;text-align:right;font-family:var(--display);font-weight:600;font-size:13px;color:var(--muted);line-height:1.1}
 .node b{display:block;font-size:17px}
 .node .sub{font-size:13px;color:var(--muted)}
-.node .badge{margin-left:auto;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.node .badge{display:inline-block;margin-top:7px;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
 .node.done::before{background:var(--good);border-color:var(--good)}
 .node.done .badge{background:var(--good-bg);color:var(--good)}
 .node.next{border:2px solid var(--accent)}
 .node.next::before{border-color:var(--accent);background:var(--gold)}
 .node.next .badge{background:var(--accent);color:var(--accent-ink)}
-.node.locked{opacity:.55;cursor:not-allowed}
+.node.locked{opacity:.7;cursor:not-allowed}
 .node.locked .badge{background:var(--line);color:var(--muted)}
 
 .lesson{display:flex;flex-direction:column;flex:1;padding-top:14px}
@@ -451,6 +459,36 @@ const UNITS = [
 ];
 const LESSONS = UNITS.flatMap(u => u.lessons);
 
+// Immagini del menu: file img/<id lezione>.jpg e img/u-<id unità>.jpg. Solo pubblico dominio o CC0, licenza letta su Wikimedia Commons.
+// t titolo, a autore, y anno, l licenza, f punto da tenere in vista nel ritaglio, p pagina di provenienza.
+const IMMAGINI = {
+  "u-roma":{ t:"Interno del Pantheon", a:"Giovanni Paolo Panini", y:"1734 circa", l:"CC0", f:"50% 22%", p:"https://commons.wikimedia.org/wiki/File:Giovanni_Paolo_Panini,_Interior_of_the_Pantheon,_Rome,_c._1734,_NGA_165.jpg" },
+  "cesare":{ t:"La morte di Cesare", a:"Vincenzo Camuccini", y:"1804-1805", l:"Pubblico dominio", f:"58% 50%", p:"https://commons.wikimedia.org/wiki/File:Vincenzo_Camuccini_-_La_morte_di_Cesare.jpg" },
+  "augusto":{ t:"Augusto di Prima Porta, Musei Vaticani", a:"Foto di Giacomo Brogi", y:"prima del 1881", l:"Pubblico dominio", f:"50% 8%", p:"https://commons.wikimedia.org/wiki/File:Brogi,_Giacomo_(1822-1881)_-_n._4123_-_Roma_-_Vaticano_-_Cesare_Augusto_-_Statua_in_marmo.jpg" },
+  "bisanzio":{ t:"Santa Sofia a Costantinopoli", a:"Louis Haghe, da Gaspare Fossati", y:"1852", l:"Pubblico dominio", f:"70% 50%", p:"https://commons.wikimedia.org/wiki/File:Aya_Sofia,_Constantinople_(BM_1889,0603.108).jpg" },
+  "u-mondo":{ t:"Planisfero di Cantino", a:"Cartografo portoghese anonimo", y:"1502", l:"Pubblico dominio", f:"45% 50%", p:"https://commons.wikimedia.org/wiki/File:Cantino_planisphere_(1502).jpg" },
+  "colombo":{ t:"Sbarco di Colombo", a:"Dióscoro Puebla", y:"1862", l:"Pubblico dominio", f:"42% 60%", p:"https://commons.wikimedia.org/wiki/File:Desembarco_de_Col%C3%B3n_de_Di%C3%B3scoro_Puebla.jpg" },
+  "lutero":{ t:"Ritratto di Martin Lutero", a:"Lucas Cranach il Vecchio", y:"1529", l:"Pubblico dominio", f:"50% 30%", p:"https://commons.wikimedia.org/wiki/File:Martin_Luther_by_Cranach-restoration.jpg" },
+  "u-moderna":{ t:"Il giuramento della Pallacorda", a:"Da Jacques-Louis David", y:"dopo il 1791", l:"Pubblico dominio", f:"50% 72%", p:"https://commons.wikimedia.org/wiki/File:Serment_du_Jeu_de_Paume_-_Jacques-Louis_David.jpg" },
+  "america":{ t:"La Dichiarazione d'indipendenza", a:"John Trumbull", y:"1819", l:"Pubblico dominio", f:"58% 62%", p:"https://commons.wikimedia.org/wiki/File:Declaration_of_Independence_(1819),_by_John_Trumbull.jpg" },
+  "rivoluzione":{ t:"La presa della Bastiglia", a:"Jean-Pierre Houël", y:"1789", l:"Pubblico dominio", f:"30% 50%", p:"https://commons.wikimedia.org/wiki/File:Prise_de_la_Bastille.jpg" },
+  "napoleone":{ t:"Napoleone nel suo studio", a:"Jacques-Louis David", y:"1812", l:"Pubblico dominio", f:"50% 12%", p:"https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg" },
+  "u-unita":{ t:"I bersaglieri alla presa di Porta Pia", a:"Michele Cammarano", y:"XIX secolo", l:"Pubblico dominio", f:"50% 45%", p:"https://commons.wikimedia.org/wiki/File:I_bersaglieri_alla_presa_di_Porta_Pia._Autore_Michelle_Cammarano.jpg" },
+  "risorgimento":{ t:"Giuseppe Garibaldi", a:"Fratelli Alinari", y:"1867 circa", l:"Pubblico dominio", f:"50% 12%", p:"https://commons.wikimedia.org/wiki/File:Garibaldi_(1866).jpg" },
+  "grandeguerra":{ t:"Mitraglieri italiani sul monte Grappa", a:"Autore sconosciuto", y:"1917-1918", l:"Pubblico dominio", f:"60% 40%", p:"https://commons.wikimedia.org/wiki/File:Sul_Grappa_cropped.jpg" },
+  "u-fascismo":{ t:"Mezzi tedeschi distrutti presso Cassino", a:"U.S. Office of War Information", y:"1944", l:"Pubblico dominio", f:"40% 60%", p:"https://commons.wikimedia.org/wiki/File:Destroyed_German_vehicles_Cassino_1944.jpg" },
+  "marcia":{ t:"Mussolini e i quadrumviri a Napoli", a:"L'Illustrazione Italiana", y:"24 ottobre 1922", l:"Pubblico dominio", f:"45% 40%", p:"https://commons.wikimedia.org/wiki/File:Quadriumviri_e_mussolini_a_napoli.JPG" },
+  "resistenza":{ t:"Combattenti del CLN a Milano", a:"Autore sconosciuto", y:"26 aprile 1945", l:"Pubblico dominio", f:"50% 70%", p:"https://commons.wikimedia.org/wiki/File:01_partigiani_a_milano1.jpg" },
+  "u-repubblica":{ t:"La Cassazione approva i risultati del referendum", a:"Archivio storico del Quirinale", y:"10 giugno 1946", l:"Pubblico dominio", f:"50% 60%", p:"https://commons.wikimedia.org/wiki/File:Referendum_1946_Cassazione.jpg" },
+  "referendum":{ t:"Scheda del referendum istituzionale", a:"Stato italiano", y:"2 giugno 1946", l:"Pubblico dominio", f:"50% 40%", p:"https://commons.wikimedia.org/wiki/File:Referendum-2-giugno_scheda_elettorale.jpg" },
+  "miracolo":{ t:"La Fiat 600 al Salone di Torino", a:"Silvio Durante", y:"20 aprile 1955", l:"Pubblico dominio", f:"50% 60%", p:"https://commons.wikimedia.org/wiki/File:1955-04-20_Salone_Torino_Fiat_600_Einaudi_Agnelli.jpg" },
+  "moro":{ t:"Aldo Moro con Amintore Fanfani", a:"Autore sconosciuto", y:"prima del 1978", l:"Pubblico dominio", f:"72% 20%", p:"https://commons.wikimedia.org/wiki/File:Aldo_Moro_e_Amintore_Fanfani.jpg" },
+  "u-fine":{ t:"L'apertura della Porta di Brandeburgo", a:"F. Lee Corkran, U.S. Air Force", y:"22 dicembre 1989", l:"Pubblico dominio", f:"50% 60%", p:"https://commons.wikimedia.org/wiki/File:Politicians_at_Brandenburg_Gate_opening_1989.JPEG" },
+  "muro":{ t:"Una gru toglie un pezzo del Muro", a:"F. Lee Corkran, U.S. Air Force", y:"21 dicembre 1989", l:"Pubblico dominio", f:"45% 60%", p:"https://commons.wikimedia.org/wiki/File:Crane_removed_part_of_Wall_Brandenburg_Gate.jpg" },
+  "tangentopoli":{ t:"Antonio Di Pietro", a:"Middio (Wikipedia in italiano)", y:"2009", l:"Pubblico dominio", f:"50% 25%", p:"https://commons.wikimedia.org/wiki/File:Antonio_Di_Pietro_4.jpg" },
+};
+const pic = (id, cls) => { const m = IMMAGINI[id]; return m ? `<img class="${cls}" src="img/${id}.jpg" alt="" loading="lazy" style="object-position:${m.f}" onerror="this.remove()">` : ""; };
+
 // ---------------------------------------------------------------------------
 // STATO (salvato nel browser di chi usa la pagina)
 // ---------------------------------------------------------------------------
@@ -496,23 +534,31 @@ function homeHTML(){
     <nav class="tabs" role="tablist">
       <button class="tab" role="tab" aria-selected="${view.tab==="path"}" data-tab="path">Percorso</button>
       <button class="tab" role="tab" aria-selected="${view.tab==="src"}" data-tab="src">Fonti e video</button>
+      <button class="tab" role="tab" aria-selected="${view.tab==="img"}" data-tab="img">Immagini</button>
     </nav>`;
   if(view.tab==="src") return h + sourcesHTML();
+  if(view.tab==="img") return h + creditsHTML();
   let i = 0, nextMarked = false;
   for(const u of UNITS){
-    h += `<section class="unit"><div class="unit-head"><h2>${esc(u.title)}</h2><p>${esc(u.blurb)}</p></div><div class="rail">`;
+    h += `<section class="unit"><div class="unit-head">${pic("u-"+u.id,"upic")}<h2>${esc(u.title)}</h2><p>${esc(u.blurb)}</p></div><div class="rail">`;
     for(const l of u.lessons){
       const done = l.id in S.done, open = unlocked(i);
       const isNext = open && !done && !nextMarked; if(isNext) nextMarked = true;
       const cls = done ? "done" : isNext ? "next" : open ? "" : "locked";
       const badge = done ? `${S.done[l.id]}/${l.quiz.length} giuste` : open ? "Inizia" : "Bloccata";
       h += `<button class="node ${cls}" data-lesson="${l.id}" ${open?"":"disabled"}>
-        <span class="year">${esc(l.year)}</span><span><b>${esc(l.title)}</b><span class="sub">${esc(l.sub)}${l.id in STORIES ? " · storia animata" : ""}</span></span><span class="badge">${badge}</span></button>`;
+        <span class="year">${esc(l.year)}</span>${pic(l.id,"npic")}<span class="ntext"><b>${esc(l.title)}</b><span class="sub">${esc(l.sub)}${l.id in STORIES ? " · storia animata" : ""}</span><br><span class="badge">${badge}</span></span></button>`;
       i++;
     }
     h += `</div></section>`;
   }
   return h;
+}
+
+function creditsHTML(){
+  const nome = Object.fromEntries([...UNITS.map(u => ["u-"+u.id, u.title]), ...LESSONS.map(l => [l.id, l.title])]);
+  return `<p class="note">Foto e dipinti del menu sono in pubblico dominio o CC0, secondo la scheda di Wikimedia Commons. I dipinti possono essere molto più recenti dei fatti che raccontano: guarda l'anno.</p>`
+    + Object.entries(IMMAGINI).map(([id,m]) => `<div class="credit">${pic(id,"")}<div><b>${esc(m.t)}</b><span>${esc(m.a)}, ${esc(m.y)}</span><span>${esc(m.l)} · <a href="${esc(m.p)}" target="_blank" rel="noopener">Pagina di provenienza</a></span><span>Usata per: ${esc(nome[id]||id)}</span></div></div>`).join("");
 }
 
 function sourcesHTML(){
