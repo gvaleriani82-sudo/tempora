@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tempora, stato dell'uso senza connessione</title>
+<style>
+  body{font:16px/1.5 -apple-system,system-ui,sans-serif;margin:0;padding:20px;background:#0f1726;color:#eaeff4}
+  h1{font-size:20px;margin:0 0 4px} p{margin:6px 0;color:#b9c4d4}
+  pre{background:#1b2638;padding:12px;border-radius:10px;white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,Menlo,monospace}
+  button,a.b{display:inline-block;font:inherit;font-weight:600;padding:12px 18px;border-radius:10px;border:0;background:#e0a63a;color:#0f1726;margin:6px 8px 6px 0;text-decoration:none}
+</style>
+</head>
+<body>
+<h1>Tempora, stato dell'uso senza connessione</h1>
+<p>Pagina di controllo. Fai una foto dello schermo di questi dati e mandala a chi ti assiste.</p>
+<button id="aggiorna">Aggiorna i dati</button>
+<button id="prova">Prova audio</button>
+<a class="b" href="./">Torna a Tempora</a>
+<pre id="out">Lettura in corso…</pre>
+<script>
+const out = document.getElementById('out');
+const righe = [];
+const scrivi = (t) => { righe.push(t); out.textContent = righe.join('\n'); };
+async function stato() {
+  righe.length = 0;
+  scrivi('Ora: ' + new Date().toLocaleString('it-IT'));
+  scrivi('In rete secondo il dispositivo: ' + (navigator.onLine ? 'sì' : 'no'));
+  scrivi('Aperta dalla schermata Home: ' + ((navigator.standalone || matchMedia('(display-mode: standalone)').matches) ? 'sì' : 'no'));
+  if (!('serviceWorker' in navigator)) { scrivi('Service worker: non disponibile'); return; }
+  try {
+    const reg = await navigator.serviceWorker.getRegistration();
+    scrivi('Service worker: ' + (reg ? (reg.active ? 'attivo' : 'registrato, non attivo') : 'non registrato') +
+      ', controlla questa pagina: ' + (navigator.serviceWorker.controller ? 'sì' : 'no'));
+    const nomi = await caches.keys();
+    scrivi('Archivi: ' + (nomi.join(', ') || 'nessuno'));
+    for (const nome of nomi) {
+      const c = await caches.open(nome);
+      const chiavi = (await c.keys()).map((r) => new URL(r.url).pathname.replace(/^.*\/tempora\//, '').replace(/^\//, ''));
+      const gruppi = {};
+      chiavi.forEach((p) => { const g = p.includes('/') ? p.split('/').slice(0, -1).join('/') : '(pagine e file base)'; gruppi[g] = (gruppi[g] || 0) + 1; });
+      scrivi(nome + ': ' + chiavi.length + ' file');
+      Object.keys(gruppi).sort().forEach((g) => scrivi('  ' + g + ': ' + gruppi[g]));
+    }
+    if (navigator.storage && navigator.storage.estimate) {
+      const s = await navigator.storage.estimate();
+      scrivi('Spazio usato: ' + Math.round((s.usage || 0) / 1048576 * 10) / 10 + ' MB');
+    }
+  } catch (e) { scrivi('Errore nella lettura: ' + e); }
+}
+async function prova() {
+  const url = 'audio/cesare/1.mp3';
+  scrivi('--- Prova audio: ' + url);
+  try { const r = await fetch(url); const b = await r.arrayBuffer(); scrivi('File intero: risposta ' + r.status + ', ' + b.byteLength + ' byte'); }
+  catch (e) { scrivi('File intero: NON riuscito (' + e + ')'); }
+  try { const r = await fetch(url, { headers: { Range: 'bytes=0-1' } }); const b = await r.arrayBuffer();
+    scrivi('Pezzo iniziale: risposta ' + r.status + ', ' + b.byteLength + ' byte, ' + (r.headers.get('content-range') || 'senza intervallo')); }
+  catch (e) { scrivi('Pezzo iniziale: NON riuscito (' + e + ')'); }
+  const a = new Audio();
+  a.oncanplay = () => scrivi('Lettore: pronto, durata ' + Math.round(a.duration * 10) / 10 + ' s');
+  a.onplaying = () => scrivi('Lettore: in riproduzione');
+  a.onerror = () => scrivi('Lettore: ERRORE codice ' + (a.error ? a.error.code + ' ' + (a.error.message || '') : '?'));
+  a.src = url;
+  a.play().then(() => scrivi('Lettore: avvio accettato')).catch((e) => scrivi('Lettore: avvio rifiutato (' + e.name + ')'));
+}
+document.getElementById('aggiorna').onclick = stato;
+document.getElementById('prova').onclick = prova;
+stato();
+</script>
+</body>
+</html>

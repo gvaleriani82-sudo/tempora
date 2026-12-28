@@ -4,8 +4,8 @@
 // - Le immagini elencate in img/elenco.json si salvano tutte, anche quelle non ancora viste.
 // - Ogni altro file dello stesso sito (foto delle scene, voce registrata) si salva la prima volta che viene aperto.
 // - L'audio su iPhone viene chiesto a pezzi: il file si salva intero e se ne restituisce il pezzo richiesto.
-const CACHE = 'tempora-v3';
-const FILES = ['./', 'index.html', 'manifest.webmanifest',
+const CACHE = 'tempora-v4';
+const FILES = ['./', 'index.html', 'stato.html', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 // Salva le immagini dell'elenco che mancano. Un'immagine che non si scarica non blocca le altre.
@@ -41,22 +41,25 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   const isPage = req.mode === 'navigate' || req.url.endsWith('index.html');
+  const isStato = req.url.split('?')[0].endsWith('stato.html');
   if (isPage) {
     e.respondWith(
       fetch(req)
         .then((res) => {
           const copy = res.clone();
-          e.waitUntil(caches.open(CACHE).then((c) => c.put('index.html', copy)).then(salvaImmagini));
+          e.waitUntil(caches.open(CACHE).then((c) => c.put(isStato ? 'stato.html' : 'index.html', copy)).then(salvaImmagini));
           return res;
         })
-        .catch(() => caches.match('index.html'))
+        .catch(() => caches.match(req.url.endsWith('stato.html') ? 'stato.html' : 'index.html', { ignoreVary: true }))
     );
   } else if (req.headers.has('range')) {
     e.respondWith(pezzo(req, e));
   } else {
     e.respondWith(
-      caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-        if (res.ok) { const copy = res.clone(); e.waitUntil(caches.open(CACHE).then((c) => c.put(req, copy))); }
+      caches.match(req.url, { ignoreVary: true }).then((hit) => hit || fetch(req).then(async (res) => {
+        if (res.ok && res.status === 200) {
+          try { const c = await caches.open(CACHE); await c.put(req.url, res.clone()); } catch (err) {}
+        }
         return res;
       }))
     );
@@ -67,11 +70,11 @@ self.addEventListener('fetch', (e) => {
 async function pezzo(req, e) {
   try {
     const cache = await caches.open(CACHE);
-    let intero = await cache.match(req.url);
+    let intero = await cache.match(req.url, { ignoreVary: true });
     if (!intero) {
       const res = await fetch(req.url);
-      if (!res.ok) return res;
-      e.waitUntil(cache.put(req.url, res.clone()));
+      if (!res.ok || res.status !== 200) return res;
+      try { await cache.put(req.url, res.clone()); } catch (err) {}
       intero = res;
     }
     const dati = await intero.arrayBuffer();
