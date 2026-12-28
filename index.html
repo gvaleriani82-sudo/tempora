@@ -283,10 +283,12 @@ details.gr summary{cursor:pointer;padding:12px 0;font-family:var(--display);font
 
 /* Margini per il bordo e la barra dell'iPhone. */
 #app{padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+@media (max-width:699.9px),(max-height:599.9px){
 .segs{top:calc(10px + env(safe-area-inset-top))}
 .shead{top:calc(24px + env(safe-area-inset-top))}
 .claim{top:calc(max(84px,13%) + env(safe-area-inset-top))}
 .hint{bottom:calc(22px + env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body>
@@ -769,7 +771,7 @@ function paginaHTML(){
     <div class="chips" role="group" aria-label="Tipo di lezione">${[["tutto","Tutto"],["eventi","Eventi"],["scoperte","Scoperte"]].map(([k,t]) => `<button class="chip" data-tipo="${k}" aria-pressed="${tipo===k}">${t}</button>`).join("")}</div><div id="vetrina">${vetrina()}</div>`;
 }
 function homeHTML(){
-  const c = view.tab === "src" ? `<div class="testo"><header class="top"><div class="brand">Fonti e video</div></header>${sourcesHTML()}</div>` : view.tab === "img" ? `<div class="testo"><header class="top"><div class="brand">Immagini</div></header>${creditsHTML()}</div>` : paginaHTML();
+  const c = view.tab === "src" ? `<div class="testo"><header class="top"><div class="brand">Fonti e video</div></header>${sourcesHTML()}</div>` : view.tab === "img" ? `<div class="testo"><header class="top"><div class="brand">Immagini</div></header>${creditsHTML()}<p style="margin:28px 0 8px;text-align:center"><a href="stato.html" style="color:var(--muted,inherit);font-size:14px">Stato offline</a></p></div>` : paginaHTML();
   return `<main class="home">${c}</main><nav class="nav" aria-label="Sezioni">${[["path","Storie"],["src","Fonti e video"],["img","Immagini"]].map(([k,t]) => `<button data-tab="${k}" ${view.tab===k ? `aria-current="page"` : ""}>${t}</button>`).join("")}</nav>`;
 }
 function vai(s){ const [p, k] = s.split(":"); pagine[pagine.length-1].y = window.scrollY; pagine.push({ p, k, y:0 }); }
@@ -1649,7 +1651,7 @@ function parseLine(s){ const words = [], cuts = [], at = []; let t = 0;
   return { text:words.join(" "), words, cuts, at, total:t }; }
 
 function storyMount(){
-  const l = view.lesson, st = STORIES[l.id]; let i = 0, timers = [], ticker = 0, pace = 1;
+  const l = view.lesson, st = STORIES[l.id]; let i = 0, timers = [], ticker = 0, pace = 1, senzaTracce = false;   // senzaTracce: una traccia registrata manca, tutta la lezione prosegue con la voce del dispositivo
   app.innerHTML = `<div class="story" id="story"><div class="art" id="s-art"></div><div class="rain"></div><div class="shade"></div>
     <div class="segs">${st.scenes.map(()=>`<i><b></b></i>`).join("")}</div>
     <div class="shead"><button class="sbtn" data-sx>Esci</button><span>${esc(st.di || "La storia della")}<br><strong>· ${esc(st.title)} ·</strong></span><button class="sbtn" data-voice></button></div>
@@ -1690,9 +1692,10 @@ function storyMount(){
 
     setLine(0);
     // La traccia registrata comanda le parole; se manca o si ferma, si passa alla voce del dispositivo o al tempo stimato.
-    const registrata = R => { let vivo = performance.now(), prima = -1; speaking = true;
-      const basta = () => { if(tok !== playTok) return; clearInterval(ticker); playTok++; lettore.pause(); tok = playTok; prima > 0 ? silent() : parla(); };
-      lettore.onended = () => { if(tok === playTok) end(); };
+    const registrata = R => { let vivo = performance.now(), prima = -1; const mio = tok; speaking = true;
+      // L'errore arriva due volte (onerror e play): vale solo la prima, altrimenti la voce del dispositivo verrebbe avviata, annullata e riavviata, e su iPhone resta muta.
+      const basta = () => { if(mio !== playTok) return; senzaTracce = true; clearInterval(ticker); tok = ++playTok; libera(); prima > 0 ? silent() : parla(); };
+      lettore.onended = () => { if(mio === playTok) end(); };
       lettore.onerror = basta;
       lettore.src = `audio/${l.id}/${i+1}.mp3`;
       lettore.play().catch(e => { if(e.name !== "AbortError") basta(); });
@@ -1701,6 +1704,8 @@ function storyMount(){
         let a = 0, b = 0; R.forEach((r,x) => r.forEach((t,y) => { if(t <= ms+40){ a = x; b = y; } }));
         if(a > j) setLine(a);
         if(a === j && b > w) setWord(b); }, 40); };
+    // Il lettore rimasto su una traccia guasta va svuotato, così non tiene occupato l'audio.
+    const libera = () => { lettore.onended = lettore.onerror = null; lettore.pause(); lettore.removeAttribute("src"); lettore.load(); };
     const parla = () => { if(tts && voiceOn){
       // La voce comanda: ogni frase riparte con la voce e la velocità delle parole si adatta a quella appena sentita.
       let started = false; speaking = true; const inizio = performance.now(), minimo = L.reduce((a,x) => a+x.total, 0)*.45;
@@ -1714,7 +1719,7 @@ function storyMount(){
         .then(() => { if(tok === playTok) performance.now()-inizio < minimo ? silent() : end(); })   // voce finita troppo presto: si continua a tempo
         .catch(() => { if(tok === playTok) silent(); });
     } else silent(); };
-    const R = voiceOn && AUDIO[l.id]?.[i];
+    const R = voiceOn && !senzaTracce && AUDIO[l.id]?.[i];
     R ? registrata(R) : parla();
   }
   root.addEventListener("click", e => {
@@ -1727,7 +1732,7 @@ function storyMount(){
     else show(i+1);
   });
   st.scenes.forEach(x => x.shots.forEach(h => { const n = [].concat(h)[0]; if(n[0] === '@') new Image().src = `img/${FOTO[n.slice(1)].dove}/${n.slice(1)}.jpg`; }));   // foto pronte prima che servano
-  if(AUDIO[l.id]) AUDIO[l.id].forEach((_,k) => fetch(`audio/${l.id}/${k+1}.mp3`).catch(()=>{}));   // tutte le tracce subito: poi la lezione si ascolta anche senza connessione
+  if(AUDIO[l.id]) AUDIO[l.id].forEach((_,k) => fetch(`audio/${l.id}/${k+1}.mp3`).then(r => { if(!r.ok) senzaTracce = true; }, () => { senzaTracce = true; }));   // tutte le tracce subito: poi la lezione si ascolta anche senza connessione
   voiceLabel(); show(0);
 }
 
