@@ -132,6 +132,11 @@ a{color:var(--accent)}
 .story{position:fixed;inset:0;margin:0 auto;max-width:480px;background:#080c18;color:#fff;overflow:hidden;user-select:none;-webkit-user-select:none;cursor:pointer}
 .story .art{position:absolute;inset:0;overflow:hidden}
 .story .shot{position:absolute;inset:-5%;animation:push 6s ease-out both}
+.story .fondo{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(18px) brightness(.45)}
+.story .foto{position:absolute;left:0;top:34%;width:100%;height:66%;object-fit:cover;animation:scorri 7s ease-in-out both;-webkit-mask-image:linear-gradient(#0000,#000 14%);mask-image:linear-gradient(#0000,#000 14%)}
+.story .dida{position:absolute;left:14px;right:14px;bottom:52px;text-align:center;font-size:12px;color:#fffc;z-index:2;text-shadow:0 1px 3px #000}
+@keyframes scorri{from{object-position:var(--da);transform:scale(1)}to{object-position:var(--al);transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.story .foto{animation:none;object-position:var(--da)}}
 .story .shot.m1{animation-name:pull}.story .shot.m2{animation-name:pan}
 .story .art svg{width:100%;height:100%;display:block}
 @keyframes push{from{transform:scale(1)}to{transform:scale(1.1)}}
@@ -558,7 +563,8 @@ function homeHTML(){
 function creditsHTML(){
   const nome = Object.fromEntries([...UNITS.map(u => ["u-"+u.id, u.title]), ...LESSONS.map(l => [l.id, l.title])]);
   return `<p class="note">Foto e dipinti del menu sono in pubblico dominio o CC0, secondo la scheda di Wikimedia Commons. I dipinti possono essere molto più recenti dei fatti che raccontano: guarda l'anno.</p>`
-    + Object.entries(IMMAGINI).map(([id,m]) => `<div class="credit">${pic(id,"")}<div><b>${esc(m.t)}</b><span>${esc(m.a)}, ${esc(m.y)}</span><span>${esc(m.l)} · <a href="${esc(m.p)}" target="_blank" rel="noopener">Pagina di provenienza</a></span><span>Usata per: ${esc(nome[id]||id)}</span></div></div>`).join("");
+    + Object.entries(IMMAGINI).map(([id,m]) => `<div class="credit">${pic(id,"")}<div><b>${esc(m.t)}</b><span>${esc(m.a)}, ${esc(m.y)}</span><span>${esc(m.l)} · <a href="${esc(m.p)}" target="_blank" rel="noopener">Pagina di provenienza</a></span><span>Usata per: ${esc(nome[id]||id)}</span></div></div>`).join("")
+    + `<h3 style="margin:22px 0 12px">Foto nelle lezioni</h3>` + Object.entries(FOTO).map(([id,m]) => `<div class="credit"><img src="img/${m.dove}/${id}.jpg" alt="" loading="lazy" style="object-position:${m.da}"><div><b>${esc(m.t)}</b><span>${esc(m.a)}, ${esc(m.y)}</span><span>${esc(m.l)} · <a href="${esc(m.p)}" target="_blank" rel="noopener">Pagina di provenienza</a></span><span>Usata per: ${esc(nome[m.dove])}</span></div></div>`).join("");
 }
 
 function sourcesHTML(){
@@ -677,23 +683,23 @@ const STORIES = {
     {shots:["scuola","piroscafi"], title:"Un Paese da costruire", lines:["Il nuovo Stato deve unire leggi, scuole, monete e lingue diverse.","|Ora tocca a te: tocca lo schermo e vai al quiz."]}
   ]},
   grandeguerra: { di:"L'Italia nella", title:"Grande Guerra", scenes:[
-    {shots:["trincea"], hook:["Italia, 1915","fu un tradimento?"], lines:["Grande Guerra: l'Italia tradì i suoi alleati?"]},
-    {shots:["trefirme","neutrale","segreto","confine"], claim:"L'Italia tradì i suoi alleati", verdict:"complicato", stampAt:1,
+    {shots:["@grappa"], hook:["Italia, 1915","fu un tradimento?"], lines:["Grande Guerra: l'Italia tradì i suoi alleati?"]},
+    {shots:["@triplice","@salandra","@sonnino","@cavalleria"], claim:"L'Italia tradì i suoi alleati", verdict:"complicato", stampAt:1,
      source:"Treccani: «Triplice Alleanza», Enciclopedia on line e Dizionario di storia",
      lines:["Nel 1914 l'Italia è alleata di Germania e Austria-Ungheria.","|Ma il patto è difensivo, e l'Italia resta neutrale.","|Poi, il 26 aprile 1915, firma un accordo segreto con i loro nemici. |Il 24 maggio entra in guerra contro l'Austria-Ungheria."]},
-    {shots:["trincea","isonzo","sorteggio","elmetti"], claim:"Alcuni soldati furono estratti a sorte e fucilati", verdict:"vero", stampAt:2,
+    {shots:["@trinceaisonzo","@cadorna","sorteggio","elmetti"], claim:"Alcuni soldati furono estratti a sorte e fucilati", verdict:"vero", stampAt:2,
      source:"Storia e Memoria di Bologna, «Fucilazioni»",
      lines:["Sull'Isonzo si combatte per anni, per pochi chilometri.","|Il generale Cadorna impone una disciplina durissima.","|Nel luglio 1917, dopo una rivolta nella Brigata Catanzaro, |dodici uomini sono scelti a sorte e fucilati."]},
-    {shots:["caporetto","bollettino","comando","piave"], claim:"Caporetto fu colpa dei soldati vigliacchi", verdict:"falso", stampAt:2,
+    {shots:["@prigionieri","bollettino","@statomaggiore","@diaz"], claim:"Caporetto fu colpa dei soldati vigliacchi", verdict:"falso", stampAt:2,
      source:"Treccani, Dizionario biografico degli italiani, voce «Cadorna, Luigi»",
      lines:["Il 24 ottobre 1917 austriaci e tedeschi sfondano il fronte.","|Cadorna accusa i suoi reparti di essersi ritirati «vilmente».","|Le cause, però, furono in gran parte errori dei comandi. |Al suo posto arriva Armando Diaz, e il fronte si ferma sul Piave."]},
-    {shots:["vittorio","villagiusti","orologio"], claim:"Il 4 novembre 1918 finì la guerra per tutti", verdict:"falso", stampAt:2,
+    {shots:["@ritirata","@trento","orologio"], claim:"Il 4 novembre 1918 finì la guerra per tutti", verdict:"falso", stampAt:2,
      source:"Treccani, Enciclopedia on line, «Prima guerra mondiale»",
      lines:["A fine ottobre l'esercito italiano vince a Vittorio Veneto.","|L'armistizio con l'Austria-Ungheria vale dal 4 novembre.","|La Germania firma solo l'11: fino ad allora si spara ancora."]},
-    {shots:["bare","madre","trenomilite","altare"], claim:"Il Milite Ignoto fu scelto da una madre", verdict:"vero", stampAt:1,
+    {shots:["@bareaquileia","@bergamas","@trenoignoto","@vittoriano"], claim:"Il Milite Ignoto fu scelto da una madre", verdict:"vero", stampAt:1,
      source:"Ministero della Difesa, «Il Milite Ignoto»",
      lines:["Nel 1921, ad Aquileia, ci sono undici bare senza nome.","|Maria Bergamas, che non ha mai riavuto il corpo del figlio, ne indica una.","|Un treno la porta a Roma. |Il 4 novembre è deposta all'Altare della Patria."]},
-    {shots:["elmetti","trincea"], title:"Il prezzo", lines:["I militari italiani morti furono, secondo le stime più citate, circa 650 mila.","|Ora tocca a te: tocca lo schermo e vai al quiz."]}
+    {shots:["elmetti","@silenzio"], title:"Il prezzo", lines:["I militari italiani morti furono, secondo le stime più citate, circa 650 mila.","|Ora tocca a te: tocca lo schermo e vai al quiz."]}
   ]},
   america: { di:"La storia degli", title:"Stati Uniti", scenes:[
     {shots:["porto"], hook:["Boston, 1773","tutto per una tassa?"], lines:["Rivoluzione americana: tutto per una tassa?"]},
@@ -1321,6 +1327,28 @@ Object.assign(ART, {
   ardeatine(){ return svg(["#14141a","#33302e","#0e0d0f"], `${alone(195,470,200,.55)}<path d="M0 260 Q100 200 195 214 Q300 200 390 270 V700 H0Z" fill="#5a4a3c"/><path d="M96 600 V440 Q110 330 195 326 Q280 330 294 440 V600Z" fill="#0b0a0c"/><g stroke="#463a30" stroke-width="4" fill="none"><path d="M20 340 Q60 320 90 350 M300 330 Q340 310 380 350 M30 460 Q60 440 80 470 M310 470 Q350 450 380 480"/></g>${terra(596,"#2a231d")}${[70,110,150,240,280,320].map((x,i)=>`<rect x="${x-5}" y="${600-i%2*8}" width="10" height="34" fill="#efe6d0"/><path class="flick" d="M${x} ${572-i%2*8} q9 14 0 24 q-9 -10 0 -24z" fill="#ffc35a"/>`).join("")}<g transform="translate(195 610)"><path d="M-36 20 Q0 -24 36 20Z" fill="#3a5a34"/><g fill="#b4372c"><circle cx="-14" cy="0" r="8"/><circle cx="8" cy="-8" r="8"/><circle cx="20" cy="8" r="8"/></g></g>`); }
 });
 
+// Foto e dipinti nelle scene: in "shots" si scrive "@nome". File img/<lezione>/<nome>.jpg; da/a sono i punti fra cui scorre l'inquadratura.
+const FOTO = {
+  grappa:{ t:"Mitraglieri italiani sul monte Grappa", a:"Autore sconosciuto", y:"1917-1918", l:"Pubblico dominio", da:"80% 50%", al:"45% 50%", p:"https://commons.wikimedia.org/wiki/File:Sul_Grappa_cropped.jpg", dove:"grandeguerra" },
+  triplice:{ t:"Le firme della Triplice Alleanza", a:"Autore sconosciuto", y:"trattato del 1882", l:"Pubblico dominio", da:"0% 50%", al:"100% 50%", p:"https://commons.wikimedia.org/wiki/File:Triple_alliance_Signatures.jpg", dove:"grandeguerra" },
+  salandra:{ t:"Antonio Salandra, presidente del Consiglio", a:"Harris & Ewing", y:"1915", l:"Pubblico dominio", da:"50% 20%", al:"50% 30%", p:"https://commons.wikimedia.org/wiki/File:SALANDRA,_ANTONIO._PREMIER_OF_ITALY_LCCN2016866637.jpg", dove:"grandeguerra" },
+  sonnino:{ t:"Sidney Sonnino, ministro degli Esteri", a:"Bain News Service", y:"prima del 1922", l:"Pubblico dominio", da:"50% 20%", al:"50% 35%", p:"https://commons.wikimedia.org/wiki/File:SydneySonnino19162v.jpg", dove:"grandeguerra" },
+  cavalleria:{ t:"Cavalleria italiana sul fronte austriaco", a:"Central News", y:"data incerta", l:"Pubblico dominio", da:"20% 50%", al:"80% 50%", p:"https://commons.wikimedia.org/wiki/File:1914-soldati-italiani-in-ricognizione.jpg", dove:"grandeguerra" },
+  trinceaisonzo:{ t:"Trincea italiana, lastra stereoscopica", a:"Keystone View Company", y:"1915-1918 circa", l:"Pubblico dominio", da:"14% 50%", al:"28% 50%", p:"https://commons.wikimedia.org/wiki/File:%22Italian_Trenches_on_the_Austro-Italian_Front%22.jpg", dove:"grandeguerra" },
+  cadorna:{ t:"Il generale Luigi Cadorna", a:"Bain News Service", y:"1910 circa", l:"Pubblico dominio", da:"50% 20%", al:"50% 30%", p:"https://commons.wikimedia.org/wiki/File:Gen._Count_Luis_Cadorna_LCCN2014699484.jpg", dove:"grandeguerra" },
+  prigionieri:{ t:"Prigionieri italiani dopo Caporetto", a:"Esercito austro-ungarico", y:"1917", l:"Pubblico dominio", da:"25% 50%", al:"75% 50%", p:"https://commons.wikimedia.org/wiki/File:Italijanski_vojni_ujetniki_po_bitki_pri_Kobaridu.jpg", dove:"grandeguerra" },
+  statomaggiore:{ t:"Cadorna osserva i combattimenti presso Gorizia", a:"Autore sconosciuto", y:"1917", l:"Pubblico dominio", da:"50% 40%", al:"50% 60%", p:"https://commons.wikimedia.org/wiki/File:General_Cadorna_opazuje_s_%C4%8Dastniki_svojega_generalnega_%C5%A1taba_razvoj_bojev_za_vzhodno_Gorice.jpg", dove:"grandeguerra" },
+  diaz:{ t:"Il generale Armando Diaz", a:"Bain News Service", y:"1915-1920 circa", l:"Pubblico dominio", da:"50% 15%", al:"50% 30%", p:"https://commons.wikimedia.org/wiki/File:Gen._Diaz_(Italy)_LOC_24834464425.jpg", dove:"grandeguerra" },
+  ritirata:{ t:"Truppe austro-ungariche in ritirata", a:"Autore sconosciuto", y:"1918", l:"Pubblico dominio", da:"20% 50%", al:"80% 50%", p:"https://commons.wikimedia.org/wiki/File:Disfatta_austro-ungarica.jpg", dove:"grandeguerra" },
+  trento:{ t:"Truppe italiane entrano a Trento", a:"Autore sconosciuto", y:"3 novembre 1918", l:"Pubblico dominio", da:"25% 50%", al:"75% 50%", p:"https://commons.wikimedia.org/wiki/File:Italiani_a_Trento.jpg", dove:"grandeguerra" },
+  bareaquileia:{ t:"Le bare nella basilica di Aquileia", a:"Autore sconosciuto", y:"28 ottobre 1921", l:"Pubblico dominio", da:"15% 50%", al:"85% 50%", p:"https://commons.wikimedia.org/wiki/File:Milite_Ignoto_1921_-_Bare.jpg", dove:"grandeguerra" },
+  bergamas:{ t:"Maria Bergamas", a:"Autore sconosciuto", y:"1921", l:"Pubblico dominio", da:"50% 25%", al:"50% 40%", p:"https://commons.wikimedia.org/wiki/File:Milite_Ignoto_1921_-_Maria_Bergamas.jpg", dove:"grandeguerra" },
+  trenoignoto:{ t:"Il treno del Milite Ignoto", a:"Autore sconosciuto", y:"1921", l:"Pubblico dominio", da:"15% 50%", al:"80% 50%", p:"https://commons.wikimedia.org/wiki/File:Milite_Ignoto_1921_-_Treno.jpg", dove:"grandeguerra" },
+  vittoriano:{ t:"La tumulazione al Vittoriano", a:"Autore sconosciuto", y:"4 novembre 1921", l:"Pubblico dominio", da:"30% 50%", al:"70% 50%", p:"https://commons.wikimedia.org/wiki/File:Burial_ceremony_of_the_Unknown_Soldier_-_Tumulazione_Milite_Ignoto_italiano_-_Vittoriano,_Rome,_1921.jpg", dove:"grandeguerra" },
+  silenzio:{ t:"Pordenone, al passaggio del Milite Ignoto", a:"Reparto fotocinematografico dell'Esercito", y:"29 ottobre 1921", l:"Pubblico dominio", da:"20% 50%", al:"80% 50%", p:"https://commons.wikimedia.org/wiki/File:Pordenone_-_Moment_of_silence_-_1921.jpg", dove:"grandeguerra" },
+};
+const fotoHTML = (id, k) => { const m = FOTO[id], u = `img/${m.dove}/${id}.jpg`; return `<div class="fondo" style="background-image:url('${u}')"></div><img class="foto" src="${u}" alt="" style="--da:${m.da};--al:${m.al}"><div class="dida">${esc(m.a)}, ${esc(m.y)}</div>`; };
+
 let tts = null, voiceOn = true, playTok = 0, lineCb = null, posCb = null, wordCb = null, storyStop = () => {};
 try{ window.claude?.use?.("tts").then(t => { tts = t || deviceVoice(); if(!t) return;
   t.onLine(({id}) => { if(lineCb && id) lineCb(String(id)); });
@@ -1387,7 +1415,9 @@ function storyMount(){
 
     let shot = -1, j = 0, w = -1, t0 = 0, speaking = false;
     const setShot = k => { k = Math.min(k, sc.shots.length-1); if(k === shot) return; shot = k;
-      const [name, box] = [].concat(sc.shots[k]); let art = ART[name]();
+      const [name, box] = [].concat(sc.shots[k]);
+      if(name[0] === "@"){ $("s-art").innerHTML = fotoHTML(name.slice(1), k); return; }
+      let art = ART[name]();
       if(box) art = art.replace('viewBox="0 0 390 700"', `viewBox="${box}"`);
       $("s-art").innerHTML = `<div class="shot m${k%3}">${art}</div>`; };
     const setWord = n => { if(n === w) return; w = n; $("s-cap").textContent = L[j].words[n];
@@ -1426,6 +1456,7 @@ function storyMount(){
     else if(i === st.scenes.length-1) finish();
     else show(i+1);
   });
+  st.scenes.forEach(x => x.shots.forEach(h => { const n = [].concat(h)[0]; if(n[0] === '@') new Image().src = `img/${FOTO[n.slice(1)].dove}/${n.slice(1)}.jpg`; }));   // foto pronte prima che servano
   voiceLabel(); show(0);
 }
 
