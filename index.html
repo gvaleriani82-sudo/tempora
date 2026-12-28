@@ -129,6 +129,7 @@ a{color:var(--accent)}
 .pill.check{background:var(--bad-bg);color:var(--bad)}
 @media (prefers-reduced-motion: reduce){.prog i{transition:none}}
 /* ---- Storia animata: lettore a tutto schermo ---- */
+body:has(.story){background:#080c18}
 .story{position:fixed;inset:0;margin:0 auto;max-width:480px;background:#080c18;color:#fff;overflow:hidden;user-select:none;-webkit-user-select:none;cursor:pointer}
 .story .art{position:absolute;inset:0;overflow:hidden}
 .story .shot{position:absolute;inset:-5%;animation:push 6s ease-out both}
@@ -181,6 +182,33 @@ a{color:var(--accent)}
 .flick{animation:flick 3s ease-in-out infinite alternate}
 @keyframes flick{from{opacity:.75}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.story .shot,.story .rain,.walk,.slide,.puff,.flick,.ccard,.stamp,.stitle,.hook b{animation:none}}
+
+/* Tablet: la storia occupa tutto lo schermo. In verticale foto grande e testi più larghi; in orizzontale testi a sinistra e foto a destra. */
+@media (min-width:700px) and (min-height:600px){
+  .story{max-width:none}
+  .segs{top:calc(34px + env(safe-area-inset-top));left:32px;right:32px;gap:6px}.segs i{height:4px}
+  .shead{top:calc(56px + env(safe-area-inset-top));left:32px;right:32px;font-size:19px}.shead strong{font-size:23px}
+  .sbtn{font-size:17px;padding:10px 20px;min-width:96px}
+  .claim{top:max(150px,14%);left:50%;right:auto;width:min(620px,84%);transform:translateX(-50%)}
+  .ccard{font-size:38px;padding:22px 28px 28px;border-radius:20px}.ccard small{font-size:16px}
+  .stamp{font-size:38px;padding:8px 26px;border-width:5px}
+  .fonte{font-size:16px;padding:8px 14px;margin-top:16px}
+  .hook b{font-size:56px;padding:18px 8%}.hook b+b{font-size:44px}
+  .stitle{top:15%;font-size:64px}.stitle small{font-size:20px}
+  .cap{font-size:40px;top:76%}
+  .story .foto{top:30%;height:70%}
+  .story .dida{font-size:15px;bottom:66px}.hint{font-size:16px;bottom:28px}
+}
+@media (min-width:900px) and (min-height:600px) and (orientation:landscape){
+  .story .foto{top:0;left:40%;width:60%;height:100%;-webkit-mask-image:linear-gradient(90deg,#0000,#000 16%);mask-image:linear-gradient(90deg,#0000,#000 16%)}
+  .story .dida{left:44%;right:24px;bottom:30px}
+  .claim{left:32px;width:calc(42% - 32px);top:20%;transform:none}
+  .ccard{font-size:34px}
+  .hook{left:0;right:52%;top:30%}.hook b{font-size:44px}.hook b+b{font-size:36px}
+  .stitle{left:32px;right:58%;top:26%;font-size:52px}
+  .cap{left:32px;right:auto;width:calc(42% - 32px);top:74%;font-size:44px}
+  .hint{left:32px;right:auto;width:calc(42% - 32px)}
+}
 
 /* ---- Pagina iniziale: copertine, periodi e lezioni da scegliere per immagini ---- */
 #app.wide{max-width:1180px;padding-bottom:0}
