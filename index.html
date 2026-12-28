@@ -150,6 +150,21 @@ body:has(.story){background:#080c18}
 .claim{position:absolute;top:max(84px,13%);left:7%;right:7%;display:flex;flex-direction:column;align-items:center}
 .ccard{background:#f4efe2;color:#14213a;border-radius:14px;padding:14px 18px 18px;font-family:var(--display);font-weight:800;font-size:25px;line-height:1.12;box-shadow:0 6px 0 #0006;width:100%;animation:rise .35s ease-out}
 .ccard small{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#1c6f6a;margin-bottom:6px}
+button.ccard{display:block;border:0;text-align:center;cursor:pointer}
+.ccard .apri{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 4px;font-family:inherit;font-weight:700;font-size:15px;line-height:1.2;color:#1c6f6a}
+.ccard .apri b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#1c6f6a;color:#fff;font-size:18px;line-height:1}
+.ccard:focus-visible,.foglio button:focus-visible{outline:3px solid #f0b842;outline-offset:3px}
+.velo{position:absolute;inset:0;background:#080c18b8;z-index:5}
+.foglio{position:absolute;left:0;right:0;bottom:0;max-height:90%;overflow-y:auto;overscroll-behavior:contain;z-index:6;background:#f4efe2;color:#14213a;border-radius:20px 20px 0 0;padding:22px 22px calc(26px + env(safe-area-inset-bottom));cursor:auto;user-select:text;-webkit-user-select:text;animation:rise .25s ease-out}
+.foglio small{display:block;font-size:14px;font-weight:700;color:#1c6f6a;margin-bottom:4px}
+.foglio h2{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.15;margin:0 52px 10px 0}
+.foglio h3{font-family:var(--display);font-weight:800;font-size:20px;margin:22px 0 6px}
+.foglio p{font-size:18px;line-height:1.55;margin:0 0 12px}
+.foglio .esito{display:inline-block;font-family:var(--display);font-weight:800;font-size:19px;line-height:1.2;border:3px solid;border-radius:8px;padding:3px 12px;margin-bottom:14px;background:#fff}
+.esito.falso{color:#b4372c}.esito.vero{color:#23794b}.esito.quasi{color:#1c6f6a}.esito.complicato{color:#8a5a00}
+.foglio .ffonti{font-size:15px;line-height:1.45;color:#4c5568;border-top:1px solid #14213a2e;padding-top:12px;margin-top:18px}
+.foglio .fx{position:sticky;top:0;float:right;width:44px;height:44px;margin:-6px -6px 0 8px;border:0;border-radius:50%;background:#14213a;color:#fff;font-size:26px;line-height:1}
+.foglio .riprendi{display:block;width:100%;min-height:50px;margin-top:6px;border:0;border-radius:12px;background:#14213a;color:#fff;font-size:18px;font-weight:700}
 .stamp{margin-top:-10px;transform:rotate(-5deg);background:#fff;border:4px solid;border-radius:10px;padding:6px 18px;font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:.04em;box-shadow:0 4px 14px #0008;animation:pop .3s cubic-bezier(.2,1.6,.4,1)}
 .stamp.falso{color:#b4372c}.stamp.vero{color:#23794b}.stamp.quasi{color:#1c6f6a}.stamp.complicato{color:#a8730a}
 .stamp{width:max-content;margin-inline:auto}
@@ -166,7 +181,7 @@ body:has(.story){background:#080c18}
 .stitle small{display:block;font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px;color:#f0b842}
 .cap{position:absolute;left:8%;right:8%;top:72%;text-align:center;font-family:var(--display);font-weight:800;font-size:22px;line-height:1.18;text-shadow:0 2px 3px #000,0 0 14px #000}
 .hint{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:13px;color:#fffb}
-@media (prefers-reduced-motion: reduce){.ccard,.stamp,.stitle,.hook b{animation:none}}
+@media (prefers-reduced-motion: reduce){.ccard,.stamp,.stitle,.hook b,.foglio{animation:none}}
 
 /* Tablet: la storia occupa tutto lo schermo. In verticale foto grande e testi più larghi; in orizzontale testi a sinistra e foto a destra. */
 @media (min-width:700px) and (min-height:600px){
@@ -175,7 +190,9 @@ body:has(.story){background:#080c18}
   .shead{top:calc(56px + env(safe-area-inset-top));left:32px;right:32px;font-size:19px}.shead strong{font-size:23px}
   .sbtn{font-size:17px;padding:10px 20px;min-width:96px}
   .claim{top:max(150px,14%);left:50%;right:auto;width:min(620px,84%);transform:translateX(-50%)}
-  .ccard{font-size:38px;padding:22px 28px 28px;border-radius:20px}.ccard small{font-size:16px}
+  .ccard{font-size:38px;padding:22px 28px 28px;border-radius:20px}.ccard small{font-size:16px}.ccard .apri{font-size:18px}
+  .foglio{left:50%;right:auto;bottom:auto;top:50%;width:min(680px,88%);max-height:84%;translate:-50% -50%;border-radius:20px;padding:32px 36px}
+  .foglio h2{font-size:34px}.foglio h3{font-size:23px}.foglio p{font-size:20px}.foglio .ffonti{font-size:16px}
   .stamp{font-size:38px;padding:8px 26px;border-width:5px}
   .fonte{font-size:16px;padding:8px 14px;margin-top:16px}
   .hook b{font-size:56px;padding:18px 8%}.hook b+b{font-size:44px}
@@ -1094,6 +1111,87 @@ const STORIES = {
     {shots:["@denicola","@firma47","@corriere46"], title:"Il primo capo dello Stato", lines:["Il 28 giugno la Costituente elegge Enrico De Nicola capo provvisorio dello Stato.","|A dicembre del 1947 firma la Costituzione.","|Ora tocca a te: tocca lo schermo e vai al quiz."]}
   ]}
 };
+// Spiegazione che si apre toccando un cartello «Si dice che»: lezione, scena, capoversi e fonti in più. Si scrive in strumenti/approfondimenti.js.
+const PIU = {
+  resistenza:{
+    1:["Il Gran Consiglio era un organo consultivo: da solo non poteva destituire nessuno. Ma il voto del 25 luglio offrì al re l'occasione che aspettava.","Il testo era di Dino Grandi, uno dei capi fascisti. Non fu nemmeno una sorpresa: Grandi lo aveva mostrato a Mussolini tre giorni prima. Ci furono 19 sì, 8 no e un astenuto."],
+    2:["A firmare, il 3 settembre, furono due generali: Giuseppe Castellano per l'Italia e Walter Bedell Smith per gli Alleati. L'accordo rimase segreto per cinque giorni.","L'annuncio alla radio arrivò alle 19 e 45 dell'8 settembre. È questa la data rimasta nella memoria, perché per tutti gli altri l'armistizio cominciò in quel momento."],
+    3:["Le Brigate Garibaldi erano di ispirazione comunista, e sono le più ricordate. Accanto a loro combattevano, tra gli altri, le formazioni di Giustizia e libertà, legate al Partito d'azione.","A guidare la lotta era il Comitato di liberazione nazionale, che teneva insieme partiti molto diversi: comunisti, socialisti, democristiani, azionisti. Avevano in comune il nemico, non il progetto per il dopo."],
+    4:["Su quanto fosse cantata gli studiosi non sono d'accordo. Per Cesare Bermani la usarono i partigiani della Brigata Maiella, in Abruzzo. Per Giampaolo Pansa i partigiani non la cantarono mai.","Se ha avuto più fortuna di altri canti è forse perché sembrava di tutti, e non di un solo partito. Nel 1976 la cantarono persino a un congresso della Democrazia Cristiana."],
+    5:["Il 25 aprile comincia la ritirata di tedeschi e fascisti da Milano e da Torino. Gli americani arrivano a Milano il primo maggio, e si combatte ancora in quei giorni.","La festa fu resa stabile da una legge del 1949. Si scelse il giorno dell'insurrezione, non quello della fine dei combattimenti."]},
+  risorgimento:{
+    2:["Il numero esatto, per la Treccani, è 1084: «i Mille» è un arrotondamento diventato un nome. Viaggiavano su due piroscafi, il Piemonte e il Lombardo.","Lungo la strada si fermarono a Talamone, in Toscana, per procurarsi munizioni. Sbarcarono a Marsala l'11 maggio 1860."],
+    3:["Il luogo più probabile è un incrocio, il quadrivio di Taverna della Catena, nel comune di Vairano Patenora. A Teano i due si salutarono, dopo aver cavalcato fianco a fianco.","Su dove si trovarono davvero gli studiosi litigano da più di un secolo: la discussione era già accesa nel 1909. Il nome di Teano, però, era ormai entrato nei libri."],
+    4:["Si confondono due momenti. A Teano, nel 1860, Garibaldi salutò il re e gli lasciò il Sud appena conquistato. «Obbedisco» è del 9 agosto 1866, durante la terza guerra d'indipendenza.","Aveva ricevuto l'ordine di ritirarsi. La risposta diventò celebre proprio perché così asciutta: un generale vincente che si ferma, controvoglia."],
+    5:["Nel 1861 restavano fuori il Veneto, Roma con il Lazio, il Trentino e Trieste. Il Regno d'Italia aveva la sua capitale a Torino.","A Porta Pia, il 20 settembre 1870, il primo colpo di cannone partì alle cinque e dieci del mattino. Alle dieci e cinque il papa fece alzare la bandiera bianca. Trento e Trieste arrivarono solo con la Grande Guerra."],
+    6:["La frase circolava già negli anni Settanta dell'Ottocento, senza un autore preciso. Fu il politico Ferdinando Martini, nel 1896, ad attribuirla a d'Azeglio.","D'Azeglio, però, aveva scritto qualcosa di molto vicino: bisogna fare gli Italiani, se si vuole avere l'Italia. Le parole famose non sono sue, il pensiero sì."]},
+  grandeguerra:{
+    1:["La Triplice Alleanza obbligava ad aiutarsi se si veniva attaccati. Nel 1914 fu l'Austria-Ungheria ad attaccare la Serbia, senza consultare l'Italia: restare neutrali era legittimo, e lo riconobbero anche gli alleati.","Il passo successivo è più discusso. Il 26 aprile 1915 l'Italia firmò in segreto con Francia, Regno Unito e Russia, impegnandosi a entrare in guerra entro un mese. Uscì dalla Triplice solo il 3 maggio.",{"f":"Treccani, «Prima guerra mondiale»"}],
+    2:["Si chiamava decimazione. Una circolare di Cadorna, del novembre 1916, diceva che, se i colpevoli non si trovavano, i comandanti avevano il diritto e il dovere di estrarre a sorte tra gli indiziati.","Nella Brigata Catanzaro, dopo la rivolta del luglio 1917, sedici soldati presi con le armi in mano furono fucilati subito. Altri dodici furono sorteggiati tra centoventi compagni."],
+    3:["Il bollettino di Cadorna, del 27 ottobre, parlava di reparti «vilmente ritiratisi». Per lui era una specie di sciopero militare, provocato dalla propaganda contro la guerra.","Per il Dizionario biografico degli italiani, invece, le cause sono in gran parte dei comandi. Il 9 novembre 1917 Cadorna fu sostituito."],
+    4:["La guerra finì a pezzi. La Bulgaria firmò il 29 settembre 1918, l'Impero ottomano il 30 ottobre, l'Austria-Ungheria il 3 novembre, a Villa Giusti, vicino a Padova.","La Germania firmò l'11 novembre, in Francia, a Compiègne: è la data che ricorda gran parte d'Europa. Il 4 novembre resta una data italiana."],
+    5:["Le undici salme venivano da zone diverse del fronte. Prima della scelta furono spostate, perché nessuno potesse riconoscerle. Maria Bergamas scelse il 27 ottobre 1921, nella basilica di Aquileia.","Suo figlio Antonio era un sottotenente caduto in guerra, mai ritrovato. L'idea iniziale, del colonnello Giulio Douhet, era di usare il Pantheon: la Camera preferì il Vittoriano.",{"f":"Il Post, 4 novembre 2016"}]},
+  america:{
+    1:["Il Tea Act del 1773 non aggiungeva tasse: quella sul tè c'era dal 1767. Serviva a salvare la Compagnia delle Indie, piena di debiti, lasciandole vendere il tè direttamente nelle colonie.","La vecchia tassa restava per una questione di principio: affermare che il Parlamento di Londra poteva tassare i coloni. Per questo nel porto di Boston finirono 340 casse di tè."],
+    2:["Il 2 luglio il Congresso vota l'indipendenza. Il 4 approva il testo che la spiega, e la data resta sul documento. La copia solenne si firma dal 2 agosto.","I firmatari sono 56, e quel giorno non ci sono tutti. Sui primi fogli stampati compaiono solo due nomi: quelli degli altri furono tenuti segreti, per timore di rappresaglie."],
+    3:["Uno studio della Howard University, del 2026, ha contato 48 firmatari su 56 che trassero profitto dalla schiavitù. In tutto, nel corso della vita, ridussero in schiavitù più di 2.600 persone.","Nella bozza di Jefferson c'era un passo contro la tratta. Fu tolto per non scontentare la Carolina del Sud e la Georgia."],
+    4:["La Francia aiutava i ribelli in segreto già prima del 1778. Si espose dopo la vittoria americana di Saratoga, che la convinse che potevano farcela davvero.","L'alleanza fu firmata il 6 febbraio 1778: tra i negoziatori c'era Benjamin Franklin. Nel 1779 entrò in guerra anche la Spagna. A Yorktown, secondo il Dipartimento di Stato americano, l'aiuto francese fu decisivo."],
+    5:["Le strisce sono ferme a tredici: ricordano le colonie da cui tutto è cominciato. A cambiare sono le stelle, una in più per ogni nuovo Stato.","L'ultima modifica è del 4 luglio 1960, dopo l'ingresso delle Hawaii. Anche i colori hanno un significato: il rosso è il valore, il bianco la purezza, il blu la vigilanza, la perseveranza e la giustizia."]},
+  rivoluzione:{
+    1:["Per tre anni la Rivoluzione cercò un accordo con la corona. Il 14 luglio 1790, un anno dopo la Bastiglia, Luigi XVI giurò davanti alla folla fedeltà alla Costituzione.","Nel 1791 la Francia diventò una monarchia costituzionale. La repubblica fu proclamata soltanto nel settembre 1792, dopo la caduta del re e la vittoria di Valmy.",{"f":"elysee.fr, «Bastille Day, 14 July»"}],
+    2:["La Bastiglia contava più come simbolo che come carcere. L'assalto costò la vita a un centinaio di parigini, e il governatore della fortezza, de Launay, fu ucciso.","Secondo la presidenza francese il mito deve molto a due scrittori dell'Ottocento: Victor Hugo e lo storico Jules Michelet."],
+    3:["Nelle Confessioni Rousseau racconta un episodio di gioventù: vuole del pane, si vergogna di comprarlo, e ricorda la battuta di «una grande principessa». Poi compra una brioche.","Maria Antonietta era un bersaglio facile. La chiamavano «l'austriaca», e le stesse grandi famiglie nobili diffondevano pettegolezzi contro di lei."],
+    4:["Guillotin chiedeva una pena uguale per tutti e il meno infamante possibile. La macchina proposta da Antoine Louis fu adottata nel marzo del 1792.","L'idea, per l'epoca, era quasi umanitaria: una morte rapida al posto dei supplizi. Il nome del medico restò attaccato allo strumento, anche se non lo aveva inventato lui."],
+    5:["Il 27 luglio 1794, il 9 termidoro nel calendario rivoluzionario, i deputati fecero arrestare Robespierre. La Comune di Parigi tentò di salvarlo con un'insurrezione, che fallì.","Il giorno dopo fu ghigliottinato, senza processo. Le sue vittime, almeno sulla carta, un processo lo avevano avuto, anche se sommario."]},
+  napoleone:{
+    1:["Misurava cinque piedi, due pollici e tre linee: le misure francesi dell'epoca, circa un metro e sessantotto. La media in Francia era intorno al metro e sessanta.","A farlo piccolo contribuirono le vignette inglesi, che dal 1803 lo disegnavano come «Little Boney», e i suoi soldati, che lo chiamavano «il piccolo caporale» per affetto."],
+    2:["Gli autori arabi medievali raccontano che a rovinare naso e orecchie della Sfinge fu un religioso musulmano, nel 1378. Quattro secoli prima di Napoleone.","L'idea delle cannonate compare nei libri del primo Novecento. Eppure è dura a morire: in un sondaggio in rete ci credeva ancora una persona su cinque."],
+    3:["Di solito era il papa a incoronare. Napoleone cambiò la regola: la corona se la mise da solo, per dire che il potere non gli veniva dalla Chiesa.","Il grande quadro di David, al Louvre, mostra però il momento dopo: Napoleone, già incoronato, alza la corona per Giuseppina. Il gesto più discusso, nel quadro, non si vede."],
+    4:["Fu Napoleone stesso a dare la colpa all'inverno. Ma gran parte dei danni arrivò prima del grande freddo: dopo un solo mese di campagna mancavano già ottantamila uomini.","Il nemico invisibile era il tifo, portato dai pidocchi. Per lo storico David Chandler la sconfitta dovuta solo al gelo è un celebre mito. Il freddo contò, ma su un esercito già malato."],
+    5:["Era sbarcato in Francia il primo marzo 1815, fuggito dall'isola d'Elba. Il ritorno durò cento giorni. Quattro giorni dopo Waterloo, il 22 giugno, abdicò per la seconda volta.","Waterloo fu la fine del suo potere, non della sua vita. Morì sei anni dopo, nel 1821, a Longwood, sull'isola di Sant'Elena."]},
+  colombo:{
+    1:["Il dibattito non era sulla forma della Terra, ma sulla sua grandezza. Colombo la credeva molto più piccola del vero, e gli esperti non accettavano i suoi calcoli.","Anche i libri che leggeva parlavano di una Terra rotonda. L'immagine di Colombo contro gli ignoranti la rese popolare lo scrittore americano Washington Irving, nel 1828.",{"f":"Dizionario biografico degli italiani, «Colombo»"}],
+    2:["La regina aveva già detto di no, e Colombo se n'era andato. A farle cambiare idea fu Luis de Santángel, tesoriere d'Aragona, che si offrì di anticipare il denaro.","Un messo a cavallo raggiunse Colombo quando era già a due leghe di strada, e lo riportò indietro. Pochi mesi dopo, nell'aprile del 1492, fu firmato l'accordo."],
+    3:["A L'Anse aux Meadows, sull'isola canadese di Terranova, ci sono i resti di un insediamento nordico di circa mille anni fa. È la più antica prova conosciuta di europei in America.","Il sito è patrimonio dell'umanità dal 1978. I nordici venivano dalla Groenlandia, colonizzata intorno all'anno Mille, e chiamavano quella terra Vinland.",{"f":"Dizionario biografico degli italiani, «Colombo»"}],
+    4:["Per il Dizionario biografico degli italiani Colombo continuò fino alla fine a credere di aver raggiunto un pezzo d'Asia. O almeno, aggiunge, a far finta di crederlo.","Aveva letto Marco Polo e cercava il Cipango, cioè il Giappone. Ammettere l'errore voleva dire mettere in dubbio tutta l'impresa. Morì a Valladolid nel 1506.",{"f":"Dizionario biografico degli italiani, «Vespucci»"}],
+    5:["Il nome compare in un libretto stampato a Saint-Dié, in Lorena, il 25 aprile 1507, insieme alla carta di Martin Waldseemüller. Gli autori proposero di chiamarla terra di Amerigo, cioè America.","All'inizio il nome indicava solo una zona che corrisponde più o meno al Brasile. Fu esteso a tutto il continente più tardi."]},
+  lutero:{
+    1:["Nessun testimone dell'epoca racconta la scena, e Lutero non ne parla mai. Nel 1962 lo storico Erwin Iserloh la mise in dubbio, e da allora si discute.","Nel 2007 è emersa una nota di Georg Rörer, collaboratore di Lutero, che parla di affissione alle porte delle chiese. Ma neanche lui era presente. E comunque appendere tesi alla porta, per un professore, era normale: non un gesto di rivolta."],
+    2:["Le tesi erano in latino, pensate per una discussione tra studiosi. Gli umanisti, che si scrivevano di continuo, le fecero circolare, e in più città qualcuno le portò in tipografia.","Lutero diventò poi l'autore di opuscoli più prolifico del suo tempo. In quegli anni si stamparono milioni di libri e fogli: un pubblico che prima della stampa non esisteva.",{"f":"A. Gotthard, «Luther und Karl V. in Worms», bpb"}],
+    3:["L'incontro avvenne nell'aprile del 1521: fu l'unica volta in cui Lutero e Carlo V si videro di persona. Il rifiuto di ritrattare è vero, la frase finale no.","Nella prima versione stampata, tra l'altro, l'ordine è diverso: «Non posso fare altrimenti, qui sto». Lo storico Axel Gotthard la chiama una leggenda, ma ben trovata: riassume bene la scena."],
+    4:["La Bibbia di Strasburgo la stampò Johann Mentelin, prima del 27 giugno 1466. Fu la prima Bibbia a stampa in una lingua diversa dal latino.","Precede di cinque anni la prima Bibbia stampata in italiano. Il primato di Lutero, quindi, non è quello di aver tradotto per primo: la sua versione, però, è quella rimasta famosa."],
+    5:["La regola si riassume con una formula latina: «cuius regio, eius religio». Di chi è la regione, di lui sia la religione. La scelta spettava al principe.","Chi non voleva cambiare fede poteva solo andarsene. E se a convertirsi era un principe della Chiesa, doveva rinunciare alle sue terre: così i cattolici non perdevano altri territori."]},
+  cesare:{
+    1:["Il Rubicone segnava il confine: oltrepassarlo con l'esercito voleva dire ribellarsi. I consoli avevano ordinato a Cesare di lasciare il comando, e lui rispose marciando su Roma.","Il senso della frase cambia un po' con la lingua. In latino, da Svetonio, è un fatto compiuto: il dado è tratto. In greco, da Plutarco, è un'esortazione: si getti il dado. Nessuno dei due era presente: scrivono più di un secolo dopo.",{"f":"Treccani, Dizionario di storia, «Cesare»"}],
+    2:["Il dittatore a Roma era una carica prevista dalle leggi, ma per le emergenze e per poco tempo. Dopo Farsalo Cesare la ottiene a tempo indeterminato, e nel 44 a vita.","Insieme agli altri poteri, scrive la Treccani, il suo governo somigliava ormai a una monarchia. A congiurare furono circa sessanta senatori, guidati da Bruto e Cassio."],
+    3:["La confusione nasce da una parola. Nel 45 il Senato dà a Cesare il titolo di «imperator», ma allora non voleva dire imperatore: era un onore militare.","Cesare pensava a un potere da trasmettere a un successore, ma fu ucciso prima. A costruire il nuovo sistema fu l'erede, Ottaviano, che nel 27 avanti Cristo diventò Augusto."],
+    4:["Il Senato non aveva un solo palazzo: poteva riunirsi in luoghi diversi. Quel giorno la seduta era in una sala costruita da Pompeo accanto al suo teatro.","Plutarco racconta che Cassio, prima di colpire, guardò la statua di Pompeo e la invocò in silenzio. Nella confusione, aggiunge, molti congiurati si ferirono tra loro."],
+    5:["Svetonio è netto: ventitré pugnalate, un gemito alla prima, nessuna parola. Poi riporta la voce di altri: a Bruto, Cesare avrebbe detto in greco «Anche tu, figlio?».","Lo stesso Svetonio cita il medico Antistio: di tutte quelle ferite una sola era mortale, la seconda, al petto. Il corpo rimase a terra per un po', finché tre schiavi lo riportarono a casa."]},
+  augusto:{
+    1:["Cesare non aveva figli maschi riconosciuti. Nel testamento lasciò a Ottavio tre quarti dei beni e, in fondo, lo adottò dandogli il proprio nome.","Tra gli eredi di riserva, racconta Svetonio, c'era anche Decimo Bruto: uno dei suoi assassini. Al popolo Cesare lasciò i giardini vicino al Tevere e trecento sesterzi a testa."],
+    2:["Il nome che resta è quello di chi comanda, ma la battaglia del 2 settembre 31 la vinse Marco Vipsanio Agrippa, che guidava la flotta di Ottaviano.","Non fu un caso: Agrippa aveva riorganizzato la marina da guerra e, nel 37, aveva fatto costruire una base navale vicino a Baia. Dopo la vittoria Ottaviano ingrandì il santuario di Apollo ad Azio."],
+    3:["Plutarco riporta più versioni. In una l'aspide è nascosto tra i fichi, in un'altra è chiuso in un vaso. In un'altra ancora c'è un veleno, tenuto in un pettine cavo tra i capelli.","Nella stanza il serpente non fu trovato, e sul corpo non c'erano segni sicuri di veleno. Ma Ottaviano sembrò credere al morso: nel suo trionfo fece sfilare un'immagine di Cleopatra con l'aspide."],
+    4:["Augusto preferì controllare il Senato, non chiuderlo. I senatori erano diventati più di mille e lui, racconta Svetonio, ne ridusse il numero con due revisioni.","Era questo il suo metodo: lasciare in piedi le istituzioni della Repubblica e tenere per sé il potere vero. Così il cambiamento sembrava un ritorno all'ordine.",{"f":"Svetonio, Vita di Augusto 35"}],
+    5:["Augusto era nato a settembre, e avrebbe potuto scegliere quel mese. Preferì Sestile, spiega Svetonio, perché lì aveva avuto il primo consolato e le vittorie più grandi.","Il calendario l'aveva riformato Cesare, ma poi era stato applicato male: Augusto lo rimise in ordine, e nell'occasione cambiò il nome al mese."]},
+  bisanzio:{
+    1:["Nel 476 finisce l'impero d'Occidente. L'ultimo imperatore era un ragazzo, Romolo: lo chiamavano Augustolo, piccolo Augusto, per la giovane età. Odoacre lo depose e lo mandò a vivere vicino a Napoli.","A Costantinopoli, invece, un imperatore romano c'era ancora, e rivendicava anche l'Occidente. Per chi viveva in Oriente, nel 476 l'impero non era affatto caduto.",{"f":"Treccani, «Romolo Augustolo»"}],
+    2:["La chiesa che vediamo fu costruita in soli cinque anni, dal 532 al 537. Il 532 è lo stesso anno della rivolta di Nika, scoppiata in città contro Giustiniano.","Per più di novecento anni fu una chiesa cristiana. La trasformazione in moschea arrivò con la conquista ottomana del 1453.",{"f":"Treccani, Dizionario di storia, «Costantinopoli»"}],
+    3:["I crociati attaccarono una grande città cristiana come loro, con l'aiuto decisivo della flotta veneziana del doge Enrico Dandolo.","Entrarono una prima volta nel luglio del 1203, e nell'aprile del 1204 la saccheggiarono. L'assedio ottomano arrivò due secoli e mezzo dopo, contro circa novemila difensori greci, genovesi e veneziani."],
+    4:["Lo Stato e i suoi governanti si considerarono romani per tutta la loro storia. «Bizantini», semmai, indicava gli abitanti della capitale, dall'antico nome della città: Bisanzio.","Il significato di oggi si fa risalire a Hieronymus Wolf, uno studioso tedesco del Cinquecento. È un nome comodo, ma nasconde una cosa importante: quello era ancora l'Impero romano."],
+    5:["Il 29 maggio 1453 cade la capitale e muore l'ultimo imperatore. Per molti libri, compresa una vecchia voce della Treccani, l'impero finisce lì.","Ma dopo il saccheggio del 1204 era nato un altro Stato greco, a Trebisonda, sul Mar Nero. I suoi sovrani si facevano chiamare anche loro imperatori dei Romani. Cadde nel 1461, otto anni dopo."]},
+  marcia:{
+    1:["Il piano era stato deciso il 16 ottobre, con quattro capi: Bianchi, Balbo, De Vecchi e De Bono. Mussolini restò a Milano, dove poteva trattare con i politici e aspettare gli eventi.","Partì in treno la sera del 29, dopo la chiamata del re. Viaggiò di notte e arrivò a Roma la mattina dopo.",{"f":"Il Post, 28 ottobre 2022; Dizionario biografico, «Mussolini»"}],
+    2:["Alcune colonne furono bloccate prima di arrivare: a Civitavecchia e a Orte. Con le truppe schierate a Roma non si arrivò mai allo scontro.","La violenza però ci fu. Dopo l'ingresso in città gli scontri fecero, secondo il Post, ventidue morti in pochi giorni.",{"f":"Treccani, «Marcia su Roma»"}],
+    3:["Il re era tornato a Roma il 27 ottobre, deciso a resistere. La mattina dopo rifiutò di firmare lo stato d'assedio, che il governo aveva già preparato.","Forse dubitava dell'esercito, dove il fascismo aveva molti amici; forse temeva una rivoluzione. Gli storici non hanno mai chiarito del tutto il motivo. Per questo il verdetto è «quasi»: sappiamo che poteva firmare, non che cosa sarebbe successo.",{"f":"Il Post, 28 ottobre 2022; Treccani, «Marcia su Roma»"}],
+    4:["Con 35 seggi, conquistati nel 1921, i fascisti erano una piccola minoranza della Camera. Per governare Mussolini aveva bisogno di altri partiti.","E li ebbe. Il Parlamento gli concesse perfino i pieni poteri per un anno. Per sé Mussolini tenne anche i ministeri dell'Interno e degli Esteri.",{"f":"Dizionario biografico, «Mussolini»"}],
+    5:["Per alcuni la dittatura comincia già con l'incarico a Mussolini. Per la Treccani la marcia fu il primo passo, ma la trasformazione non seguì un disegno preparato dall'inizio.","Le leggi che cancellarono le libertà, chiamate «fascistissime», sono del 1925 e del 1926. Il re le firmò, e la monarchia rimase al suo posto per tutto il ventennio.",{"f":"Il Post, 28 ottobre 2022; Dizionario biografico, «Vittorio Emanuele III»"}]},
+  referendum:{
+    1:["Le prime a votare furono le donne dei comuni chiamati alle urne il 10 marzo 1946. Il diritto era arrivato con un decreto del 1945.","Il 2 giugno fu la prima volta per un voto nazionale, e per molte la prima in assoluto. Quel giorno si eleggeva anche l'Assemblea costituente: vi entrarono 21 donne."],
+    2:["L'articolo del Corriere aveva per titolo «Senza rossetto nella cabina elettorale». La scheda andava incollata, e non doveva avere alcun segno di riconoscimento: una traccia di rossetto poteva sembrarlo, e annullare il voto.","Il consiglio finiva con una concessione: portate pure il rossetto, ma per ravvivare le labbra all'uscita dal seggio."],
+    3:["Per creare con i brogli due milioni di voti di differenza servirebbe un'organizzazione enorme, e nessuno ne ha mai trovato traccia. Per gli storici il voto fu nel complesso regolare.","Il sospetto nacque anche dalla confusione: lo spoglio fu lento e gestito male, e i risultati arrivarono a pezzi. La Cassazione confermò la vittoria il 18 giugno.",{"f":"Il Post, 2 giugno 2026"}],
+    4:["Bolzano era stata annessa alla Germania dopo la nascita della Repubblica di Salò. Trieste era sotto amministrazione internazionale. Pola, Fiume e Zara sarebbero passate alla Jugoslavia. E mancavano i prigionieri e gli internati non ancora rientrati.","Dove si votò, il Paese era diviso. A Trento la Repubblica prese l'85 per cento, a Napoli la monarchia il 79.",{"f":"Il Post, «Sette storie sul referendum» (2016)"}],
+    5:["Il 13 giugno il governo passò i poteri di capo dello Stato ad Alcide De Gasperi, prima dei risultati definitivi. Umberto II denunciò il gesto come illegale, ma partì il giorno stesso, in aereo.","La tensione era altissima. A un ministro del re De Gasperi avrebbe detto: entro stasera, o lei verrà a trovare me in carcere, o io verrò a trovare lei. Il carcere era Regina Coeli."]}
+};
 
 // Foto e dipinti nelle scene: in "shots" si scrive "@nome". File img/<lezione>/<nome>.jpg; da/a sono i punti fra cui scorre l'inquadratura.
 // Per stringere su un dettaglio, o usare la stessa foto in due scene: ["@nome", "da", "a", ingrandimento].
@@ -1396,7 +1494,7 @@ function parseLine(s){ const words = [], cuts = [], at = []; let t = 0;
   return { text:words.join(" "), words, cuts, at, total:t }; }
 
 function storyMount(){
-  const l = view.lesson, st = STORIES[l.id]; let i = 0, timers = [], ticker = 0, pace = 1, senzaTracce = false;   // senzaTracce: una traccia registrata manca, tutta la lezione prosegue con la voce del dispositivo
+  const l = view.lesson, st = STORIES[l.id]; let ferma = null, riparti = null, i = 0, timers = [], ticker = 0, pace = 1, senzaTracce = false;   // senzaTracce: una traccia registrata manca, tutta la lezione prosegue con la voce del dispositivo
   app.innerHTML = `<div class="story" id="story"><div class="art" id="s-art"></div><div class="shade"></div>
     <div class="segs">${st.scenes.map(()=>`<i><b></b></i>`).join("")}</div>
     <div class="shead"><button class="sbtn" data-sx>Esci</button><span>${esc(st.di || "La storia della")}<br><strong>· ${esc(st.title)} ·</strong></span><button class="sbtn" data-voice></button></div>
@@ -1408,12 +1506,12 @@ function storyMount(){
   storyStop = () => { clear(); try{ tts?.stop(); }catch(e){} };
   function finish(){ storyStop(); view.story = false; view.step = l.cards.length; prepQ(); render(); }
   function show(n){
-    clear(); i = n; const sc = st.scenes[i], last = i === st.scenes.length-1, L = sc.lines.map(parseLine); let tok = playTok;
+    clear(); i = n; const sc = st.scenes[i], last = i === st.scenes.length-1, L = sc.lines.map(parseLine); let tok = playTok, finita = false, modo = "tempo"; ferma = riparti = null;
     root.querySelectorAll(".segs i").forEach((e,k) => e.className = k<i ? "done" : k===i ? "on" : "");
-    $("s-claim").innerHTML = sc.claim ? `<div class="claim"><div class="ccard"><small>Si dice che</small>${esc(sc.claim)}</div><div class="verdict" id="s-stamp" hidden><div class="stamp ${sc.verdict}">${esc(VERDICTS[sc.verdict])}</div><div class="fonte ${sc.source ? "" : "manca"}">${sc.source ? "Fonte: "+esc(sc.source) : "Fonte da verificare"}</div></div></div>`
+    $("s-claim").innerHTML = sc.claim ? `<div class="claim"><button class="ccard" data-piu aria-haspopup="dialog"><small>Si dice che</small>${esc(sc.claim)}<span class="apri">Per saperne di più <b aria-hidden="true">+</b></span></button><div class="verdict" data-piu id="s-stamp" hidden><div class="stamp ${sc.verdict}">${esc(VERDICTS[sc.verdict])}</div><div class="fonte ${sc.source ? "" : "manca"}">${sc.source ? "Fonte: "+esc(sc.source) : "Fonte da verificare"}</div></div></div>`
       : sc.hook ? `<div class="hook"><b>${esc(sc.hook[0])}</b><b>${esc(sc.hook[1])}</b></div>`
       : `<div class="stitle"><small>In breve</small>${esc(sc.title)}</div>`;
-    $("s-hint").textContent = last ? "Tocca per andare al quiz" : "Tocca a destra per avanzare, a sinistra per tornare indietro";
+    $("s-hint").textContent = last ? "Tocca per andare al quiz" : sc.claim ? "Tocca il cartello per approfondire, a destra per avanzare" : "Tocca a destra per avanzare, a sinistra per tornare indietro";
 
     let shot = -1, j = 0, w = -1, t0 = 0, speaking = false;
     const setShot = k => { k = Math.min(k, sc.shots.length-1); if(k === shot) return; shot = k;
@@ -1423,47 +1521,72 @@ function storyMount(){
       setShot(L.reduce((c,x,k) => c + x.cuts.filter(p => k<j || (k===j && p<=n)).length, 0)); };
     const setLine = n => { j = n; w = -1; t0 = performance.now(); setWord(0); $("s-line").textContent = L[j].text;
       if(sc.claim && j >= sc.stampAt) $("s-stamp").hidden = false; };
-    const end = () => { clearInterval(ticker); setWord(L[j].words.length-1); if(!last) timers.push(setTimeout(() => show(i+1), 700)); };
+    const end = () => { finita = true; clearInterval(ticker); if(foglio()) return; setWord(L[j].words.length-1); if(!last) timers.push(setTimeout(() => show(i+1), 700)); };
     const tick = () => { const ms = (performance.now()-t0) / pace, x = L[j]; let n = 0;
       while(n+1 < x.words.length && x.at[n+1] <= ms) n++;
       if(n > w) setWord(n);
       if(!speaking && ms >= x.total + 200) j+1 < L.length ? setLine(j+1) : end(); };
     const run = () => { clearInterval(ticker); ticker = setInterval(tick, 60); };
-    const silent = () => { speaking = false; pace = 1; t0 = performance.now() - L[j].at[Math.max(w,0)]; run(); };
+    const silent = () => { modo = "tempo"; if(foglio()) return; speaking = false; pace = 1; t0 = performance.now() - L[j].at[Math.max(w,0)]; run(); };
 
+    let continua = null;
     setLine(0);
     // La traccia registrata comanda le parole; se manca o si ferma, si passa alla voce del dispositivo o al tempo stimato.
-    const registrata = R => { let vivo = performance.now(), prima = -1; const mio = tok; speaking = true;
+    const registrata = R => { let vivo = performance.now(), prima = -1; const mio = tok; speaking = true; modo = "traccia";
       // L'errore arriva due volte (onerror e play): vale solo la prima, altrimenti la voce del dispositivo verrebbe avviata, annullata e riavviata, e su iPhone resta muta.
       const basta = () => { if(mio !== playTok) return; senzaTracce = true; clearInterval(ticker); tok = ++playTok; libera(); prima > 0 ? silent() : parla(); };
       lettore.onended = () => { if(mio === playTok) end(); };
       lettore.onerror = basta;
       lettore.src = `audio/${l.id}/${i+1}.mp3`;
       lettore.play().catch(e => { if(e.name !== "AbortError") basta(); });
-      ticker = setInterval(() => { const ms = lettore.currentTime*1000;
+      const segui = () => { clearInterval(ticker); vivo = performance.now(); ticker = setInterval(() => { const ms = lettore.currentTime*1000;
         if(ms > prima){ prima = ms; vivo = performance.now(); } else if(performance.now()-vivo > 5000) return basta();
         let a = 0, b = 0; R.forEach((r,x) => r.forEach((t,y) => { if(t <= ms+40){ a = x; b = y; } }));
         if(a > j) setLine(a);
         if(a === j && b > w) setWord(b); }, 40); };
+      segui(); continua = () => { segui(); lettore.play().catch(e => { if(e.name !== "AbortError") basta(); }); }; };
     // Il lettore rimasto su una traccia guasta va svuotato, così non tiene occupato l'audio.
     const libera = () => { lettore.onended = lettore.onerror = null; lettore.pause(); lettore.removeAttribute("src"); lettore.load(); };
     const parla = () => { if(tts && voiceOn){
       // La voce comanda: ogni frase riparte con la voce e la velocità delle parole si adatta a quella appena sentita.
-      let started = false; speaking = true; const inizio = performance.now(), minimo = L.reduce((a,x) => a+x.total, 0)*.45;
+      let started = false; speaking = true; modo = "voce"; const mio = tok, da = j, inizio = performance.now(), minimo = L.slice(da).reduce((a,x) => a+x.total, 0)*.45;
       lineCb = id => { const [t,k] = id.split(":"); if(+t !== tok) return;
         if(started && +k > j) pace = Math.min(1.7, Math.max(.6, (performance.now()-t0) / L[j].total));
         started = true; setLine(+k); run(); };
       posCb = ms => { if(started && ms <= performance.now()-t0+1200) t0 = performance.now()-ms; };
       wordCb = n => { const x = L[j]; if(!started || n >= x.words.length) return; t0 = performance.now() - x.at[n]*pace; if(n > w) setWord(n); };
       timers.push(setTimeout(() => { if(!started){ try{ tts.stop(); }catch(e){} } }, 8000));
-      tts.speak(L.map((x,k) => ({text:x.text, id: tok+":"+k, language:"it"})), {language:"it"})
-        .then(() => { if(tok === playTok) performance.now()-inizio < minimo ? silent() : end(); })   // voce finita troppo presto: si continua a tempo
-        .catch(() => { if(tok === playTok) silent(); });
+      tts.speak(L.map((x,k) => ({text:x.text, id: tok+":"+k, language:"it"})).slice(da), {language:"it"})
+        .then(() => { if(mio === playTok) performance.now()-inizio < minimo ? silent() : end(); })   // voce finita troppo presto: si continua a tempo
+        .catch(() => { if(mio === playTok) silent(); });
     } else silent(); };
     const R = voiceOn && !senzaTracce && AUDIO[l.id]?.[i];
     R ? registrata(R) : parla();
+    // Mentre si legge l'approfondimento la storia è ferma; alla chiusura riprende dalla stessa parola (con la voce del dispositivo, dall'inizio della frase).
+    ferma = () => { timers.forEach(clearTimeout); timers = []; clearInterval(ticker);
+      if(modo === "traccia") lettore.pause(); else if(modo === "voce"){ tok = ++playTok; try{ tts.stop(); }catch(e){} } };
+    riparti = () => finita ? end() : modo === "traccia" ? continua() : modo === "voce" ? parla() : silent();
   }
+  // ---- Approfondimento di un cartello ----
+  const foglio = () => root.querySelector(".foglio");
+  function apri(){ const sc = st.scenes[i], p = PIU[l.id]?.[i]; if(!p || foglio()) return;
+    ferma?.();
+    const fonti = [sc.source, ...p.filter(x => x.f).map(x => x.f)].filter(Boolean);
+    [...root.children].forEach(x => x.inert = true);
+    root.insertAdjacentHTML("beforeend", `<div class="velo" data-chiudi></div><section class="foglio" role="dialog" aria-modal="true" aria-labelledby="f-tit">
+      <button class="fx" data-chiudi aria-label="Chiudi e torna alla storia">×</button><small>Si dice che</small><h2 id="f-tit">${esc(sc.claim)}</h2>
+      <p class="esito ${sc.verdict}">${esc(VERDICTS[sc.verdict])}</p>
+      <p class="detto">${esc(sc.lines.join(" ").replace(/\|/g,""))}</p><h3>Per capire meglio</h3>${p.filter(x => !x.f).map(x => `<p>${esc(x)}</p>`).join("")}
+      <p class="ffonti">${fonti.length ? "Fonti: "+esc(fonti.join("; ")) : "Fonte da verificare"}</p><button class="riprendi" data-chiudi>Riprendi la storia</button></section>`);
+    root.querySelector(".fx").focus({preventScroll:true}); }
+  function chiudi(){ if(!foglio()) return; root.querySelectorAll(".velo,.foglio").forEach(x => x.remove());
+    [...root.children].forEach(x => x.inert = false);
+    root.querySelector(".ccard")?.focus({preventScroll:true}); riparti?.(); }
+  root.addEventListener("keydown", e => { if(e.key === "Escape") chiudi(); });
   root.addEventListener("click", e => {
+    if(e.target.closest("[data-chiudi]")){ chiudi(); return; }
+    if(e.target.closest(".foglio")) return;
+    if(e.target.closest("[data-piu]")){ apri(); return; }
     const b = e.target.closest("button");
     if(b && "sx" in b.dataset){ storyStop(); view.lesson = null; view.story = false; render(); return; }
     if(b && "voice" in b.dataset){ voiceOn = !voiceOn; voiceLabel(); try{ tts?.stop(); }catch(e){} show(i); return; }
