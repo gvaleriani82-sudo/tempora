@@ -4,7 +4,7 @@
 // - Le immagini elencate in img/elenco.json si salvano tutte, anche quelle non ancora viste.
 // - Ogni altro file dello stesso sito (foto delle scene, voce registrata) si salva la prima volta che viene aperto.
 // - L'audio su iPhone viene chiesto a pezzi: il file si salva intero e se ne restituisce il pezzo richiesto.
-const CACHE = 'tempora-v5';
+const CACHE = 'tempora-v6';
 const FILES = ['./', 'index.html', 'stato.html', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
