@@ -182,6 +182,76 @@ a{color:var(--accent)}
 @keyframes flick{from{opacity:.75}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.story .shot,.story .rain,.walk,.slide,.puff,.flick,.ccard,.stamp,.stitle,.hook b{animation:none}}
 
+/* ---- Pagina iniziale: copertine, periodi e lezioni da scegliere per immagini ---- */
+#app.wide{max-width:1180px;padding-bottom:0}
+.home{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.home h2{font-size:23px;letter-spacing:-.01em}
+.find{position:relative;margin:4px 0 10px}
+.find input{width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 16px;-webkit-appearance:none;appearance:none}
+.find input::placeholder{color:var(--muted);opacity:1}
+.find input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.chips{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sec{margin:0 0 30px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.sec-h small{display:block;font-family:var(--body);font-weight:400;font-size:14px;color:var(--muted);letter-spacing:0;margin-top:4px}
+.more{flex:none;background:none;border:0;padding:10px 0;color:var(--accent);font-weight:700;font-size:15px;white-space:nowrap}
+.fila{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:16px;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none}
+.fila::-webkit-scrollbar{display:none}
+.fila>*{flex:none;scroll-snap-align:start}
+.pc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;border:0;border-radius:16px;padding:14px;text-align:left;color:#fff;background:var(--c,#1c2b45);isolation:isolate}
+.pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.pc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 28%,#080c18b4 62%,#080c18ec)}
+.pc.solo::after{background:linear-gradient(150deg,#fff2,#0000 45%,#0005)}
+.pc b{text-shadow:0 1px 8px #000a;font-family:var(--display);font-weight:800;line-height:1.08;font-size:18px;text-wrap:balance}
+.pc small{font-size:13px;line-height:1.3;color:#ffffffe0}
+.pc .anno{font-weight:700;margin-bottom:4px;color:#ffd98a}
+.pc .grande{position:absolute;top:12px;left:14px;right:14px;font-family:var(--display);font-weight:800;font-size:22px;line-height:1.05;color:#ffffffc8}
+.pc .fatto{position:absolute;top:10px;right:10px;background:var(--good-bg);color:var(--good);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.lez{width:154px;height:220px}
+.per{width:236px;height:158px}.per b{font-size:19px;margin-bottom:4px}
+.epo{width:min(74vw,290px);height:330px;padding:18px}.epo b{font-size:27px;margin-bottom:6px}.epo small{font-size:14px}
+.primo{width:100%;height:390px;padding:20px;margin-bottom:30px;border-radius:20px}
+.primo b{font-size:36px;letter-spacing:-.02em;margin:2px 0 6px}.primo small{font-size:16px}
+.primo .go,.scheda .go{display:block;margin-top:16px;background:#f4efe2;color:#14213a;border-radius:14px;padding:14px;text-align:center;font-weight:700;font-size:17px}
+.griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+.griglia .lez{width:auto}
+.arrivo{list-style:none;margin:14px 0 0;padding:0;columns:300px;column-gap:28px}
+.arrivo li{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.3;break-inside:avoid;color:var(--muted)}
+.arrivo li span:first-child{flex:none;width:104px;font-weight:600;font-size:14px;padding-top:1px}
+.arrivo .sc{font-size:13px}
+.cop{position:relative;color:#fff;background:var(--c,#1c2b45);margin:0 -16px 22px;min-height:300px;padding:72px 16px 20px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;overflow:hidden}
+.cop.solo{min-height:210px}
+.cop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.cop::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#080c1866,#0000 30%,#080c1899 62%,#080c18f2)}
+.cop h1{font-size:36px;letter-spacing:-.02em}.cop p{margin:6px 0 0;color:#ffffffe0}
+.back{position:absolute;top:14px;left:12px;background:#080c18b8;color:#fff;border:1px solid #fff5;border-radius:999px;padding:10px 16px;font-weight:700;font-size:15px}
+.salti{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 22px;padding:2px 16px;scrollbar-width:none}
+.salti::-webkit-scrollbar{display:none}.salti .chip{flex:none}
+.scheda .cop{min-height:min(62vh,520px)}
+.scheda .in{max-width:640px;margin:0 auto}
+.scheda .go{width:100%;border:0;background:var(--accent);color:var(--accent-ink);margin:0 0 24px}
+.scheda ul.si{list-style:none;margin:10px 0 24px;padding:0}
+.scheda ul.si li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;font-weight:600}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav button{flex:1;max-width:180px;background:none;border:0;padding:16px 6px;font-weight:700;font-size:15px;color:var(--muted);border-top:3px solid transparent;margin-top:-1px}
+.nav button[aria-current="page"]{color:var(--ink);border-top-color:var(--accent)}
+.vuoto{color:var(--muted);padding:12px 0}
+details.gr{border-top:1px solid var(--line);padding:4px 0}
+details.gr summary{cursor:pointer;padding:12px 0;font-family:var(--display);font-weight:800;font-size:20px}
+.testo{max-width:640px;margin:0 auto}
+@media (min-width:760px){
+  .home h2{font-size:27px}
+  .lez{width:186px;height:264px}.lez b{font-size:20px}
+  .per{width:290px;height:190px}.per b{font-size:22px}
+  .griglia{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+  .epoche{display:grid;grid-template-columns:repeat(5,1fr)}.epoche .epo{width:auto;height:300px;padding:14px}.epoche .epo b{font-size:22px}
+  .primo{height:400px;padding:30px}.primo b{font-size:50px}.primo .go{max-width:280px}
+  .cop{min-height:360px;padding-left:28px;padding-right:28px;border-radius:0 0 22px 22px}.cop h1{font-size:50px}.back{left:24px}
+}
+@media (hover:hover){.pc:hover img{transform:scale(1.03)}.pc img{transition:transform .3s}}
+@media (prefers-reduced-motion:reduce){.pc img{transition:none}.pc:hover img{transform:none}}
 
 /* Margini per il bordo e la barra dell'iPhone. */
 #app{padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
@@ -492,6 +562,36 @@ const IMMAGINI = {
   "muro":{ t:"Una gru toglie un pezzo del Muro", a:"F. Lee Corkran, U.S. Air Force", y:"21 dicembre 1989", l:"Pubblico dominio", f:"45% 60%", p:"https://commons.wikimedia.org/wiki/File:Crane_removed_part_of_Wall_Brandenburg_Gate.jpg" },
   "tangentopoli":{ t:"Antonio Di Pietro", a:"Middio (Wikipedia in italiano)", y:"2009", l:"Pubblico dominio", f:"50% 25%", p:"https://commons.wikimedia.org/wiki/File:Antonio_Di_Pietro_4.jpg" },
 };
+IMMAGINI["p-altamira"] = { t:"Bisonte della grotta di Altamira", a:"Artista preistorico", y:"15.000 anni fa circa", l:"Pubblico dominio", f:"50% 50%", p:"https://commons.wikimedia.org/wiki/File:Altamira,_bison.jpg" };
+IMMAGINI["p-ur"] = { t:"Lo Stendardo di Ur", a:"Arte sumerica", y:"2500 a.C. circa", l:"Pubblico dominio", f:"30% 50%", p:"https://commons.wikimedia.org/wiki/File:Standard_of_Ur_-_War.jpg" };
+IMMAGINI["p-qin"] = { t:"Qin Shi Huang, primo imperatore", a:"Autore sconosciuto", y:"1850 circa", l:"Pubblico dominio", f:"50% 18%", p:"https://commons.wikimedia.org/wiki/File:Qinshihuang.jpg" };
+IMMAGINI["p-socrate"] = { t:"La morte di Socrate", a:"Jacques-Louis David", y:"1787", l:"Pubblico dominio", f:"60% 45%", p:"https://commons.wikimedia.org/wiki/File:David_-_The_Death_of_Socrates.jpg" };
+IMMAGINI["p-distruzione"] = { t:"Il corso dell'impero: la distruzione", a:"Thomas Cole", y:"1836", l:"Pubblico dominio", f:"70% 50%", p:"https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Course_of_Empire_Destruction_1836.jpg" };
+IMMAGINI["p-tang"] = { t:"Dame di corte preparano la seta", a:"Imperatore Huizong, da Zhang Xuan", y:"XII secolo", l:"Pubblico dominio", f:"50% 50%", p:"https://commons.wikimedia.org/wiki/File:Court_ladies_pounding_silk_from_a_painting_(%E6%8D%A3%E7%BB%83%E5%9B%BE)_by_Emperor_Huizong.jpg" };
+IMMAGINI["p-cavalieri"] = { t:"Cavalieri con stendardi, dalle Maqamat di al-Hariri", a:"Yahya al-Wasiti", y:"1237", l:"Pubblico dominio", f:"50% 40%", p:"https://commons.wikimedia.org/wiki/File:Yahy%C3%A2_ibn_Mahm%C3%BBd_al-W%C3%A2sit%C3%AE_005.jpg" };
+IMMAGINI["p-carlo"] = { t:"L'incoronazione di Carlo Magno", a:"Jean Fouquet", y:"1455-1460 circa", l:"Pubblico dominio", f:"50% 55%", p:"https://commons.wikimedia.org/wiki/File:Sacre_de_Charlemagne.jpg" };
+IMMAGINI["p-crociati"] = { t:"La presa di Gerusalemme", a:"Émile Signol", y:"1847", l:"Pubblico dominio", f:"50% 50%", p:"https://commons.wikimedia.org/wiki/File:Taking_of_Jerusalem_by_the_Crusaders,_15th_July_1099.jpg" };
+IMMAGINI["p-hastings"] = { t:"La morte di re Aroldo, Arazzo di Bayeux", a:"Arte normanna", y:"1070 circa", l:"Pubblico dominio", f:"50% 50%", p:"https://commons.wikimedia.org/wiki/File:Bayeux_Tapestry_scene57_Harold_death.jpg" };
+IMMAGINI["p-carovana"] = { t:"La carovana di Marco Polo, Atlante catalano", a:"Abraham Cresques", y:"1375", l:"Pubblico dominio", f:"50% 50%", p:"https://commons.wikimedia.org/wiki/File:Caravane_Marco_Polo.jpg" };
+IMMAGINI["p-mansa"] = { t:"Mansa Musa, Atlante catalano", a:"Attribuito ad Abraham Cresques", y:"1375", l:"Pubblico dominio", f:"62% 70%", p:"https://commons.wikimedia.org/wiki/File:Catalan_Atlas_BNF_Sheet_6_Mansa_Musa.jpg" };
+IMMAGINI["p-gengis"] = { t:"Gengis Khan", a:"Autore sconosciuto", y:"XIV secolo", l:"Pubblico dominio", f:"50% 46%", p:"https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumGenghisPortrait.jpg" };
+IMMAGINI["p-solimano"] = { t:"Solimano il Magnifico", a:"Cerchia di Tiziano", y:"1530 circa", l:"Pubblico dominio", f:"50% 42%", p:"https://commons.wikimedia.org/wiki/File:EmperorSuleiman.jpg" };
+IMMAGINI["p-sekigahara"] = { t:"La battaglia di Sekigahara, paravento", a:"Autore sconosciuto", y:"1854", l:"Pubblico dominio", f:"50% 50%", p:"https://commons.wikimedia.org/wiki/File:Sekigaharascreen.jpg" };
+IMMAGINI["p-galileo"] = { t:"Galileo davanti all'Inquisizione", a:"Cristiano Banti", y:"1857", l:"Pubblico dominio", f:"45% 40%", p:"https://commons.wikimedia.org/wiki/File:Galileo_facing_the_Roman_Inquisition.jpg" };
+IMMAGINI["p-pompa"] = { t:"Esperimento con la pompa ad aria", a:"Joseph Wright of Derby", y:"1768", l:"Pubblico dominio", f:"50% 40%", p:"https://commons.wikimedia.org/wiki/File:An_Experiment_on_a_Bird_in_an_Air_Pump_by_Joseph_Wright_of_Derby,_1768.jpg" };
+IMMAGINI["p-liberta"] = { t:"La Libertà che guida il popolo", a:"Eugène Delacroix", y:"1830", l:"Pubblico dominio", f:"55% 25%", p:"https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_Le_28_Juillet._La_Libert%C3%A9_guidant_le_peuple.jpg" };
+IMMAGINI["p-versailles"] = { t:"La proclamazione dell'Impero tedesco", a:"Anton von Werner", y:"1885", l:"Pubblico dominio", f:"50% 55%", p:"https://commons.wikimedia.org/wiki/File:A_v_Werner_-_Kaiserproklamation_am_18_Januar_1871_(3._Fassung_1885).jpg" };
+IMMAGINI["p-lincoln"] = { t:"Abraham Lincoln", a:"Alexander Gardner", y:"8 novembre 1863", l:"Pubblico dominio", f:"50% 26%", p:"https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_November_1863.jpg" };
+IMMAGINI["p-colosso"] = { t:"Il colosso Rhodes, vignetta satirica", a:"Edward Linley Sambourne", y:"1892", l:"Pubblico dominio", f:"50% 25%", p:"https://commons.wikimedia.org/wiki/File:Punch_Rhodes_Colossus.png" };
+IMMAGINI["p-treno"] = { t:"Pioggia, vapore e velocità", a:"J. M. W. Turner", y:"1844", l:"Pubblico dominio", f:"60% 60%", p:"https://commons.wikimedia.org/wiki/File:Turner_-_Rain,_Steam_and_Speed_-_National_Gallery_file.jpg" };
+IMMAGINI["p-volo"] = { t:"Il primo volo dei fratelli Wright", a:"John T. Daniels", y:"17 dicembre 1903", l:"Pubblico dominio", f:"40% 50%", p:"https://commons.wikimedia.org/wiki/File:First_flight2.jpg" };
+IMMAGINI["p-gandhi"] = { t:"Gandhi a Londra", a:"Elliott & Fry", y:"1931", l:"Pubblico dominio", f:"50% 20%", p:"https://commons.wikimedia.org/wiki/File:Mahatma-Gandhi,_studio,_1931.jpg" };
+IMMAGINI["p-sputnik"] = { t:"Modello dello Sputnik 1", a:"NASA", y:"2004", l:"Pubblico dominio", f:"50% 50%", p:"https://commons.wikimedia.org/wiki/File:Sputnik_asm.jpg" };
+IMMAGINI["p-euro"] = { t:"Monete e banconote in euro", a:"Avij", y:"2006", l:"Pubblico dominio", f:"50% 50%", p:"https://commons.wikimedia.org/wiki/File:Euro_coins_and_banknotes.jpg" };
+IMMAGINI["p-golfo"] = { t:"Caccia americani sui pozzi in fiamme del Kuwait", a:"U.S. Air Force", y:"1991", l:"Pubblico dominio", f:"50% 45%", p:"https://commons.wikimedia.org/wiki/File:USAF_F-16A_F-15C_F-15E_Desert_Storm_edit2.jpg" };
+IMMAGINI["p-tsunami"] = { t:"Un villaggio di Sumatra dopo lo tsunami", a:"Philip A. McDaniel, U.S. Navy", y:"2 gennaio 2005", l:"Pubblico dominio", f:"50% 50%", p:"https://commons.wikimedia.org/wiki/File:US_Navy_050102-N-9593M-040_A_village_near_the_coast_of_Sumatra_lays_in_ruin_after_the_Tsunami_that_struck_South_East_Asia.jpg" };
+IMMAGINI["p-virus"] = { t:"Il virus del Covid, ricostruzione", a:"A. Eckert e D. Higgins, CDC", y:"2020", l:"Pubblico dominio", f:"50% 50%", p:"https://commons.wikimedia.org/wiki/File:SARS-CoV-2_without_background.png" };
+IMMAGINI["p-webb"] = { t:"La prima immagine profonda del telescopio Webb", a:"NASA, ESA, CSA, STScI", y:"2022", l:"Pubblico dominio", f:"50% 50%", p:"https://commons.wikimedia.org/wiki/File:Webb%27s_First_Deep_Field.jpg" };
 const pic = (id, cls) => { const m = IMMAGINI[id]; return m ? `<img class="${cls}" src="img/${id}.jpg" alt="" loading="lazy" style="object-position:${m.f}" onerror="this.remove()">` : ""; };
 
 // ---------------------------------------------------------------------------
@@ -514,8 +614,6 @@ function shownStreak(){
   const today = dayStr(new Date()), y = new Date(); y.setDate(y.getDate()-1);
   return (S.lastDay===today || S.lastDay===dayStr(y)) ? S.streak : 0;
 }
-const FIRSTS = new Set(UNITS.map(u => u.lessons[0].id));   // la prima lezione di ogni unità è sempre aperta
-const unlocked = i => FIRSTS.has(LESSONS[i].id) || LESSONS[i-1].id in S.done;
 const vids = l => l.videos || (l.video ? [Object.assign({lang:"EN",trust:"ok",style:"Animazione"}, l.video)] : []);
 const TRUST = { ok:"Canale riconoscibile", check:"Caricamento da verificare" };
 const vidHTML = v => `<div class="vid"><a href="${v.url}" target="_blank" rel="noopener">${esc(v.title)}</a><span>${esc(v.by)}</span><span class="pills"><i class="pill">${esc(v.style)}</i><i class="pill">${v.lang==="IT"?"Italiano":"Inglese"}</i><i class="pill ${v.trust}">${TRUST[v.trust]}</i></span></div>`;
@@ -528,40 +626,129 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 function shuffle(n){ const a=[...Array(n).keys()]; for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
 
 function render(){
-  if(view.lesson && view.story){ storyMount(); return; }
+  if(view.lesson && view.story){ app.classList.remove("wide"); storyMount(); return; }
+  app.classList.toggle("wide", !view.lesson);
   app.innerHTML = view.lesson ? lessonHTML() : homeHTML();
-  window.scrollTo(0,0);
+  window.scrollTo(0, !view.lesson && view.tab === "path" ? pagine[pagine.length-1].y || 0 : 0);
 }
 
-function homeHTML(){
-  let h = `<header class="top"><div class="brand">Tempora<small>La storia, cinque minuti alla volta</small></div>
-    <div class="stats"><div class="stat" title="Giorni consecutivi">${shownStreak()}<span>giorni</span></div><div class="stat" title="Punti esperienza">${S.xp}<span>XP</span></div></div></header>
-    <nav class="tabs" role="tablist">
-      <button class="tab" role="tab" aria-selected="${view.tab==="path"}" data-tab="path">Percorso</button>
-      <button class="tab" role="tab" aria-selected="${view.tab==="src"}" data-tab="src">Fonti e video</button>
-      <button class="tab" role="tab" aria-selected="${view.tab==="img"}" data-tab="img">Immagini</button>
-    </nav>`;
-  if(view.tab==="src") return h + sourcesHTML();
-  if(view.tab==="img") return h + creditsHTML();
-  let i = 0, nextMarked = false;
-  for(const u of UNITS){
-    h += `<section class="unit"><div class="unit-head">${pic("u-"+u.id,"upic")}<h2>${esc(u.title)}</h2><p>${esc(u.blurb)}</p></div><div class="rail">`;
-    for(const l of u.lessons){
-      const done = l.id in S.done, open = unlocked(i);
-      const isNext = open && !done && !nextMarked; if(isNext) nextMarked = true;
-      const cls = done ? "done" : isNext ? "next" : open ? "" : "locked";
-      const badge = done ? `${S.done[l.id]}/${l.quiz.length} giuste` : open ? "Inizia" : "Bloccata";
-      h += `<button class="node ${cls}" data-lesson="${l.id}" ${open?"":"disabled"}>
-        <span class="year">${esc(l.year)}</span>${pic(l.id,"npic")}<span class="ntext"><b>${esc(l.title)}</b><span class="sub">${esc(l.sub)}${l.id in STORIES ? " · storia animata" : ""}</span><br><span class="badge">${badge}</span></span></button>`;
-      i++;
-    }
-    h += `</div></section>`;
-  }
+const INDICE = [
+{"t":"Dalle origini al Mille","r":"fino al 1000 circa","c":"#7a5a1c","img":"u-roma","p":[
+ {"t":"Prima della scrittura","r":"fino al 3000 a.C.","img":"p-altamira","l":[["300.000 anni fa","I primi Homo sapiens",0],["36.000 anni fa","Le pitture della grotta Chauvet",0],["9500 a.C.","Nasce l'agricoltura",1],["8500 a.C.","I primi animali allevati",1],["3500 a.C.","La ruota",1],["3300 a.C.","Dal bronzo al ferro",1],["3300 a.C.","Ötzi, l'uomo venuto dal ghiaccio",0]]},
+ {"t":"Tra il Nilo e l'Eufrate","r":"3200-539 a.C.","img":"p-ur","l":[["3200 a.C.","I Sumeri inventano la scrittura",0],["2560 a.C.","La Grande Piramide",0],["1800 a.C.","L'alfabeto",1],["1750 a.C.","Il Codice di Hammurabi",0],["1323 a.C.","La tomba di Tutankhamon",0],["1274 a.C.","Kadesh: Egizi contro Ittiti",0],["1200 a.C.","Il crollo dell'età del bronzo",0],["612 a.C.","Cade Ninive, capitale assira",0],["586 a.C.","Gerusalemme distrutta, gli Ebrei a Babilonia",0]]},
+ {"t":"India, Cina e Americhe antiche","r":"2500 a.C.-650 d.C.","img":"p-qin","l":[["2500 a.C.","Mohenjo-daro, la città dei mattoni",0],["1250 a.C.","Le ossa che predicevano il futuro",0],["1200 a.C.","Le teste giganti degli Olmechi",0],["V secolo a.C.","Siddharta diventa il Buddha",0],["479 a.C.","Muore Confucio",0],["261 a.C.","Ashoka rinuncia alla guerra",0],["221 a.C.","Il primo imperatore della Cina",0],["138 a.C.","Zhang Qian apre la Via della seta",0],["105","La carta in Cina",1],["I-VI secolo","Le linee di Nazca",0],["378","Teotihuacan e i re Maya",0],["628","Lo zero e i numeri indiani",1]]},
+ {"t":"Greci, Fenici e Persiani","r":"1450-31 a.C.","img":"p-socrate","l":[["1450 a.C.","Cnosso e il Minotauro",0],["1180 a.C.","La guerra di Troia",0],["814 a.C.","I Fenici fondano Cartagine",0],["776 a.C.","Le prime Olimpiadi",0],["539 a.C.","Ciro il Grande entra a Babilonia",0],["508 a.C.","La democrazia ad Atene",0],["490-480 a.C.","Maratona e Termopili",0],["431 a.C.","Atene contro Sparta",0],["V secolo a.C.","Ippocrate e la medicina",1],["399 a.C.","Il processo a Socrate",0],["334 a.C.","Alessandro Magno",0],["III secolo a.C.","Archimede",1],["240 a.C.","Eratostene misura la Terra",1],["I secolo a.C.","La macchina di Anticitera",1]]},
+ {"t":"Roma, dal villaggio all'impero","r":"753 a.C.-180 d.C.","img":"cesare","l":[["753 a.C.","La fondazione di Roma",0],["509 a.C.","Gli Etruschi e la cacciata dei re",0],["390 a.C.","I Galli saccheggiano Roma",0],["264 a.C.","La prima guerra contro Cartagine",0],["218 a.C.","Annibale passa le Alpi",0],["146 a.C.","Cartagine rasa al suolo",0],["133 a.C.","I fratelli Gracchi",0],["73 a.C.","La rivolta di Spartaco",0],["52 a.C.","Alesia e Vercingetorige",0],["44 a.C.","Le Idi di marzo",0,"cesare"],["30 a.C.","La fine di Cleopatra",0],["27 a.C.","Il primo imperatore",0,"augusto"],["I secolo","Cemento e acquedotti romani",1],["30 circa","La crocifissione di Gesù",0],["64","Nerone e l'incendio di Roma",0],["79","Pompei sotto il vulcano",0],["106","Traiano conquista la Dacia",0],["122","Il Vallo di Adriano",0],["II secolo","Galeno, il medico degli imperatori",1]]},
+ {"t":"La fine di Roma antica","r":"284-565","img":"p-distruzione","l":[["293","Diocleziano divide l'impero in quattro",0],["312","Costantino e il cristianesimo",0],["378","Adrianopoli: i Goti battono Roma",0],["410","Il sacco di Alarico",0],["452","Attila si ferma prima di Roma",0],["476","L'ultimo imperatore d'Occidente",0],["493","Teodorico, un re goto a Ravenna",0],["532","Giustiniano, la rivolta e Santa Sofia",0]]},
+ {"t":"L'Asia di Persiani e Tang","r":"224-907","img":"p-tang","l":[["260","Un imperatore romano prigioniero dei Persiani",0],["604","Il principe Shotoku e il Giappone",0],["690","Wu Zetian, imperatrice della Cina",0],["755","La rivolta di An Lushan",0],["868","La stampa in Cina e Corea",1]]},
+ {"t":"I primi secoli dell'Islam","r":"622-900","img":"p-cavalieri","l":[["622","Maometto e la nascita dell'Islam",0],["680","Karbala: sunniti e sciiti",0],["711","Gli Arabi sbarcano in Spagna",0],["762","Baghdad, la città rotonda",0],["820","Al-Khwarizmi e l'algebra",1]]},
+ {"t":"L'Europa prima del Mille","r":"529-1025","img":"p-carlo","l":[["529","San Benedetto e i monasteri",0],["568","I Longobardi in Italia",0],["732","Poitiers: fermò davvero gli Arabi?",0],["756","Il papa diventa re: la falsa Donazione",0],["793","I Vichinghi",0],["800","Carlo Magno imperatore",0],["843","Verdun: l'impero in tre pezzi",0],["862","I Vichinghi dell'Est e la Rus' di Kiev",0],["910","L'abbazia di Cluny",0],["962","Ottone I e il nuovo impero",0],["966","Il battesimo della Polonia",0],["1000","La paura dell'anno Mille",0],["1014","Basilio II e i Bulgari accecati",0]]}]},
+{"t":"Dal Mille alle grandi scoperte","r":"1000-1492","c":"#6d2f3c","img":"bisanzio","p":[
+ {"t":"Papi, monaci e crociati","r":"1054-1291","img":"p-crociati","l":[["1054","Roma e Costantinopoli si separano",0],["1077","L'umiliazione di Canossa",0],["1098","I Cistercensi e i campi d'Europa",0],["1099","La presa di Gerusalemme",0],["1119","Nascono i Templari",0],["1144","Le prime cattedrali gotiche",0],["1187","Saladino riprende Gerusalemme",0],["1204","I crociati saccheggiano Costantinopoli",0],["1209","Francesco d'Assisi dal papa",0],["1231","Nasce l'Inquisizione",0]]},
+ {"t":"Re, imperatori e Comuni","r":"1066-1291","img":"p-hastings","l":[["1066","Hastings: i Normanni in Inghilterra",0],["1085","Toledo e la Reconquista",0],["1088","L'università di Bologna",0],["1130","I Normanni e il Regno di Sicilia",0],["1176","Barbarossa contro i Comuni",0],["1212","Las Navas de Tolosa",0],["1215","La Magna Carta",0],["1231","Federico II",0],["1282","I Vespri siciliani",0],["1291","Guglielmo Tell e la Svizzera",0]]},
+ {"t":"Mercanti e città","r":"1104-1380","img":"p-carovana","l":[["1104","Venezia e il suo Arsenale",0],["XII secolo","La bussola",1],["1252","Il fiorino d'oro",0],["1284","Genova distrugge la flotta di Pisa",0],["1286","Gli occhiali",1],["1295","Marco Polo torna a Venezia",0],["1358","L'Hansa, la lega dei mercanti del Nord",0]]},
+ {"t":"Africa e mondo islamico","r":"1000-1400","img":"p-mansa","l":[["1021","Ibn al-Haytham e l'ottica",1],["1025","Avicenna e il suo Canone",1],["1070","Gli Almoravidi fondano Marrakech",0],["1071","Manzikert: i Turchi in Anatolia",0],["1200","Lalibela, le chiese nella roccia",0],["1250","I Mamelucchi: da schiavi a sultani",0],["1324","Mansa Musa e l'oro del Mali",0],["1325","Ibn Battuta comincia a viaggiare",0],["XIV secolo","Grande Zimbabwe",0]]},
+ {"t":"Mongoli, Cina e Oriente","r":"1044-1450","img":"p-gengis","l":[["1044","La polvere da sparo",1],["XII secolo","Angkor Wat",0],["1200","I navigatori polinesiani",1],["1206","Gengis Khan",0],["1206","Il Sultanato di Delhi",0],["1258","La caduta di Baghdad",0],["1274","I Mongoli e il vento divino",0],["1279","Kublai Khan prende tutta la Cina",0],["1368","Un contadino fonda la dinastia Ming",0],["1402","Tamerlano cattura il sultano",0],["1405","Le flotte di Zheng He",0],["1420","La Città Proibita",0]]},
+ {"t":"L'Europa della peste e delle guerre","r":"1302-1487","img":"bisanzio","l":[["1302","L'esilio di Dante",0],["1309","I papi ad Avignone",0],["1346","Crécy: gli archi battono i cavalieri",0],["1347","La peste nera",0],["1378","La rivolta dei Ciompi",0],["1415","Jan Hus sul rogo",0],["1431","Il processo a Giovanna d'Arco",0],["1434","I Medici a Firenze",0],["1453","L'impero che durò mille anni",0,"bisanzio"],["1455","Gutenberg stampa la Bibbia",1],["1462","Vlad l'Impalatore",0],["1478","La congiura dei Pazzi",0],["1485","La guerra delle Due Rose",0]]}]},
+{"t":"L'età moderna","r":"1492-1815","c":"#1c6f6a","img":"u-mondo","p":[
+ {"t":"Le rotte degli oceani","r":"1488-1550","img":"colombo","l":[["1488","Dias doppia il capo d'Africa",0],["1492","Tre navi verso ovest",0,"colombo"],["1494","Tordesillas: il mondo diviso in due",0],["1498","Vasco da Gama in India",1],["1507","Perché si chiama America",0],["1519","Magellano e il giro del mondo",0],["1521","La caduta degli Aztechi",0],["1532","La caduta degli Inca",0],["1545","Potosí, la montagna d'argento",0],["1550","Las Casas difende gli Indios",0]]},
+ {"t":"Rinascimento, Riforma e Carlo V","r":"1492-1588","img":"lutero","l":[["1492","Cade Granada, gli Ebrei cacciati dalla Spagna",0],["1494","Carlo VIII scende in Italia",0],["1498","Savonarola sul rogo",0],["1503","Leonardo da Vinci",0],["1508","Michelangelo e la Cappella Sistina",0],["1513","Machiavelli scrive Il Principe",0],["1517","Le 95 tesi",0,"lutero"],["1519","Carlo V imperatore",0],["1527","Il sacco di Roma",0],["1534","Enrico VIII rompe con il papa",0],["1543","Vesalio e il corpo umano",1],["1543","Copernico e la Terra che gira",1],["1545","Il Concilio di Trento",0],["1572","La notte di San Bartolomeo",0],["1582","I dieci giorni cancellati dal calendario",1],["1588","L'Invincibile Armata",0]]},
+ {"t":"L'Impero ottomano","r":"1520-1683","img":"p-solimano","l":[["1520","Solimano il Magnifico",0],["1565","Il grande assedio di Malta",0],["1571","Lepanto",0],["1591","Il Marocco e la fine del Songhai",0],["1683","L'assedio di Vienna",0]]},
+ {"t":"L'Asia tra Cinque e Settecento","r":"1501-1779","img":"p-sekigahara","l":[["1501","I Safawidi e la Persia sciita",0],["1526","Babur fonda l'impero Moghul",0],["1600","Sekigahara e gli shogun",0],["1602","La Compagnia olandese delle Indie",0],["1632","Il Taj Mahal",0],["1639","Il Giappone si chiude al mondo",0],["1644","I Manciù prendono Pechino",0],["1768","I viaggi di Cook",1]]},
+ {"t":"Il Seicento europeo","r":"1600-1700","img":"p-galileo","l":[["1600","Giordano Bruno sul rogo",0],["1605","La Congiura delle polveri",0],["1618","Praga: giù dalla finestra, comincia la guerra",0],["1628","Harvey e la circolazione del sangue",1],["1630","La peste di Milano e gli untori",0],["1633","Galileo davanti all'Inquisizione",0],["1637","La febbre dei tulipani",0],["1643","Torricelli e il vuoto",1],["1648","La pace di Vestfalia",0],["1649","L'Inghilterra decapita il re",0],["1661","Luigi XIV, il Re Sole",0],["1666","Il grande incendio di Londra",0],["1674","Leeuwenhoek e i microbi",1],["1687","Newton",1],["1688","La Gloriosa Rivoluzione",0]]},
+ {"t":"Il Settecento europeo","r":"1700-1796","img":"p-pompa","l":[["1703","Pietro il Grande fonda San Pietroburgo",0],["1740","Maria Teresa contro Federico di Prussia",0],["1751","L'Enciclopedia proibita",0],["1755","Il terremoto di Lisbona",0],["1756","La guerra dei Sette anni",0],["1761","Harrison e la longitudine",1],["1762","Caterina II prende il trono",0],["1764","Beccaria contro la pena di morte",0],["1769","La rivoluzione industriale",0],["1772","La Polonia spartita",0],["1783","La mongolfiera",1],["1789","Lavoisier e la chimica",1],["1796","Jenner e il vaccino",1]]},
+ {"t":"Le Americhe delle colonie","r":"1607-1783","img":"america","l":[["1607","Jamestown e Pocahontas",0],["1619","La tratta atlantica",0],["1692","Le streghe di Salem",0],["1718","Barbanera e i pirati",0],["1759","La Francia perde Québec",0],["1773","Il tè nel porto di Boston",0],["1776","Tredici colonie",0,"america"]]},
+ {"t":"La Rivoluzione e Napoleone","r":"1789-1815","img":"u-moderna","l":[["1789","La Bastiglia",0,"rivoluzione"],["1791","Haiti, gli schiavi si liberano",0],["1793","Il re alla ghigliottina e il Terrore",0],["1797","Il Tricolore e la fine di Venezia",0],["1799","La Repubblica Napoletana",0],["1799","La Stele di Rosetta",1],["1800","La pila di Volta",1],["1805","Trafalgar",0],["1812","La ritirata di Russia",0],["1815","Da Ajaccio a Sant'Elena",0,"napoleone"]]}]},
+{"t":"Nazioni, imperi e guerre mondiali","r":"1815-1989","c":"#2d4a7a","img":"u-unita","p":[
+ {"t":"L'Europa dopo Napoleone","r":"1815-1848","img":"p-liberta","l":[["1815","Il Congresso di Vienna",0],["1821","I moti e la Carboneria",0],["1824","Byron e la Grecia in rivolta",0],["1845","La carestia irlandese",0],["1848","L'anno delle rivoluzioni",0]]},
+ {"t":"Nazioni e imperi d'Europa","r":"1853-1906","img":"p-versailles","l":[["1854","La carica dei Seicento in Crimea",0],["1861","Lo zar libera i servi",0],["1866","Sadowa: la Prussia batte l'Austria",0],["1870","Sedan: Napoleone III prigioniero",0],["1871","Nasce l'Impero tedesco",0],["1871","La Comune di Parigi",0],["1894","Il caso Dreyfus",0]]},
+ {"t":"L'Italia unita","r":"1849-1912","img":"risorgimento","l":[["1849","La Repubblica Romana",0],["1859","Solferino e la Croce Rossa",0],["1861","Nasce il Regno d'Italia",0,"risorgimento"],["1861","Il brigantaggio",0],["1870","La breccia di Porta Pia",0],["1896","La sconfitta di Adua",0],["1900","L'uccisione di Umberto I",0],["1901","La grande emigrazione",0],["1908","Il terremoto di Messina",0],["1911","La guerra di Libia",0]]},
+ {"t":"Le Americhe dell'Ottocento","r":"1819-1914","img":"p-lincoln","l":[["1819","Bolívar",0],["1822","Un principe rende indipendente il Brasile",0],["1838","Il Sentiero delle lacrime",0],["1846","Gli Stati Uniti prendono mezzo Messico",0],["1861","La guerra civile americana",0],["1865","L'assassinio di Lincoln",0],["1876","Little Bighorn",0],["1898","L'esplosione del Maine e la guerra di Cuba",0],["1910","Zapata, Villa e la rivoluzione messicana",0],["1914","Il Canale di Panama",0]]},
+ {"t":"Asia e Africa sotto gli imperi","r":"1839-1912","img":"p-colosso","l":[["1839","Le guerre dell'oppio",0],["1857","La grande rivolta indiana",0],["1868","Il Giappone Meiji",0],["1869","Il Canale di Suez",0],["1871","«Il dottor Livingstone, suppongo?»",0],["1879","Gli Zulu battono gli Inglesi",0],["1884","La Conferenza di Berlino",0],["1885","Il Congo di Leopoldo II",0],["1899","La guerra dei Boeri",0],["1900","La rivolta dei Boxer",0],["1905","Il Giappone affonda la flotta russa",0],["1912","L'ultimo imperatore della Cina",0]]},
+ {"t":"Le invenzioni dell'Ottocento","r":"1825-1895","img":"p-treno","l":[["1825","La prima ferrovia per passeggeri",1],["1839","La fotografia",1],["1843","Ada Lovelace e Babbage",1],["1846","L'anestesia",1],["1847","Semmelweis e le mani pulite",1],["1859","Darwin",1],["1861","Pasteur e i germi",1],["1865","Mendel e i piselli",1],["1869","Mendeleev e la tavola periodica",1],["1876","Il telefono: Meucci e Bell",1],["1879","La lampadina",1],["1895","I raggi X",1],["1895","Il cinema",1]]},
+ {"t":"La Prima guerra mondiale","r":"1912-1919","img":"grandeguerra","l":[["1912","Le guerre balcaniche",0],["1912","Il Titanic",0],["1914","Sarajevo",0],["1914","La tregua di Natale",0],["1915","Il genocidio armeno",0],["1915","Dall'Isonzo al Piave",0,"grandeguerra"],["1916","Verdun e la Somme",0],["1917","La rivoluzione russa",0],["1918","L'influenza spagnola",0],["1919","La pace di Versailles",0]]},
+ {"t":"Tra le due guerre","r":"1919-1939","img":"marcia","l":[["1919","D'Annunzio a Fiume",0],["1922","La marcia su Roma",0,"marcia"],["1922","Nasce l'Unione Sovietica",0],["1923","Atatürk e la nuova Turchia",0],["1924","Il delitto Matteotti",0],["1929","I Patti Lateranensi",0],["1929","Il crollo di Wall Street",0],["1932","La carestia in Ucraina",0],["1933","Hitler al potere",0],["1934","La Lunga Marcia di Mao",0],["1935","L'Italia attacca l'Etiopia",0],["1936","La guerra civile spagnola",0],["1937","Le purghe di Stalin",0],["1937","Il massacro di Nanchino",0],["1938","Le leggi razziali in Italia",0],["1938","Gli accordi di Monaco",0]]},
+ {"t":"La scienza del primo Novecento","r":"1898-1929","img":"p-volo","l":[["1898","Marie Curie",1],["1901","Marconi e la radio",1],["1903","I fratelli Wright",1],["1905","La relatività",1],["1911","La corsa ai poli",1],["1912","La deriva dei continenti",1],["1922","L'insulina",1],["1928","La penicillina",1],["1929","L'universo si espande",1]]},
+ {"t":"La Seconda guerra mondiale","r":"1939-1946","img":"u-fascismo","l":[["1938","La fissione nucleare",1],["1939","L'invasione della Polonia",0],["1940","Dunkerque",0],["1940","La battaglia d'Inghilterra",0],["1941","Turing ed Enigma",1],["1941","Hitler attacca l'Unione Sovietica",0],["1941","Pearl Harbor",0],["1942","El Alamein",0],["1942","Stalingrado",0],["1942","La Shoah",0],["1943","Cefalonia dopo l'armistizio",0],["1944","Le Fosse Ardeatine",0],["1944","Lo sbarco in Normandia",0],["1945","Dall'8 settembre al 25 aprile",0,"resistenza"],["1945","Le foibe e l'esodo",0],["1945","Hiroshima",0],["1945","Il processo di Norimberga",0]]},
+ {"t":"La Guerra fredda","r":"1947-1989","img":"muro","l":[["1948","Il ponte aereo per Berlino",0],["1950","La guerra di Corea",0],["1953","La morte di Stalin",0],["1956","I carri armati a Budapest",0],["1962","La crisi di Cuba",0],["1963","L'assassinio di Kennedy",0],["1963","Martin Luther King",0],["1965","Il Vietnam",0],["1968","Il Sessantotto",0],["1968","La Primavera di Praga",0],["1969","Lo sbarco sulla Luna",0],["1980","Solidarność",0],["1986","Chernobyl",0],["1989","Il Muro",0,"muro"]]},
+ {"t":"Indipendenze e rivoluzioni","r":"1947-1989","img":"p-gandhi","l":[["1947","Gandhi",0],["1947","India e Pakistan, la frontiera di sangue",0],["1948","La nascita di Israele",0],["1949","Mao e la Cina comunista",0],["1954","Dien Bien Phu",0],["1956","La crisi di Suez",0],["1960","Le indipendenze africane",0],["1962","L'Algeria libera",0],["1966","La Rivoluzione culturale",0],["1967","La guerra dei Sei giorni",0],["1973","Il colpo di Stato in Cile",0],["1975","I Khmer rossi",0],["1979","La rivoluzione in Iran",0],["1979","I sovietici in Afghanistan",0],["1982","La guerra delle Falkland",0],["1982","Sabra e Shatila",0],["1989","Piazza Tienanmen",0]]},
+ {"t":"L'Italia repubblicana","r":"1946-1994","img":"u-repubblica","l":[["1946","Repubblica o monarchia",0,"referendum"],["1948","Le elezioni del 18 aprile",0],["1954","Natta e la plastica",1],["1957","I Trattati di Roma",0],["1958","Il miracolo economico",0,"miracolo"],["1963","Il Vajont",0],["1966","L'alluvione di Firenze",0],["1969","Piazza Fontana",0],["1974","Il referendum sul divorzio",0],["1978","I 55 giorni",0,"moro"],["1980","La strage di Bologna",0],["1986","Rita Levi-Montalcini",1],["1992","Falcone e Borsellino",0],["1992","Mani pulite",0,"tangentopoli"]]},
+ {"t":"La scienza del dopoguerra","r":"1947-1985","img":"p-sputnik","l":[["1947","Il transistor",1],["1953","Il DNA",1],["1955","Il vaccino antipolio",1],["1957-1961","Sputnik e Gagarin",1],["1960","La pillola",1],["1977","Il personal computer",1],["1980","La fine del vaiolo",1],["1983","La scoperta dell'HIV",1],["1985","Il buco nell'ozono",1]]}]},
+{"t":"Il mondo di oggi","r":"dal 1989","c":"#4b4468","img":"u-fine","p":[
+ {"t":"Dopo il Muro","r":"1989-1999","img":"u-fine","l":[["1989","La catena umana dei Baltici",0],["1990","Le due Germanie diventano una",0],["1991","La fine della Jugoslavia",0],["1991","La fine dell'Unione Sovietica",0],["1993","Praga e Bratislava si separano",0],["1994","La guerra in Cecenia",0],["1995","Srebrenica",0],["1999","Il Kosovo",0]]},
+ {"t":"L'Europa unita","r":"1992-2020","img":"p-euro","l":[["1992","Il Trattato di Maastricht",0],["2002","L'euro",0],["2004","L'Europa si allarga a est",0],["2016","La Brexit",0]]},
+ {"t":"Medio Oriente e terrorismo","r":"1991-oggi","img":"p-golfo","l":[["1991","La guerra del Golfo",0],["1993","La stretta di mano di Oslo",0],["1995","L'assassinio di Rabin",0],["2001","L'11 settembre",0],["2001","La guerra in Afghanistan",0],["2003","L'invasione dell'Iraq",0],["2011","Le primavere arabe",0],["2011","La guerra in Siria",0],["2014","L'ascesa dell'Isis",0],["2023","Il 7 ottobre e la guerra a Gaza",0]]},
+ {"t":"Africa e Asia che cambiano","r":"1994-2006","img":"p-tsunami","l":[["1994","Mandela presidente",0],["1994","Il genocidio in Ruanda",0],["1997","Hong Kong torna alla Cina",0],["1998","La grande guerra del Congo",0],["2001","La Cina entra nel commercio mondiale",0],["2004","Lo tsunami dell'Oceano Indiano",0],["2006","L'atomica della Corea del Nord",0]]},
+ {"t":"Il nostro tempo","r":"2008-oggi","img":"p-virus","l":[["2008","La crisi del 2008",0],["2008","L'elezione di Obama",0],["2013","Il naufragio di Lampedusa",0],["2015","L'accordo di Parigi sul clima",0],["2017","Il movimento MeToo",0],["2020","Il Covid",0],["2022","L'invasione dell'Ucraina",0]]},
+ {"t":"La scienza di oggi","r":"1989-oggi","img":"p-webb","l":[["1989","Il Web",1],["1996","La pecora Dolly",1],["2003","Il genoma umano",1],["2007","Lo smartphone",1],["2012","Il bosone di Higgs",1],["2012","CRISPR",1],["2015","Le onde gravitazionali",1],["2022","L'intelligenza artificiale",1]]}]}
+];
+// ---------------------------------------------------------------------------
+// PAGINA INIZIALE. INDICE: epoche > periodi > lezioni [anno, titolo, 1 se scoperta, id se pronta]. Generato da sorgente/indice.txt.
+// ---------------------------------------------------------------------------
+const LUOGHI = { cesare:"Roma", augusto:"Roma", bisanzio:"Costantinopoli", colombo:"Oceano Atlantico", lutero:"Wittenberg", america:"Filadelfia", rivoluzione:"Parigi", napoleone:"Europa", risorgimento:"Italia", grandeguerra:"Fronte italiano", marcia:"Roma", resistenza:"Italia", referendum:"Italia", miracolo:"Italia", moro:"Roma", muro:"Berlino", tangentopoli:"Milano" };
+const PERIODI = INDICE.flatMap((e, i) => e.p.map((p, j) => Object.assign(p, { k:i+"-"+j, e })));
+const TUTTE = PERIODI.flatMap(p => p.l.map(l => ({ a:l[0], t:l[1], s:l[2], id:l[3]||"", p })));
+const PRONTE = TUTTE.filter(l => l.id), lez = id => LESSONS.find(l => l.id === id);
+const conta = L => { const n = L.filter(l => l.id).length; return `${L.length} ${L.length===1 ? "lezione" : "lezioni"}` + (n ? `, ${n} ${n===1 ? "pronta" : "pronte"}` : ""); };
+const di = p => TUTTE.filter(l => l.p === p), diE = e => TUTTE.filter(l => l.p.e === e);
+const imgP = p => p.img || (di(p).find(l => l.id)||{}).id || "";
+let pagine = [{ p:"home" }], cerca = "", tipo = "tutto";
+
+const cartaL = l => { const d = l.id in S.done; return `<button class="pc lez" data-vai="lezione:${l.id}">${pic(l.id,"")}${d ? `<span class="fatto">${S.done[l.id]}/${lez(l.id).quiz.length} giuste</span>` : ""}<small class="anno">${esc(l.a)}</small><b>${esc(l.t)}</b><small>${esc(lez(l.id).sub)}</small></button>`; };
+const cartaP = p => { const i = imgP(p); return `<button class="pc per${i ? "" : " solo"}" style="--c:${p.e.c}" data-vai="periodo:${p.k}">${i ? pic(i,"") : `<span class="grande" aria-hidden="true">${esc(p.r)}</span>`}<b>${esc(p.t)}</b><small>${i ? esc(p.r)+"<br>" : ""}${conta(di(p))}</small></button>`; };
+const cartaE = (e, i) => `<button class="pc epo" style="--c:${e.c}" data-vai="epoca:${i}">${pic(e.img,"")}<small class="anno">${esc(e.r)}</small><b>${esc(e.t)}</b><small>${e.p.length} periodi<br>${conta(diE(e))}</small></button>`;
+const inArrivo = L => L.length ? `<ul class="arrivo" aria-label="Lezioni in arrivo">${L.map(l => `<li><span>${esc(l.a)}</span><span>${esc(l.t)}${l.s ? ` <span class="sc">(scoperta)</span>` : ""}</span></li>`).join("")}</ul>` : "";
+const blocco = L => { const p = L.filter(l => l.id), a = L.filter(l => !l.id); return (p.length ? `<div class="griglia">${p.map(cartaL).join("")}</div>` : "") + (a.length ? `<p class="note" style="margin:16px 0 0">In arrivo</p>` + inArrivo(a) : ""); };
+const testata = (img, c, su, t, giu, indietro) => `<header class="cop${img ? "" : " solo"}" style="--c:${c}">${img ? pic(img,"") : ""}<button class="back" data-indietro>${esc(indietro)}</button><p>${su}</p><h1>${esc(t)}</h1><p>${giu}</p></header>`;
+const piano = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+function risultati(){
+  const parole = piano(cerca).split(/\s+/).filter(Boolean);
+  const L = TUTTE.filter(l => (tipo === "tutto" || (tipo === "scoperte") === !!l.s) && parole.every(w => piano([l.a, l.t, l.p.t, l.id ? lez(l.id).sub + " " + LUOGHI[l.id] : ""].join(" ")).includes(w)));
+  if(!L.length) return `<p class="vuoto">Nessuna lezione con «${esc(cerca)}». Prova con un nome, un luogo o un anno.</p>`;
+  const p = L.filter(l => l.id);
+  let h = `<p class="note" role="status">${conta(L)}</p>`;
+  if(p.length) h += `<div class="griglia" style="margin-bottom:22px">${p.map(cartaL).join("")}</div>`;
+  for(const e of INDICE){ const a = L.filter(l => !l.id && l.p.e === e); if(a.length) h += `<details class="gr" ${parole.length ? "open" : ""}><summary>${esc(e.t)}: ${a.length} in arrivo</summary>${inArrivo(a)}</details>`; }
   return h;
 }
+function vetrina(){
+  if(cerca.trim() || tipo !== "tutto") return risultati();
+  const pr = PRONTE.find(l => !(l.id in S.done)) || PRONTE[0], iniziato = Object.keys(S.done).length > 0;
+  let h = `<button class="pc primo" data-vai="lezione:${pr.id}">${pic(pr.id,"")}<small class="anno">${iniziato ? "Da scoprire" : "In primo piano"} · ${esc(pr.a)}</small><b>${esc(pr.t)}</b><small>${esc(lez(pr.id).sub)}, ${LUOGHI[pr.id]}</small><span class="go">Apri la lezione</span></button>
+    <section class="sec"><div class="sec-h"><h2>Scegli un'epoca</h2></div><div class="fila epoche">${INDICE.map(cartaE).join("")}</div></section>
+    <section class="sec"><div class="sec-h"><h2>Lezioni pronte</h2></div><div class="fila">${PRONTE.map(cartaL).join("")}</div></section>`;
+  INDICE.forEach((e, i) => { const ps = PERIODI.filter(p => p.e === e);
+    h += `<section class="sec"><div class="sec-h"><h2>${esc(e.t)}<small>${esc(e.r)}</small></h2><button class="more" data-vai="epoca:${i}" aria-label="Vedi tutto: ${esc(e.t)}">Vedi tutto</button></div><div class="fila">${ps.map(cartaP).join("")}</div></section>`; });
+  return h;
+}
+function paginaHTML(){
+  const q = pagine[pagine.length-1], prec = pagine.length > 1 ? pagine[pagine.length-2] : null;
+  const ind = !prec || prec.p === "home" ? "Inizio" : prec.p === "epoca" ? INDICE[prec.k].t : prec.p === "periodo" ? PERIODI.find(p => p.k === prec.k).t : "Indietro";
+  if(q.p === "epoca"){ const e = INDICE[q.k], ps = PERIODI.filter(p => p.e === e);
+    return testata(e.img, e.c, esc(e.r), e.t, conta(diE(e)), ind) + `<nav class="salti" aria-label="Periodi">${ps.map(p => `<button class="chip" data-salta="${p.k}">${esc(p.t)}</button>`).join("")}</nav>`
+      + ps.map(p => `<section class="sec" id="p-${p.k}"><div class="sec-h"><h2>${esc(p.t)}<small>${esc(p.r)}, ${conta(di(p))}</small></h2></div>${blocco(di(p))}</section>`).join(""); }
+  if(q.p === "periodo"){ const p = PERIODI.find(p => p.k === q.k); return testata(imgP(p), p.e.c, esc(p.r), p.t, conta(di(p)), ind) + blocco(di(p)); }
+  if(q.p === "lezione"){ const l = PRONTE.find(l => l.id === q.k), L = lez(l.id), st = STORIES[l.id], cl = st ? st.scenes.filter(s => s.claim).map(s => s.claim) : [], altre = di(l.p).filter(x => x.id && x !== l);
+    return `<div class="scheda">` + testata(l.id, l.p.e.c, esc(l.a) + " · " + LUOGHI[l.id], l.t, esc(L.sub) + (l.id in S.done ? ` · ${S.done[l.id]}/${L.quiz.length} giuste` : ""), ind)
+      + `<div class="in"><button class="go" data-lesson="${l.id}">${l.id in S.done ? "Rivedi la lezione" : st ? "Inizia la storia" : "Inizia la lezione"}</button>`
+      + (cl.length ? `<h2>Si dice che…</h2><ul class="si">${cl.map(c => `<li>${esc(c)}</li>`).join("")}</ul><p class="note">Vero, falso o complicato? La storia lo dice con la fonte, poi ${L.quiz.length} domande.</p>` : `<p class="note">${L.cards.length} schede da leggere, poi ${L.quiz.length} domande. La versione animata è in arrivo.</p>`)
+      + (AUDIO[l.id] ? `<p class="note">Voce narrante generata con <a href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io</a></p>` : "")
+      + `</div>` + (altre.length ? `<section class="sec"><div class="sec-h"><h2>Nello stesso periodo</h2></div><div class="fila">${altre.map(cartaL).join("")}</div></section>` : "") + `</div>`; }
+  return `<header class="top"><div class="brand">Tempora<small>La storia, cinque minuti alla volta</small></div>
+    <div class="stats"><div class="stat" title="Giorni consecutivi">${shownStreak()}<span>giorni</span></div><div class="stat" title="Punti esperienza">${S.xp}<span>XP</span></div></div></header>
+    <div class="find"><input type="search" id="cerca" value="${esc(cerca)}" placeholder="Cerca un evento, un nome, un anno" aria-label="Cerca una lezione" autocomplete="off" enterkeyhint="search"></div>
+    <div class="chips" role="group" aria-label="Tipo di lezione">${[["tutto","Tutto"],["eventi","Eventi"],["scoperte","Scoperte"]].map(([k,t]) => `<button class="chip" data-tipo="${k}" aria-pressed="${tipo===k}">${t}</button>`).join("")}</div><div id="vetrina">${vetrina()}</div>`;
+}
+function homeHTML(){
+  const c = view.tab === "src" ? `<div class="testo"><header class="top"><div class="brand">Fonti e video</div></header>${sourcesHTML()}</div>` : view.tab === "img" ? `<div class="testo"><header class="top"><div class="brand">Immagini</div></header>${creditsHTML()}</div>` : paginaHTML();
+  return `<main class="home">${c}</main><nav class="nav" aria-label="Sezioni">${[["path","Storie"],["src","Fonti e video"],["img","Immagini"]].map(([k,t]) => `<button data-tab="${k}" ${view.tab===k ? `aria-current="page"` : ""}>${t}</button>`).join("")}</nav>`;
+}
+function vai(s){ const [p, k] = s.split(":"); pagine[pagine.length-1].y = window.scrollY; pagine.push({ p, k, y:0 }); }
+app.addEventListener("input", e => { if(e.target.id !== "cerca") return; cerca = e.target.value; document.getElementById("vetrina").innerHTML = vetrina(); });
 
 function creditsHTML(){
-  const nome = Object.fromEntries([...UNITS.map(u => ["u-"+u.id, u.title]), ...LESSONS.map(l => [l.id, l.title])]);
+  const nome = Object.fromEntries([...UNITS.map(u => ["u-"+u.id, u.title]), ...LESSONS.map(l => [l.id, l.title]), ...PERIODI.filter(p => p.img.startsWith('p-')).map(p => [p.img, p.t])]);
   return `<p class="note">Foto e dipinti del menu sono in pubblico dominio o CC0, secondo la scheda di Wikimedia Commons. I dipinti possono essere molto più recenti dei fatti che raccontano: guarda l'anno.</p>`
     + Object.entries(IMMAGINI).map(([id,m]) => `<div class="credit">${pic(id,"")}<div><b>${esc(m.t)}</b><span>${esc(m.a)}, ${esc(m.y)}</span><span>${esc(m.l)} · <a href="${esc(m.p)}" target="_blank" rel="noopener">Pagina di provenienza</a></span><span>Usata per: ${esc(nome[id]||id)}</span></div></div>`).join("")
     + `<h3 style="margin:22px 0 12px">Foto nelle lezioni</h3>` + Object.entries(FOTO).map(([id,m]) => `<div class="credit"><img src="img/${m.dove}/${id}.jpg" alt="" loading="lazy" style="object-position:${m.da}"><div><b>${esc(m.t)}</b><span>${esc(m.a)}, ${esc(m.y)}</span><span>${esc(m.l)} · <a href="${esc(m.p)}" target="_blank" rel="noopener">Pagina di provenienza</a></span><span>Usata per: ${esc(nome[m.dove])}</span></div></div>`).join("");
@@ -600,7 +787,7 @@ function lessonHTML(){
     h = `<div class="lesson"><div class="stage result"><div class="kicker">Lezione completata</div><div class="big">${view.correct}/${nQ}</div>
       <h3>${view.correct===nQ ? "Nessun errore" : view.correct>=nQ/2 ? "Buon lavoro" : "Riprova quando vuoi"}</h3>
       <div class="row"><div class="stat">+${gained}<span>XP</span></div><div class="stat">${shownStreak()}<span>giorni di fila</span></div></div>
-      <div class="cta" style="width:100%"><button class="btn" data-close>Torna al percorso</button></div>`;
+      <div class="cta" style="width:100%"><button class="btn" data-close>Torna alla scheda</button></div>`;
   }
   return h + `</div></div>`;
 }
@@ -1349,6 +1536,10 @@ const FOTO = {
 };
 const fotoHTML = (id, k) => { const m = FOTO[id], u = `img/${m.dove}/${id}.jpg`; return `<div class="fondo" style="background-image:url('${u}')"></div><img class="foto" src="${u}" alt="" style="--da:${m.da};--al:${m.al}"><div class="dida">${esc(m.a)}, ${esc(m.y)}</div>`; };
 
+// Voce registrata: lezione -> scena -> frase -> istante (ms) in cui comincia ogni parola. La riempie esporta.js; nell'artifact resta vuota.
+const AUDIO = {"cesare":[[[180,505,868,1081,1332,1620]],[[0,670,1064,1739,2340,3790,4183,4530,4742,5225,5483,5695,5952],[6930,7166,7610,7805,8083,8278],[9100,9337,9781,9976,10254,10449,11250,11549,11982,12192,13540,14027,14242,14638]],[[0,205,798,1114,1852,2334,2983],[4240,4674,4975,5275,5485,5696,6175,6699,6865],[7860,8198,8668,9049,9300,9682,10020]],[[0,439,928,1166,1554,1791,2129],[3070,3307,3694,4384,4671,5900,6108,7060,7259,7501],[9110,10050,10980,11253,11478,11894,12166,12344,12855]],[[0,229,705,1081,1261,1879,2108,2678,2858,3136,3560,3838],[4800,5001,5287,5659,5859,6060,6517,6846,7175,7376],[8260,8613,8861,9267,9673,10132,10432,10733,11244,11545,12109]],[[0,489,887,1148,1545,1897,2249,2556,2817],[3700,4510,5093,5775,6059,6442,6677,7540,7915,8450],[9540,9782,10280,10522,10970,11211,11607,12055]],[[0,163,722,1193,1620,1827],[2890,3461,3807,4198,4589,5210,5461,6030],[7230,7453,7753,7898,8610,8961,9175,9617,9785,10045,10259]]]};
+// Un solo lettore per tutta la pagina: su iPhone, una volta avviato da un tocco, può passare da solo alle tracce seguenti.
+const lettore = new Audio(); lettore.preload = "auto";
 let tts = null, voiceOn = true, playTok = 0, lineCb = null, posCb = null, wordCb = null, storyStop = () => {};
 try{ window.claude?.use?.("tts").then(t => { tts = t || deviceVoice(); if(!t) return;
   t.onLine(({id}) => { if(lineCb && id) lineCb(String(id)); });
@@ -1400,12 +1591,12 @@ function storyMount(){
     <div id="s-claim"></div><div class="cap" id="s-cap" aria-hidden="true"></div><div class="sr" id="s-line" aria-live="polite"></div><div class="hint" id="s-hint"></div></div>`;
   const root = document.getElementById("story"), $ = id => document.getElementById(id);
   const vbtn = root.querySelector("[data-voice]");
-  const clear = () => { timers.forEach(clearTimeout); timers = []; clearInterval(ticker); playTok++; lineCb = posCb = wordCb = null; };
+  const clear = () => { timers.forEach(clearTimeout); timers = []; clearInterval(ticker); playTok++; lettore.pause(); lineCb = posCb = wordCb = null; };
   const voiceLabel = () => { vbtn.textContent = voiceOn ? "Voce sì" : "Voce no"; vbtn.setAttribute("aria-pressed", voiceOn); };
   storyStop = () => { clear(); try{ tts?.stop(); }catch(e){} };
   function finish(){ storyStop(); view.story = false; view.step = l.cards.length; prepQ(); render(); }
   function show(n){
-    clear(); i = n; const sc = st.scenes[i], tok = playTok, last = i === st.scenes.length-1, L = sc.lines.map(parseLine);
+    clear(); i = n; const sc = st.scenes[i], last = i === st.scenes.length-1, L = sc.lines.map(parseLine); let tok = playTok;
     root.classList.toggle("wet", !!sc.wet);
     root.querySelectorAll(".segs i").forEach((e,k) => e.className = k<i ? "done" : k===i ? "on" : "");
     $("s-claim").innerHTML = sc.claim ? `<div class="claim"><div class="ccard"><small>Si dice che</small>${esc(sc.claim)}</div><div class="verdict" id="s-stamp" hidden><div class="stamp ${sc.verdict}">${esc(VERDICTS[sc.verdict])}</div><div class="fonte ${sc.source ? "" : "manca"}">${sc.source ? "Fonte: "+esc(sc.source) : "Fonte da verificare"}</div></div></div>`
@@ -1433,7 +1624,19 @@ function storyMount(){
     const silent = () => { speaking = false; pace = 1; t0 = performance.now() - L[j].at[Math.max(w,0)]; run(); };
 
     setLine(0);
-    if(tts && voiceOn){
+    // La traccia registrata comanda le parole; se manca o si ferma, si passa alla voce del dispositivo o al tempo stimato.
+    const registrata = R => { let vivo = performance.now(), prima = -1; speaking = true;
+      const basta = () => { if(tok !== playTok) return; clearInterval(ticker); playTok++; lettore.pause(); tok = playTok; prima > 0 ? silent() : parla(); };
+      lettore.onended = () => { if(tok === playTok) end(); };
+      lettore.onerror = basta;
+      lettore.src = `audio/${l.id}/${i+1}.mp3`;
+      lettore.play().catch(e => { if(e.name !== "AbortError") basta(); });
+      ticker = setInterval(() => { const ms = lettore.currentTime*1000;
+        if(ms > prima){ prima = ms; vivo = performance.now(); } else if(performance.now()-vivo > 5000) return basta();
+        let a = 0, b = 0; R.forEach((r,x) => r.forEach((t,y) => { if(t <= ms+40){ a = x; b = y; } }));
+        if(a > j) setLine(a);
+        if(a === j && b > w) setWord(b); }, 40); };
+    const parla = () => { if(tts && voiceOn){
       // La voce comanda: ogni frase riparte con la voce e la velocità delle parole si adatta a quella appena sentita.
       let started = false; speaking = true; const inizio = performance.now(), minimo = L.reduce((a,x) => a+x.total, 0)*.45;
       lineCb = id => { const [t,k] = id.split(":"); if(+t !== tok) return;
@@ -1445,7 +1648,9 @@ function storyMount(){
       tts.speak(L.map((x,k) => ({text:x.text, id: tok+":"+k, language:"it"})), {language:"it"})
         .then(() => { if(tok === playTok) performance.now()-inizio < minimo ? silent() : end(); })   // voce finita troppo presto: si continua a tempo
         .catch(() => { if(tok === playTok) silent(); });
-    } else silent();
+    } else silent(); };
+    const R = voiceOn && AUDIO[l.id]?.[i];
+    R ? registrata(R) : parla();
   }
   root.addEventListener("click", e => {
     const b = e.target.closest("button");
@@ -1470,7 +1675,11 @@ function shuffleNotSorted(n){ let a; do{ a=shuffle(n); }while(a.every((v,i)=>v==
 app.addEventListener("click", e => {
   const b = e.target.closest("button"); if(!b) return;
   const d = b.dataset;
-  if("tab" in d){ view.tab = d.tab; }
+  if("tab" in d){ if(view.tab === "path" && d.tab !== "path") pagine[pagine.length-1].y = window.scrollY; if(d.tab === "path" && view.tab === "path"){ pagine = [{ p:"home" }]; cerca = ""; tipo = "tutto"; } view.tab = d.tab; }
+  else if("vai" in d) vai(d.vai);
+  else if("indietro" in d){ if(pagine.length > 1) pagine.pop(); }
+  else if("tipo" in d){ tipo = d.tipo; pagine[pagine.length-1].y = window.scrollY; }
+  else if("salta" in d){ document.getElementById("p-"+d.salta).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); return; }
   else if("lesson" in d){ view.lesson = LESSONS.find(l=>l.id===d.lesson); view.step=0; view.correct=0; view.story = d.lesson in STORIES; prepQ(); }
   else if("close" in d){ view.lesson = null; }
   else if("pick" in d){ view.pick = +d.pick; }

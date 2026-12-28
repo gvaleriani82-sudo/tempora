@@ -2,8 +2,9 @@
 // - La pagina si prende dalla rete quando c'è (così gli aggiornamenti arrivano subito)
 //   e dalla copia salvata quando non c'è.
 // - Le immagini elencate in img/elenco.json si salvano tutte, anche quelle non ancora viste.
-// - Ogni altro file dello stesso sito si salva la prima volta che viene aperto.
-const CACHE = 'tempora-v2';
+// - Ogni altro file dello stesso sito (foto delle scene, voce registrata) si salva la prima volta che viene aperto.
+// - L'audio su iPhone viene chiesto a pezzi: il file si salva intero e se ne restituisce il pezzo richiesto.
+const CACHE = 'tempora-v3';
 const FILES = ['./', 'index.html', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
@@ -50,6 +51,8 @@ self.addEventListener('fetch', (e) => {
         })
         .catch(() => caches.match('index.html'))
     );
+  } else if (req.headers.has('range')) {
+    e.respondWith(pezzo(req, e));
   } else {
     e.respondWith(
       caches.match(req).then((hit) => hit || fetch(req).then((res) => {
@@ -59,3 +62,35 @@ self.addEventListener('fetch', (e) => {
     );
   }
 });
+
+// Risponde a una richiesta parziale (audio) partendo dal file intero, salvato o scaricato.
+async function pezzo(req, e) {
+  try {
+    const cache = await caches.open(CACHE);
+    let intero = await cache.match(req.url);
+    if (!intero) {
+      const res = await fetch(req.url);
+      if (!res.ok) return res;
+      e.waitUntil(cache.put(req.url, res.clone()));
+      intero = res;
+    }
+    const dati = await intero.arrayBuffer();
+    const m = /bytes=(\d*)-(\d*)/.exec(req.headers.get('range') || '');
+    let da = m && m[1] ? parseInt(m[1], 10) : 0;
+    let a = m && m[2] ? parseInt(m[2], 10) : dati.byteLength - 1;
+    if (m && !m[1] && m[2]) { da = Math.max(0, dati.byteLength - parseInt(m[2], 10)); a = dati.byteLength - 1; }
+    a = Math.min(a, dati.byteLength - 1);
+    if (da > a) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + dati.byteLength } });
+    return new Response(dati.slice(da, a + 1), {
+      status: 206,
+      headers: {
+        'Content-Type': intero.headers.get('Content-Type') || 'audio/mpeg',
+        'Content-Range': 'bytes ' + da + '-' + a + '/' + dati.byteLength,
+        'Content-Length': String(a - da + 1),
+        'Accept-Ranges': 'bytes'
+      }
+    });
+  } catch (err) {
+    return fetch(req);
+  }
+}
