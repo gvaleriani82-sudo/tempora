@@ -1296,10 +1296,11 @@ function deviceVoice(){
         const say = k => { if(mine !== run) return; if(k === items.length){ abort = null; return ok(); }
           const x = parseLine(items[k].text), u = now = new SpeechSynthesisUtterance(items[k].text);
           u.lang = "it-IT"; if(voice) u.voice = voice;
-          let on = false; const begin = () => { if(on || mine !== run) return; on = true; muta = false; clearTimeout(guard); guard = setTimeout(fail, x.total*2.5+4000); lineCb?.(items[k].id); };
+          let on = 0; const begin = () => { if(on || mine !== run) return; on = performance.now(); clearTimeout(guard); guard = setTimeout(fail, x.total*2.5+4000); lineCb?.(items[k].id); };
           u.onstart = begin;
           u.onboundary = e => { if(mine !== run || e.name === "sentence") return; begin(); wordCb?.(items[k].text.slice(0, e.charIndex).split(/\s+/).filter(Boolean).length); };
-          u.onend = () => { if(mine !== run) return; clearTimeout(guard); say(k+1); };
+          // Alcuni browser segnalano la fine senza aver letto nulla: vale solo se la frase è iniziata ed è durata un tempo credibile.
+          u.onend = () => { if(mine !== run) return; if(!on || performance.now()-on < x.total*.35){ muta = true; return fail(); } muta = false; clearTimeout(guard); say(k+1); };
           u.onerror = () => { if(mine === run) fail(); };
           guard = setTimeout(() => { muta = true; fail(); }, muta ? 500 : 3000);
           sy.speak(u); };
@@ -1358,7 +1359,7 @@ function storyMount(){
     setLine(0);
     if(tts && voiceOn){
       // La voce comanda: ogni frase riparte con la voce e la velocità delle parole si adatta a quella appena sentita.
-      let started = false; speaking = true;
+      let started = false; speaking = true; const inizio = performance.now(), minimo = L.reduce((a,x) => a+x.total, 0)*.45;
       lineCb = id => { const [t,k] = id.split(":"); if(+t !== tok) return;
         if(started && +k > j) pace = Math.min(1.7, Math.max(.6, (performance.now()-t0) / L[j].total));
         started = true; setLine(+k); run(); };
@@ -1366,7 +1367,7 @@ function storyMount(){
       wordCb = n => { const x = L[j]; if(!started || n >= x.words.length) return; t0 = performance.now() - x.at[n]*pace; if(n > w) setWord(n); };
       timers.push(setTimeout(() => { if(!started){ try{ tts.stop(); }catch(e){} } }, 8000));
       tts.speak(L.map((x,k) => ({text:x.text, id: tok+":"+k, language:"it"})), {language:"it"})
-        .then(() => { if(tok === playTok) end(); })
+        .then(() => { if(tok === playTok) performance.now()-inizio < minimo ? silent() : end(); })   // voce finita troppo presto: si continua a tempo
         .catch(() => { if(tok === playTok) silent(); });
     } else silent();
   }
