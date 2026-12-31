@@ -3932,6 +3932,18 @@ function deviceVoice(){
 if(!window.claude?.use) tts = deviceVoice();
 addEventListener("pagehide", () => storyStop());
 
+// Schermo acceso durante la storia. Il sistema toglie il permesso quando l'app va in secondo piano: al ritorno si richiede.
+let veglia = null, vegliaVoluta = false, vegliaInCorso = false;
+async function schermoAcceso(si){ vegliaVoluta = si;
+  if(!si){ const v = veglia; veglia = null; v?.release().catch(() => {}); return; }
+  if(veglia || vegliaInCorso || document.hidden || !navigator.wakeLock) return;
+  vegliaInCorso = true;
+  try{ const v = await navigator.wakeLock.request("screen");
+    if(vegliaVoluta){ veglia = v; v.addEventListener("release", () => { if(veglia === v) veglia = null; }); } else v.release().catch(() => {});
+  }catch(e){}   // batteria scarica o permesso negato: la lezione continua lo stesso
+  vegliaInCorso = false; }
+document.addEventListener("visibilitychange", () => { if(!document.hidden && vegliaVoluta) schermoAcceso(true); });
+
 // Durata stimata di una parola letta ad alta voce (ms): i numeri in cifre si pronunciano più lunghi, la punteggiatura è una pausa.
 const wordMs = w => 130 + (/\d/.test(w) ? 170*w.length : 48*w.length) + (/[.:?!,;]$/.test(w) ? 260 : 0);
 // Una frase diventa parole, con il momento in cui comincia ognuna e i punti (|) in cui cambia inquadratura.
@@ -3955,10 +3967,10 @@ function storyMount(){
   const vbtn = root.querySelector("[data-voice]");
   const clear = () => { timers.forEach(clearTimeout); timers = []; clearInterval(ticker); playTok++; lettore.pause(); lineCb = posCb = wordCb = null; };
   const voiceLabel = () => { vbtn.textContent = voiceOn ? "Voce sì" : "Voce no"; vbtn.setAttribute("aria-pressed", voiceOn); };
-  storyStop = () => { clear(); try{ tts?.stop(); }catch(e){} };
+  storyStop = () => { clear(); schermoAcceso(false); try{ tts?.stop(); }catch(e){} };
   function finish(){ storyStop(); view.story = false; view.step = l.cards.length; prepQ(); render(); }
   function show(n){
-    clear(); i = n; const sc = st.scenes[i], last = i === st.scenes.length-1, L = sc.lines.map(parseLine), T = st.frasi ? L.map(x => sottotitoli(x.words)) : L.map(x => x.words); let tok = playTok, finita = false, modo = "tempo"; ferma = riparti = null;
+    clear(); schermoAcceso(true); i = n; const sc = st.scenes[i], last = i === st.scenes.length-1, L = sc.lines.map(parseLine), T = st.frasi ? L.map(x => sottotitoli(x.words)) : L.map(x => x.words); let tok = playTok, finita = false, modo = "tempo"; ferma = riparti = null;
     root.querySelectorAll(".segs i").forEach((e,k) => e.className = k<i ? "done" : k===i ? "on" : "");
     $("s-claim").innerHTML = sc.claim ? `<div class="claim"><button class="ccard" data-piu aria-haspopup="dialog"><small>Si dice che</small>${esc(sc.claim)}<span class="apri">Per saperne di più <b aria-hidden="true">+</b></span></button><div class="verdict" data-piu id="s-stamp" hidden><div class="stamp ${sc.verdict}">${esc(VERDICTS[sc.verdict])}</div><div class="fonte ${sc.source ? "" : "manca"}">${sc.source ? "Fonte: "+esc(sc.source) : "Fonte da verificare"}</div></div></div>`
       : sc.hook ? `<div class="hook"><b>${esc(sc.hook[0])}</b><b>${esc(sc.hook[1])}</b></div>`
@@ -3973,7 +3985,7 @@ function storyMount(){
       setShot(L.reduce((c,x,k) => c + x.cuts.filter(p => k<j || (k===j && p<=n)).length, 0)); };
     const setLine = n => { j = n; w = -1; t0 = performance.now(); setWord(0); $("s-line").textContent = L[j].text;
       if(sc.claim && j >= sc.stampAt) $("s-stamp").hidden = false; };
-    const end = () => { finita = true; clearInterval(ticker); if(foglio()) return; setWord(L[j].words.length-1); if(!last) timers.push(setTimeout(() => show(i+1), 700)); };
+    const end = () => { finita = true; clearInterval(ticker); if(foglio()) return; setWord(L[j].words.length-1); last ? schermoAcceso(false) : timers.push(setTimeout(() => show(i+1), 700)); };
     const tick = () => { const ms = (performance.now()-t0) / pace, x = L[j]; let n = 0;
       while(n+1 < x.words.length && x.at[n+1] <= ms) n++;
       if(n > w) setWord(n);
