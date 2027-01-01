@@ -2065,7 +2065,7 @@ function indiceHTML(){
   const riga = l => l.id ? `<li class="si"><button data-vai="lezione:${l.id}"><span>${esc(l.a)}</span><span>${esc(l.t)}</span><em>${l.id in S.done ? "Fatta" : "Apri"}</em></button></li>` : `<li><span>${esc(l.a)}</span><span>${esc(l.t)}${l.s ? " (scoperta)" : ""}</span></li>`;
   const per = p => { const su = p.k === perScelto, n = pronte(di(p));
     return `<li><button data-per="${p.k}" ${largo.matches ? `aria-pressed="${su}"` : `aria-expanded="${su}"`}><span>${esc(p.t)}<small>${esc(p.r)}</small></span>${n ? `<i class="np" style="font-style:normal">${n}</i>` : ""}${largo.matches ? "" : `<i class="fr" aria-hidden="true"></i>`}</button>${su && !largo.matches ? `<ol class="il">${di(p).map(riga).join("")}</ol>` : ""}</li>`; };
-  return `<nav class="indice" aria-label="Indice"><h2>Indice</h2><ol>${INDICE.map((e, i) => `<li class="ie"><button data-ep="${i}" aria-expanded="${i === epAperta}">${pic(e.img,"")}<span><b>${esc(e.t)}</b><small>${esc(e.r)}, ${diE(e).length} lezioni</small></span><i class="fr" aria-hidden="true"></i></button>${i === epAperta ? `<ol class="ip">${PERIODI.filter(p => p.e === e).map(per).join("")}</ol>` : ""}</li>`).join("")}</ol></nav>`;
+  return `<nav class="indice" aria-label="Indice"><h2>Indice</h2><ol>${INDICE.map((e, i) => `<li class="ie"><button data-ep="${i}" aria-expanded="${i === epAperta}">${pic(e.img,"")}<span><b>${esc(e.t)}</b><small>${esc(e.r)}, ${diE(e).length} lezioni</small></span><i class="fr" aria-hidden="true"></i></button>${i === epAperta ? `<ol class="ip">${PERIODI.filter(p => p.e === e).map(per).join("")}</ol>` : ""}</li>`).join("")}</ol><a href="roma-3d/" style="display:flex;align-items:center;justify-content:center;min-height:48px;margin:12px 0;padding:10px 16px;border:1px solid currentColor;border-radius:12px;color:inherit;font-weight:700;text-align:center;text-decoration:none">Roma antica in 3D: la mappa</a></nav>`;
 }
 function pannello(){
   const tit = (t, su) => `<div class="sec-h"><h2>${esc(t)}<small>${su}</small></h2></div>`;
@@ -2082,6 +2082,7 @@ function paginaHTML(){
   if(q.p === "lezione"){ const l = PRONTE.find(l => l.id === q.k), L = lez(l.id), st = STORIES[l.id], cl = st ? st.scenes.filter(s => s.claim).map(s => s.claim) : [], altre = di(l.p).filter(x => x.id && x !== l);
     return `<div class="scheda">` + testata(l.id, l.p.e.c, esc(l.a) + (LUOGHI[l.id] ? " · " + LUOGHI[l.id] : ""), l.t, esc(L.sub) + (l.id in S.done ? ` · ${S.done[l.id]}/${L.quiz.length} giuste` : ""))
       + `<div class="in"><button class="go" data-lesson="${l.id}">${l.id in S.done ? "Rivedi la lezione" : st ? "Inizia la storia" : "Inizia la lezione"}</button>`
+      + (MAPPA[l.id] ? `<a href="roma-3d/?${MAPPA[l.id]}" style="display:flex;align-items:center;justify-content:center;min-height:48px;margin:12px 0;padding:10px 16px;border:1px solid currentColor;border-radius:12px;color:inherit;font-weight:700;text-align:center;text-decoration:none">Visita i luoghi in 3D</a>` : "")
       + (cl.length ? `<h2>Si dice che…</h2><ul class="si">${cl.map(c => `<li>${esc(c)}</li>`).join("")}</ul><p class="note">Vero, falso o complicato? La storia lo dice con la fonte, poi ${L.quiz.length} domande.</p>` : `<p class="note">${L.cards.length} schede da leggere, poi ${L.quiz.length} domande. La versione animata è in arrivo.</p>`)
       + (AUDIO[l.id] ? `<p class="note">Voce narrante generata con <a href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io</a></p>` : "")
       + `</div>` + (altre.length ? `<section class="sec"><div class="sec-h"><h2>Nello stesso periodo</h2></div><div class="fila">${altre.map(cartaL).join("")}</div></section>` : "") + `</div>`; }
@@ -6384,6 +6385,8 @@ app.addEventListener("click", e => {
 });
 
 load();
+const MAPPA = {"fondazione":"luogo=palatino","galli":"luogo=campidoglio","gracchi":"luogo=campidoglio","cesare":"percorso=idi","augusto":"percorso=augusto","nerone":"percorso=nerone","dacia":"percorso=traiano","vallo":"luogo=adriano","costantino":"percorso=costantino"};
+{ const k = new URLSearchParams(location.search).get("lezione"); if(k !== null){ if(PRONTE.some(l => l.id === k)) vai("lezione:" + k); history.replaceState(null, "", location.pathname); } }
 window.claude?.hot?.snapshot?.(() => S);
 function start(d){ if(d && typeof d.xp==="number") S = Object.assign(S,d); render(); }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start({});

@@ -4,7 +4,7 @@
 // - Le immagini elencate in img/elenco.json si salvano tutte, anche quelle non ancora viste.
 // - Ogni altro file dello stesso sito (foto delle scene, voce registrata) si salva la prima volta che viene aperto.
 // - L'audio su iPhone viene chiesto a pezzi: il file si salva intero e se ne restituisce il pezzo richiesto.
-const CACHE = 'tempora-v6';
+const CACHE = 'tempora-v7';
 const FILES = ['./', 'index.html', 'stato.html', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
@@ -40,6 +40,11 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  // La mappa 3D (roma-3d/) funziona solo in rete e non si salva. Senza rete si torna all'app.
+  if (new URL(req.url).pathname.startsWith(new URL('roma-3d', self.registration.scope).pathname)) {
+    if (req.mode === 'navigate') e.respondWith(fetch(req).catch(() => Response.redirect(self.registration.scope)));
+    return;
+  }
   const isPage = req.mode === 'navigate' || req.url.endsWith('index.html');
   const isStato = req.url.split('?')[0].endsWith('stato.html');
   if (isPage) {
